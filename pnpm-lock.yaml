@@ -528,6 +528,31 @@ importers:
         specifier: ^4.1.0
         version: 4.1.12(@types/node@26.6.11)(vite@6.4.6(@types/node@26.6.11)(jiti@2.6.1)(lightningcss@1.32.0)(terser@5.44.1)(yaml@2.9.0))
 
+  packages/bpcharts:
+    dependencies:
+      '@bpcharts/plugin-choose':
+        specifier: workspace:^
+        version: link:../@bpcharts/plugin-choose
+      '@bpcharts/theme-choose':
+        specifier: workspace:^
+        version: link:../@bpcharts/theme-choose
+      '@orbcharts/core':
+        specifier: ^5.2.0
+        version: 5.2.0
+      d3:
+        specifier: ^7.9.0
+        version: 7.9.0
+      rxjs:
+        specifier: ^7.8.2
+        version: 7.8.2
+    devDependencies:
+      typescript:
+        specifier: ^5.9.2
+        version: 5.9.3
+      vite:
+        specifier: ^6.4.6
+        version: 6.4.6(@types/node@26.6.11)(jiti@2.6.1)(lightningcss@1.32.0)(terser@5.44.1)(yaml@2.9.0)
+
   packages/orbcharts:
     dependencies:
       '@orbcharts/core':
