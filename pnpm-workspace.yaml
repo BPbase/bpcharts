@@ -3,6 +3,7 @@ preferWorkspacePackages: false
 
 packages:
   - 'packages/@bpcharts/*'
+  - 'packages/bpcharts'
   - 'examples'
   - 'packages/@orbcharts/*'
   - 'packages/orbcharts'

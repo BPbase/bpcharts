@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.shared.json",
+  "compilerOptions": {
+    "declaration": true,
+    "outDir": "dist/es", "declarationDir": "dist/src",
+    "rootDir": "src"
+  },
+  "include": [
+    "src/**/*.ts"
+  ]
+}

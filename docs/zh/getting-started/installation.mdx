@@ -15,14 +15,25 @@ BPCharts 支援 JavaScript 與 TypeScript，不限定前端框架。
 
 ## 安裝套件
 
+安裝整合套件 `bpcharts`，即可取得圖表核心、蛛思主題與蛛思圖表，所有匯出都可從 `bpcharts` 匯入：
+
+```bash
+npm i bpcharts
+```
+
+```ts
+import { OrbCharts, choose, RankBubblePlot, keywordClassic } from 'bpcharts'
+```
+
+也可以只安裝需要的個別套件，匯出名稱相同：
+
 ```bash
 npm i @orbcharts/core @bpcharts/theme-choose @bpcharts/plugin-choose
 ```
 
-> **注意**：BPCharts 目前尚未發布至 npm，以上為發布後的安裝方式。
-
 | 套件 | 用途 |
 |---|---|
+| `bpcharts` | 整合套件，轉出下列三個套件；另提供自帶依賴的 UMD 檔，可用 CDN 的 `<script>` 載入，全域變數為 `bpcharts` |
 | `@orbcharts/core` | 圖表核心，提供 `OrbCharts` 類別與資料處理。兩個 BPCharts 套件都以 `^5.2.0` 宣告為 peer dependency |
 | `@bpcharts/theme-choose` | 蛛思主題與色票 |
 | `@bpcharts/plugin-choose` | 蛛思圖表與控制元件 |

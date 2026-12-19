@@ -78,7 +78,7 @@ pnpm dev
 
 - [蛛思 Theme](docs/zh/api/theme.mdx) · [模組實作](packages/@bpcharts/theme-choose/src/index.ts)
 - [蛛思 Plugin](docs/zh/plugins/choose.mdx) · [模組實作](packages/@bpcharts/plugin-choose/src/index.ts)
-- `@bpcharts/theme-choose`、`@bpcharts/plugin-choose` 供工作區使用，輸出 ESM、UMD 和型別。單站開發時另開終端執行 `pnpm --filter @bpcharts/plugin-choose run dev:bp` 監看 Plugin。
+- `@bpcharts/theme-choose`、`@bpcharts/plugin-choose` 供工作區使用，輸出 ESM、UMD 和型別。整合套件 [`bpcharts`](packages/bpcharts/README.md) 轉出 core 與這兩個套件，另提供自帶依賴的 UMD。單站開發時另開終端執行 `pnpm --filter @bpcharts/plugin-choose run dev:bp` 監看 Plugin。
 - 上游 [BPbase/orbcharts](https://github.com/BPbase/orbcharts/tree/909f6bf217fcce066180aeca1d41ea389f027a8e) 和 [BPbase/bpcharts](https://github.com/BPbase/bpcharts/tree/909f6bf217fcce066180aeca1d41ea389f027a8e) 共同起點為 `909f6bf217fcce066180aeca1d41ea389f027a8e`。保留 [Apache 2.0](LICENSE)、[上游 README](README.orbcharts.md)、docs、測試及範例。主要異動見 [CHANGELOG](CHANGELOG.md)，上游歷史見 [CHANGELOG.orbcharts.md](CHANGELOG.orbcharts.md)。
 - 套件與範例的部分圖示改自 [Lucide](https://lucide.dev)（ISC 授權），聲明見 [THIRD_PARTY_NOTICES.md](packages/@bpcharts/plugin-choose/THIRD_PARTY_NOTICES.md)。
 - 本地 core 留作原始碼與測試對照。兩站、範例和套件消費端使用 npm `@orbcharts/core@5.2.0`。執行 `node scripts/check-core.mjs` 可驗證版本及實體路徑。上游工作流程已移到 `.github/workflows-disabled`，尚未啟用部署與發布。
