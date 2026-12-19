@@ -10,7 +10,9 @@
 
 ## [Unreleased]
 
-首次發布，版號 5.0.0。需要 `@orbcharts/core` ^5.2.0。
+## [5.0.0] - 2026-12-20
+
+首次發布。需要 `@orbcharts/core` ^5.2.0。
 
 ### Added
 
@@ -31,3 +33,6 @@
 - 評價分析組合 `evaluationRecipe`：以五個獨立圖表呈現情緒占比與正負詞彙排行。
 - 各 Plugin 提供參數型別、預設值與檢查。圖示以內嵌 SVG 繪製，不依賴宿主字型，宿主可直接把圖表匯出為 PNG。
 - 圖示：心情反應為自繪圖示；星等、頻道、皇冠、作者與熱詞角色圖示改自 [Lucide](https://lucide.dev)（ISC 授權，聲明見 `@bpcharts/plugin-choose` 的 `THIRD_PARTY_NOTICES.md`）。頻道以通用圖示表示，不使用平台標誌。`chooseIcons` 匯出各圖示的 SVG data URI；`roleIcons` 匯出熱詞角色的 24 × 24 線條路徑，請以描邊繪製。
+
+[Unreleased]: https://github.com/BPbase/bpcharts/compare/v5.0.0...HEAD
+[5.0.0]: https://github.com/BPbase/bpcharts/releases/tag/v5.0.0
