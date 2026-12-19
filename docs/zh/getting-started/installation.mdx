@@ -1,6 +1,6 @@
 ---
 title: 安裝
-description: 安裝 OrbCharts、準備容器，並用最小範例畫出第一張圖。
+description: 安裝 BPCharts、準備容器，並用最小範例畫出第一張圖。
 nav:
   group: 快速開始
   order: 1
@@ -11,71 +11,56 @@ related:
 
 # 安裝
 
-OrbCharts 是一個**資料驅動**的 JavaScript 圖表函式庫，以 D3.js 與 RxJS 為基礎。它支援 JavaScript 與 TypeScript，且**不限定前端框架**——你可以在純 JavaScript、React、Vue 或任何環境中使用。
+BPCharts 支援 JavaScript 與 TypeScript，不限定前端框架。
 
 ## 安裝套件
 
-安裝整合套件即可使用內建主題。
-
 ```bash
-npm i orbcharts
+npm i @orbcharts/core @bpcharts/theme-choose @bpcharts/plugin-choose
 ```
 
-`orbcharts` 完整收錄了 `@orbcharts/core`（核心引擎）、`@orbcharts/theme-basic`（主題）與 `@orbcharts/plugin-basic`（內建 Plugin 集合）的所有 API。若想依模組各自安裝、更精準地控制依賴，也可以個別安裝：
-
-```bash
-npm i @orbcharts/core @orbcharts/plugin-basic @orbcharts/theme-basic
-```
-
-（個別安裝時，import 改由各套件引入，如 `import { OrbCharts } from '@orbcharts/core'`。）
+> **注意**：BPCharts 目前尚未發布至 npm，以上為發布後的安裝方式。
 
 | 套件 | 用途 |
 |---|---|
-| `orbcharts` | 統合套件，re-export 以下三個套件的全部 API |
-| `@orbcharts/core` | 核心引擎，提供 `OrbCharts` 類別與資料處理 |
-| `@orbcharts/plugin-basic` | 內建 Plugin 集合（圖表、Tooltip、Legend 等） |
-| `@orbcharts/theme-basic` | 17 組亮暗主題 |
-
-六角分箱、流向圖、集合圖與文字雲可分別加裝 `@orbcharts/plugin-density`、`@orbcharts/plugin-flow`、`@orbcharts/plugin-set`、`@orbcharts/plugin-wordcloud`。
+| `@orbcharts/core` | 圖表核心，提供 `OrbCharts` 類別與資料處理。兩個 BPCharts 套件都以 `^5.2.0` 宣告為 peer dependency |
+| `@bpcharts/theme-choose` | 蛛思主題與色票 |
+| `@bpcharts/plugin-choose` | 蛛思圖表與控制元件 |
 
 ## 準備容器
 
-OrbCharts 會把圖表渲染成 SVG，填入你指定的 DOM 容器中。預設情況下，圖表會**自動填滿容器**，因此容器必須有**明確的寬度與高度**。
+圖表會填滿指定的 DOM 容器，容器必須有明確的寬度與高度。高度為 0 時不會顯示。
 
 ```html
-<div id="chart" style="width: 600px; height: 400px;"></div>
+<div id="chart" style="width: 600px; height: 420px;"></div>
 ```
-
-> **注意**：若容器沒有明確的寬高（例如高度為 `0`），圖表將無法顯示。詳細的尺寸與容器機制請見 [核心概念](/docs/getting-started/core-concepts)。
 
 ## 最小可執行範例
 
-以下是一個完整的最小範例，使用 `PartitionPlot` 的 `Pie` Layer 畫出圓餅圖，並加上 Tooltip 與 Legend：
+以 `RankBubblePlot` 畫出熱詞排行。每列都要有唯一且穩定的 `id`。
 
 ```ts
-import { orionSpur, OrbCharts, PartitionPlot, Tooltip, Legend } from 'orbcharts'
-import type { RawData } from 'orbcharts'
-
-const data: RawData = [
-  { series: 'A', value: 30 },
-  { series: 'B', value: 70 },
-  { series: 'C', value: 45 },
-  { series: 'D', value: 85 },
-]
+import { OrbCharts } from '@orbcharts/core'
+import { choose } from '@bpcharts/theme-choose'
+import { RankBubblePlot, keywordClassic } from '@bpcharts/plugin-choose'
 
 const chart = new OrbCharts(document.querySelector('#chart')!, {
-  theme: orionSpur,
-  data,
-  plugins: [new PartitionPlot({ Pie: {} }), new Tooltip(), new Legend()],
+  theme: choose,
+  data: [
+    { id: 'a', name: '花蓮', category: 'location', value: 420 },
+    { id: 'b', name: '溫泉', category: 'keyword', value: 383 },
+    { id: 'c', name: '晴旅旅行社', category: 'brand', value: 213 },
+  ],
+  plugins: [new RankBubblePlot({ ...keywordClassic, graphicRenderer: 'svg' })],
 })
 
-// 不再需要時記得銷毀，釋放資源與事件監聽
+// 不再需要時銷毀，釋放資源與事件監聽
 // chart.destroy()
 ```
 
-> **提示**：想了解這段程式碼每一行的作用，以及如何一步步建立它，請接著閱讀 [第一個圖表](/docs/getting-started/first-chart)。
+資料圖層支援 SVG 與 Canvas，以 `graphicRenderer` 切換，預設為 `canvas`。
 
 ## 相關連結
 
-- [第一個圖表](/docs/getting-started/first-chart) — 逐步建立並解釋上面的範例
-- [核心概念](/docs/getting-started/core-concepts) — 資料流、Plugin、Layer 與尺寸機制
+- [第一張圖](/docs/getting-started/first-chart)：用同一份資料換圖、更新資料與處理事件
+- [核心概念](/docs/getting-started/core-concepts)：資料列、Encoding、Plugin 與主題

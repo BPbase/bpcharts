@@ -41,7 +41,6 @@ export default defineConfig(({ mode }) => {
     resolve: isUmd
       ? {
           alias: {
-            '@orbcharts/core': path.resolve(__dirname, '../@orbcharts/core/src/index.ts'),
             '@orbcharts/plugin-basic': path.resolve(__dirname, '../@orbcharts/plugin-basic/src/index.ts'),
           }
         }

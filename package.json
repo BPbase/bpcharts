@@ -1,0 +1,23 @@
+{
+  "name": "bpcharts-workspace",
+  "private": true,
+  "packageManager": "pnpm@12.25.1",
+  "engines": { "node": "26.x" },
+  "scripts": {
+    "build:packages": "pnpm -r --filter './packages/**' run build && node scripts/check-core.mjs",
+    "build": "pnpm build:packages && pnpm --filter demo build && pnpm --filter site build",
+    "dev:demo": "pnpm --filter demo dev --port 3101",
+    "dev:site": "pnpm --filter site dev --port 3102",
+    "dev": "pnpm --parallel --filter demo --filter site --filter @bpcharts/plugin-choose --filter @bpcharts/theme-choose run dev:bp",
+    "watch:theme": "pnpm --filter @bpcharts/theme-choose run dev:bp",
+    "test": "node --test examples/example.test.mjs && pnpm -r --filter './packages/**' run test",
+    "test:theme": "pnpm --filter @bpcharts/theme-choose test",
+    "test:smoke": "node scripts/smoke.mjs",
+    "test:choose": "node scripts/check-choose.mjs",
+    "test:standard": "node scripts/check-standard.mjs",
+    "test:trends": "node scripts/check-trends.mjs",
+    "test:uses": "node scripts/check-uses.mjs",
+    "test:details": "node scripts/check-details.mjs",
+    "test:visual": "pnpm --filter demo test:visual"
+  }
+}

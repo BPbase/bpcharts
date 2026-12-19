@@ -2,13 +2,13 @@
 
 import { useMemo } from 'react'
 import { useSearchParams } from 'next/navigation'
-import * as presets from '@orbcharts/theme-basic'
+import * as presets from '@/lib/examples/themes'
 import catalog from '@/lib/examples/demo-palettes'
 
 export function usePalette() {
   const params = useSearchParams()
   const palette = catalog.themes.find(p => p.id === params.get('theme')) ?? catalog.themes[0]
-  const mode = params.get('mode') === 'dark' ? 'dark' : 'light'
+  const mode = palette.id !== 'choose' && params.get('mode') === 'dark' ? 'dark' : 'light'
   const theme = useMemo(() => ({ ...presets[palette.id], colorScheme: mode } as const), [palette, mode])
   function select(id: string, appearance: string) {
     const url = new URL(window.location.href)

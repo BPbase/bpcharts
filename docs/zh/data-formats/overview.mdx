@@ -1,144 +1,57 @@
 ---
-title: 資料格式概述
-description: 認識 OrbCharts 的核心設計——資料格式（ModelType），以及 RawData 如何透過 Encoding 轉換為圖表。
+title: 蛛思資料表
+description: 熱詞、每日聲量與共現三張資料表，以及各自能畫出的圖。
 nav:
-  group: 資料格式
+  group: 資料
   order: 1
 related:
   - /docs/data-formats/series
-  - /docs/getting-started/core-concepts
+  - /docs/data-formats/graph
 ---
 
-# 資料格式概述
+# 蛛思資料表
 
-OrbCharts 是一個**資料驅動**的圖表函式庫。你不會直接「畫一張長條圖」，而是先**準備資料**，再選擇要套用的 Plugin。同一份資料格式可以對應多種視覺呈現。
+蛛思的查詢結果大多可以整理成三張平面資料表。官網首頁使用的就是這三張表，資料內容為虛構。
 
-理解「資料格式」是使用 OrbCharts 的第一步。
+## D1 熱詞
 
-## 什麼是資料格式（ModelType）
+每列是主題下的一個熱詞。
 
-OrbCharts 把所有資料歸納成 **5 種資料格式**，稱為 `ModelType`。每一種格式對應一類資料結構，也決定了它能搭配哪些 Plugin。
+| 欄位 | 說明 |
+|---|---|
+| `id` | 唯一且穩定的識別碼 |
+| `topic` | 主題 |
+| `name` | 熱詞 |
+| `type` | 類別：people、location、group、brand、keyword |
+| `count` | 則數，等於三種情緒的合計 |
+| `positive`、`neutral`、`negative` | 各情緒則數 |
+| `growth` | 成長倍數 |
 
-| 資料格式 | 資料特性 | 對應 Plugin |
-|---|---|---|
-| `series` | 單純的分類數值，無 X 軸概念 | PartitionPlot、OrbitPlot、WordCloudPlot、SetPlot |
-| `grid` | 具有「類別軸」與「數值軸」的二維資料 | GridPlot、RacingPlot、RankPlot、MatrixPlot、PolarPlot |
-| `multivariate` | 多維度數值（X / Y / Z…） | ScatterPlot、RangePlot、DistributionPlot、TimelinePlot、ScatterPlotWithHexbin |
-| `graph` | 節點（nodes）與連線（edges） | NetworkPlot、FlowPlot、MatrixPlot（鄰接矩陣） |
-| `tree` | 父子層級關係 | HierarchyPlot |
+可畫：熱詞排行（`RankBubblePlot`）、情緒堆疊（`ComparisonPlot`）、評價用詞（`RankPanelPlot`）、文章占比環（`ProgressPlot`）。
 
-> **提示**：你不需要在程式中手動指定 ModelType。當你選擇某個 Plugin（例如 `GridPlot`），OrbCharts 會自動以對應的資料格式（`grid`）來解讀你的資料。
+## D2 每日聲量
 
-## 資料流：從 RawData 到圖表
+每列是一個主題在某天、某頻道的則數。
 
-OrbCharts 的資料處理是一條單向管線：
+| 欄位 | 說明 |
+|---|---|
+| `topic`、`date`、`channel` | 主題、日期（YYYY-MM-DD）、頻道 |
+| `count`、`positive`、`neutral`、`negative` | 則數與各情緒則數 |
 
-```
-RawData（你提供的原始資料）
-   ↓ 透過 Encoding 對應欄位
-ModelData（標準化後的模型資料）
-   ↓ Plugin 計算座標 + Theme 上色
-SVG / Canvas（畫面輸出）
-```
+可畫：情緒或主題趨勢（`TrendPlot`）、頻道日曆（`DotMatrixPlot`）、頻道比例與情緒比例（`SharePlot`）、主題比較（`ComparisonPlot`）、頻道來源（`RankPanelPlot`）。主題層級的總量以 `value.aggregate: 'sum'` 從明細加總，不需另建彙總表。
 
-你只需要負責**最上層的 RawData**，其餘轉換由 OrbCharts 完成。
+## D3 共現
 
-## RawData 的基本結構
+每列是同一主題下兩個熱詞同時出現的則數。
 
-`RawData` 是一個物件陣列，每個物件代表一筆資料：
+| 欄位 | 說明 |
+|---|---|
+| `topic` | 主題 |
+| `source`、`target` | 兩個熱詞，可寫 D1 的 `id` 或 `name` |
+| `count` | 共現則數 |
 
-```ts
-import type { RawData } from '@orbcharts/core'
+D1 與 D3 合併後交給 `RadialRelationPlot`，畫出熱詞影響力與熱詞網絡。說明見 [Graph](/docs/data-formats/graph)。
 
-const data: RawData = [
-  { series: 'A', category: 'category1', value: 30 },
-  { series: 'A', category: 'category2', value: 20 },
-  { series: 'B', category: 'category1', value: 70 },
-]
-```
+## 不放在三張表的圖
 
-每一筆資料可使用以下欄位：
-
-| 欄位 | 型別 | 用途 |
-|---|---|---|
-| `value` | `number \| null` | 數值 |
-| `series` | `string` | PartitionPlot、OrbitPlot、WordCloudPlot、SetPlot |
-| `category` | `string` | 類別（常用於軸標籤） |
-| `x` / `y` / `z` | `number \| null` | 多維度數值（multivariate 用） |
-| `dataset` | `string` | 資料集名稱 |
-| `id` | `string` | 唯一識別（graph / tree 必填） |
-| `name` | `string` | 顯示名稱 |
-| `source` / `target` | `string` | 連線的來源 / 目標節點（graph 用） |
-| `parent` | `string` | 父節點 id（tree 用） |
-| `data` | `any` | 自訂附加資料 |
-
-> **注意**：`id`、`name`、`source`、`target`、`parent`、`data` 為固定欄位名稱；而 `value`、`series`、`category`、`x`、`y`、`z`、`dataset` 的欄位名稱**可透過 Encoding 自訂**（見下節）。
-
-### 單一資料集與多資料集
-
-`RawData` 可以是一維或二維陣列：
-
-```ts
-// 一維：單一資料集
-const data: RawData = [
-  { series: 'A', value: 30 },
-  { series: 'B', value: 70 },
-]
-
-// 二維：多個資料集（外層每個陣列是一個 dataset）
-const data: RawData = [
-  [{ series: 'A', value: 30 }, { series: 'B', value: 70 }],
-  [{ series: 'A', value: 40 }, { series: 'B', value: 60 }],
-]
-```
-
-多資料集常用於需要「多個時間點 / 多份資料切換」的情境，例如競速圖（RacingPlot）。
-
-## Encoding：欄位對應
-
-`Encoding` 決定 OrbCharts 要用 RawData 的「哪個欄位」來解讀「哪個資料維度」。預設情況下，欄位名稱與資料維度同名，因此**多數情況你不需要設定 Encoding**。
-
-以下是預設值：
-
-```ts
-const defaultEncoding = {
-  dataset:  { from: 'dataset',  sort: 'original' },
-  series:   { from: 'series',   sort: 'original' },
-  category: { from: 'category', sort: 'original' },
-  value:    { from: 'value',    sort: 'original', aggregate: 'none' },
-  multivariate: [
-    { from: 'x', name: 'x' },
-    { from: 'y', name: 'y' },
-    { from: 'z', name: 'z' },
-  ],
-  color: { by: 'series' },
-}
-```
-
-如果你的資料欄位名稱不同（例如用 `amount` 而非 `value`），可以透過 Encoding 對應：
-
-```ts
-import { orionSpur } from '@orbcharts/theme-basic'
-
-const chart = new OrbCharts(element, {
-  theme: orionSpur,
-  data,
-  encoding: {
-    value: { from: 'amount' },   // 改用 amount 欄位作為數值
-  },
-})
-```
-
-> **提示**：`aggregate` 預設為 `'none'`，代表**每一筆 RawData 都會獨立成為一個資料點**，不會自動加總。若要把相同分組的數值加總，可設定 `value: { aggregate: 'sum' }`。
-
-> **寬表格**：一筆資料有多個數值欄位（例如 `month, revenue, growthRate`）時，不需要轉成一列一個數值，可用 [`value.fold`](/docs/api/encoding#寬表格多個數值展開成-series) 把這些欄位展開成 series。
-
-## 接下來
-
-每一種資料格式都有獨立的說明頁，包含完整欄位、範例與對應 Plugin：
-
-- [Series 格式](/docs/data-formats/series) — 最簡單的分類數值
-- [Grid 格式](/docs/data-formats/grid) — 類別軸 × 數值軸
-- [Multivariate 格式](/docs/data-formats/multivariate) — 多維數值
-- [Graph 格式](/docs/data-formats/graph) — 節點與連線
-- [Tree 格式](/docs/data-formats/tree) — 層級結構
+議題聚類、觀點、作者、相關度與連結度等指標由後端另外計算，或屬於不同的資料來源。這些圖的資料格式見各 Plugin 文件。

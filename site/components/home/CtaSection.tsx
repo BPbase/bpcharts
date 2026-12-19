@@ -6,7 +6,7 @@ import { CopyButton } from './CopyButton'
 import { Reveal } from './Reveal'
 
 /** 與文件「安裝」頁一致的安裝指令 */
-const INSTALL_COMMAND = 'npm i orbcharts'
+const INSTALL_COMMAND = 'npm i @orbcharts/core @bpcharts/theme-choose @bpcharts/plugin-choose'
 
 export async function CtaSection() {
   const t = await getTranslations('Home.Cta')

@@ -43,5 +43,5 @@ export function useDemoCarousel(count: number) {
     setViewIndex(index)
   }, [])
 
-  return { viewIndex, rootRef, select, hasEnteredView, codeOpen, setCodeOpen }
+  return { viewIndex, rootRef, select, inView, hasEnteredView, codeOpen, setCodeOpen }
 }

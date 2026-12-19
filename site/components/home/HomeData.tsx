@@ -1,38 +1,33 @@
 'use client'
-import { createContext, useContext, useMemo, useState, type ReactNode } from 'react'
-import { useLocale } from 'next-intl'
-import { fields, homeDemoData, type DemoDataset } from '@/lib/home-demo-data'
+import { createContext, useContext, useState, type ReactNode } from 'react'
+import { emotionFields, homeTables, type TableKey, type Tables } from '@/lib/home-demo-data'
 
-export type Row = Record<string, string | number | null>
-export type TableKey = 'entities' | 'edges' | 'treeGroups'
-type Tables = Record<TableKey, Row[]>
+export type { Row, TableKey } from '@/lib/home-demo-data'
+
 type HomeData = {
   tables: Tables
-  datasets: Record<DemoDataset, Row[]>
-  edit: (table: TableKey, index: number, key: string, value: number | string) => void
+  /** 目前滑入或顯示中的圖表所讀取的資料表與欄位，供資料表標示 */
+  focus: { table: TableKey; tables: TableKey[]; fields: string[] } | null
+  setFocus: (focus: HomeData['focus']) => void
+  edit: (table: TableKey, index: number, key: string, value: number) => void
 }
 const Context = createContext<HomeData | null>(null)
 
 export function HomeDataProvider({ children }: { children: ReactNode }) {
-  const locale = useLocale()
-  const [tables, setTables] = useState<Tables>(() => homeDemoData(locale))
-  const datasets = useMemo(() => ({
-    flat: tables.entities, graph: [...tables.entities, ...tables.edges], tree: [...tables.entities, ...tables.treeGroups],
-  }), [tables])
-  function edit(table: TableKey, index: number, key: string, value: number | string) {
-    setTables(previous => {
+  const [tables, setTables] = useState<Tables>(() => homeTables())
+  const [focus, setFocus] = useState<HomeData['focus']>(null)
+  function edit(table: TableKey, index: number, key: string, value: number) {
+    setTables((previous) => {
       const rows = previous[table].slice()
-      rows[index] = { ...rows[index], [key]: value }
-      const f = fields(locale)
-      if (table === 'edges' && key === f.revenue) rows[index].name = value + '%'
-      if (table === 'entities') {
-        if (key === f.revenue || key === f.profit) rows[index][f.margin] = rows[index][f.revenue]
-          ? Number((100 * Number(rows[index][f.profit]) / Number(rows[index][f.revenue])).toFixed(1)) : null
-      }
+      const row = { ...rows[index], [key]: value }
+      // 總則數是三種情緒之和，改情緒時一併更新。
+      if ((emotionFields as readonly string[]).includes(key))
+        row.count = emotionFields.reduce((n, k) => n + Number(row[k]), 0)
+      rows[index] = row
       return { ...previous, [table]: rows }
     })
   }
-  return <Context.Provider value={{ tables, datasets, edit }}>{children}</Context.Provider>
+  return <Context.Provider value={{ tables, focus, setFocus, edit }}>{children}</Context.Provider>
 }
 export function useHomeData() {
   const context = useContext(Context)

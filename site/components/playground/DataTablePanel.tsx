@@ -14,9 +14,12 @@ interface Props {
 }
 
 /** 將輸入字串轉回資料值：空字串 → null；數字字串 → number；其餘 → string */
-function parseCellInput(raw: string): string | number | null {
+function parseCellInput(raw: string, key: string): ExampleDatum[string] {
   const trimmed = raw.trim()
   if (trimmed === '') return null
+  if (key === 'data' && trimmed.startsWith('{')) {
+    try { return JSON.parse(trimmed) } catch { return raw }
+  }
   const num = Number(trimmed)
   if (!Number.isNaN(num) && trimmed !== '') return num
   return trimmed
@@ -57,7 +60,7 @@ export function DataTablePanel({ data, onChange }: Props) {
 
   const commitCell = (rowIndex: number, col: string, raw: string) => {
     const newRows = rows.map((row, i) =>
-      i === rowIndex ? { ...row, [col]: parseCellInput(raw) } : row
+      i === rowIndex ? { ...row, [col]: parseCellInput(raw,col) } : row
     )
     updateRows(newRows)
     setEditing(null)
@@ -128,7 +131,8 @@ export function DataTablePanel({ data, onChange }: Props) {
                 <td className="border-b px-2 py-1 text-muted-foreground">{rowIndex + 1}</td>
                 {columns.map((col) => {
                   const isEditing = editing?.row === rowIndex && editing.col === col
-                  const value = row[col]
+                  const cell = row[col]
+                  const value = cell && typeof cell === 'object' ? JSON.stringify(cell) : cell
                   return (
                     <td key={col} className="border-b p-0">
                       {isEditing ? (

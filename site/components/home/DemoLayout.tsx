@@ -5,20 +5,24 @@ import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import type { ReactNode, Ref } from 'react'
 
-export function DemoLayout({ rootRef, labels, groupLabel, viewIndex, select, chart, caption, codeOpen, setCodeOpen, children }: {
+export function DemoLayout({ rootRef, labels, groupLabel, viewIndex, select, chart, caption, chartHeight, plotHeight, codeOpen, setCodeOpen, children }: {
   rootRef?: Ref<HTMLDivElement>
   labels: string[]
   groupLabel: string
   viewIndex: number
   select: (index: number) => void
   caption?: string
+  /** 固定圖表高度（px）；未提供時依寬度維持 4:3／16:10 */
+  chartHeight?: number
+  /** 圖表本身的高度（px），在 chartHeight 內垂直置中 */
+  plotHeight?: number
   codeOpen: boolean
   setCodeOpen: (open: boolean) => void
   chart: ReactNode
   children: ReactNode
 }) {
   const id = useId()
-  const t = useTranslations('Home.companyTable')
+  const t = useTranslations('Home.dataTable')
   return (
     <div data-demo-card ref={rootRef} className="min-w-0">
       {/* 圖表卡片（毛玻璃容器） */}
@@ -58,9 +62,12 @@ export function DemoLayout({ rootRef, labels, groupLabel, viewIndex, select, cha
         <div
           role="img"
           aria-label={labels[viewIndex]}
-          className="mt-4 aspect-[4/3] w-full sm:aspect-[16/10]"
+          className={cn('mt-4 flex w-full items-center', !chartHeight && 'aspect-[4/3] sm:aspect-[16/10]')}
+          style={chartHeight ? { height: chartHeight } : undefined}
         >
-          {chart}
+          <div className="h-full w-full" style={plotHeight ? { height: plotHeight } : undefined}>
+            {chart}
+          </div>
         </div>
         {caption && <p className="mt-2 text-center text-sm text-muted-foreground">{caption}</p>}
           </div>

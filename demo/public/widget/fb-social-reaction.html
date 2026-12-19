@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<title>BPCharts · fb-social-reaction</title>
+<script>
+  // Preview only. Keep credentials out of the demo URL and the document referrer.
+  const input = new URLSearchParams(location.search)
+  const url = new URL('../choose/embed-w02', location.href)
+  for (const key of ['keyword','size','type','origin']) {
+    if (input.has(key)) url.searchParams.set(key, input.get(key))
+  }
+  location.replace(url)
+</script>
+</html>

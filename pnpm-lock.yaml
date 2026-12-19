@@ -1,3 +1,180 @@
+---
+lockfileVersion: '9.0'
+
+importers:
+
+  .:
+    configDependencies: {}
+    packageManagerDependencies:
+      pnpm:
+        specifier: 12.25.1
+        version: 12.25.1
+
+packages:
+
+  '@pnpm/exe.android-arm64@12.25.1':
+    resolution: {integrity: sha512-QHXIyWMsuntq05xq9twYS6upQZS2TYeJIfmBWDFw1Xyi8XQxiaD06DSTWwZYjR38GwOP/dveeMC2jk2Y68IAAg==}
+    cpu: [arm64]
+    os: [android]
+
+  '@pnpm/exe.android-x64@12.25.1':
+    resolution: {integrity: sha512-bOJZTzi5c0MrI8xn6qU+0QzYu3gHMUtwLxb8ZRzuk/by7u6XhGXpn+gfppw7BF3te+rxpqK/mSR2PXb40d/7kg==}
+    cpu: [x64]
+    os: [android]
+
+  '@pnpm/exe.darwin-arm64@12.25.1':
+    resolution: {integrity: sha512-NXG2kaXA7ui3T7aznhAmG8AwWZ/BmKkxqT9DIIQJ0jU1jLKkRhGce1gbyJ+RAeGKx0HcRHAJbRi38lcHgpCteA==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@pnpm/exe.darwin-x64@12.25.1':
+    resolution: {integrity: sha512-cDnnUeocsg6ESvgjxTs9az5SUt9MEaINaMKGzAEqrfFMCRvaYgkC+0Ct7eYb/41i9WYPvd9DFv8H29LHECwcVA==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@pnpm/exe.freebsd-x64@12.25.1':
+    resolution: {integrity: sha512-LEDM+BE5BdYEetfEHKSD9f5IhOWmMAHix9bMqhds6dn3cMICNQeJZQaoimwUDeVVAR8yMtvaDwRZGuWXOq5gJw==}
+    cpu: [x64]
+    os: [freebsd]
+
+  '@pnpm/exe.linux-arm64-musl@12.25.1':
+    resolution: {integrity: sha512-LtURUp1sJoS0ENQtKLk+oTI7oSlcEDHl3SOxxS8AUD/FTmP1AM1htwYwxi+91J+MTinOYqcUFrgb1f87Zn1Vfw==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@pnpm/exe.linux-arm64@12.25.1':
+    resolution: {integrity: sha512-55Ni6+zebnL2zdvKq23tZCEWbtPSMKeQ1MwJAwqDqS/VjD/Z6hT0BlJSTFvHKUgrWOBxnH501iTIyQgLVD+Cfw==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.linux-loong64@12.25.1':
+    resolution: {integrity: sha512-52Fzal3IdcqsJ1kChNZC00JoFcwA9tDem/qTuZxpeJcc0KTALXTI5U/LbVF1+OXBfn72ADjS0Hxewkng7Q1iBA==}
+    cpu: [loong64]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.linux-ppc64@12.25.1':
+    resolution: {integrity: sha512-x3b9VQyrmHi1IIejDGqZWrdmgbtTV/qgE3Sca0NVYmY6gT1cAvkKFq6tQvHJEgeEdny7hGKl+1sk6YkKRs1Sfg==}
+    cpu: [ppc64]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.linux-riscv64@12.25.1':
+    resolution: {integrity: sha512-lPQ5PjYog/N07VsOBEZr661GgZ7y39wQLRCviHcL4RfpMBpe4XeJKK3W7YKl9NJz6+5/nzMYYfTcvZPFLWuMvA==}
+    cpu: [riscv64]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.linux-s390x@12.25.1':
+    resolution: {integrity: sha512-5kdJeOXns1O/PYqdR2Zk/0ci/0mCz1LhaJDIA6NiqNdgFxwCC6ufRTBiu9u4FB/F2MWBLPDtyHxwzpcbBFCP9Q==}
+    cpu: [s390x]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.linux-x64-musl@12.25.1':
+    resolution: {integrity: sha512-GRsFj54bSmdhceZwrA+zReMfGJw6X6qpC4pJh6iLaUcy3p0fG7A7Zqr70AKmtzvW1Zm2VGkeeIzja6QSkN09Vw==}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@pnpm/exe.linux-x64@12.25.1':
+    resolution: {integrity: sha512-Db2T6CtSNO8hjG6FISkOaZ2PW/OpynoXcT+jWEh44xDgSBt68rgbjGIbzjXSKJ+vH2mkoUxaUZCcLLusBVqelw==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.netbsd-x64@12.25.1':
+    resolution: {integrity: sha512-2hU5yNM/C8FT5eqbrNzB+0yGw/SS3oMJ1afk8pXEDsGU4vWdiiWxSqQ0kM8GHIvCDa/qRyw9ns98XWu5KZxxiA==}
+    cpu: [x64]
+    os: [netbsd]
+
+  '@pnpm/exe.win32-arm64@12.25.1':
+    resolution: {integrity: sha512-v7YduE+TgEid1AiIThVBmYBnF0dj6vtk3ymcCkcM5FvanAM8MXoZhSiQYayQruh8xDwTXf5n8Zgn1OOi8WtqDg==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@pnpm/exe.win32-x64@12.25.1':
+    resolution: {integrity: sha512-cMfLsOE4zxSYBZYWyK1tr6BvCKVDyC81CnZg953t/6MEL592D8gk0eGdHQilEcd+yO+o6Ey1W9LLQdjl7pglsQ==}
+    cpu: [x64]
+    os: [win32]
+
+  pnpm@12.25.1:
+    resolution: {integrity: sha512-psZ31wNNPXmvE28z2zPNbUEz1z+lZaBr1kqPCW0lN92HoI1o4Y/zd3cf9RwY4uwxvgO0RnDrGeJBiQ6uOu0Bag==}
+    engines: {node: '>=18'}
+    hasBin: true
+
+snapshots:
+
+  '@pnpm/exe.android-arm64@12.25.1':
+    optional: true
+
+  '@pnpm/exe.android-x64@12.25.1':
+    optional: true
+
+  '@pnpm/exe.darwin-arm64@12.25.1':
+    optional: true
+
+  '@pnpm/exe.darwin-x64@12.25.1':
+    optional: true
+
+  '@pnpm/exe.freebsd-x64@12.25.1':
+    optional: true
+
+  '@pnpm/exe.linux-arm64-musl@12.25.1':
+    optional: true
+
+  '@pnpm/exe.linux-arm64@12.25.1':
+    optional: true
+
+  '@pnpm/exe.linux-loong64@12.25.1':
+    optional: true
+
+  '@pnpm/exe.linux-ppc64@12.25.1':
+    optional: true
+
+  '@pnpm/exe.linux-riscv64@12.25.1':
+    optional: true
+
+  '@pnpm/exe.linux-s390x@12.25.1':
+    optional: true
+
+  '@pnpm/exe.linux-x64-musl@12.25.1':
+    optional: true
+
+  '@pnpm/exe.linux-x64@12.25.1':
+    optional: true
+
+  '@pnpm/exe.netbsd-x64@12.25.1':
+    optional: true
+
+  '@pnpm/exe.win32-arm64@12.25.1':
+    optional: true
+
+  '@pnpm/exe.win32-x64@12.25.1':
+    optional: true
+
+  pnpm@12.25.1:
+    optionalDependencies:
+      '@pnpm/exe.android-arm64': 12.25.1
+      '@pnpm/exe.android-x64': 12.25.1
+      '@pnpm/exe.darwin-arm64': 12.25.1
+      '@pnpm/exe.darwin-x64': 12.25.1
+      '@pnpm/exe.freebsd-x64': 12.25.1
+      '@pnpm/exe.linux-arm64': 12.25.1
+      '@pnpm/exe.linux-arm64-musl': 12.25.1
+      '@pnpm/exe.linux-loong64': 12.25.1
+      '@pnpm/exe.linux-ppc64': 12.25.1
+      '@pnpm/exe.linux-riscv64': 12.25.1
+      '@pnpm/exe.linux-s390x': 12.25.1
+      '@pnpm/exe.linux-x64': 12.25.1
+      '@pnpm/exe.linux-x64-musl': 12.25.1
+      '@pnpm/exe.netbsd-x64': 12.25.1
+      '@pnpm/exe.win32-arm64': 12.25.1
+      '@pnpm/exe.win32-x64': 12.25.1
+
+---
 lockfileVersion: '9.0'
 
 settings:
@@ -25,11 +202,22 @@ packageExtensionsChecksum: sha256-GGg76Cfm9chEzeWEeOKMkdR2rxS8cCbBDdisGW8b+Ug=
 
 importers:
 
+  .: {}
+
   demo:
     dependencies:
-      '@orbcharts/core':
+      '@bpcharts/examples':
         specifier: workspace:*
-        version: link:../packages/@orbcharts/core
+        version: link:../examples
+      '@bpcharts/plugin-choose':
+        specifier: workspace:*
+        version: link:../packages/@bpcharts/plugin-choose
+      '@bpcharts/theme-choose':
+        specifier: workspace:*
+        version: link:../packages/@bpcharts/theme-choose
+      '@orbcharts/core':
+        specifier: 5.2.0
+        version: 5.2.0
       '@orbcharts/plugin-basic':
         specifier: workspace:*
         version: link:../packages/@orbcharts/plugin-basic
@@ -86,6 +274,68 @@ importers:
         specifier: ^5
         version: 5.9.3
 
+  examples:
+    dependencies:
+      '@bpcharts/plugin-choose':
+        specifier: workspace:*
+        version: link:../packages/@bpcharts/plugin-choose
+      '@bpcharts/theme-choose':
+        specifier: workspace:*
+        version: link:../packages/@bpcharts/theme-choose
+      '@orbcharts/core':
+        specifier: 5.2.0
+        version: 5.2.0
+      react:
+        specifier: 19.2.3
+        version: 19.2.3
+    devDependencies:
+      '@types/react':
+        specifier: ^19
+        version: 19.2.14
+
+  packages/@bpcharts/plugin-choose:
+    dependencies:
+      '@bpcharts/theme-choose':
+        specifier: workspace:^
+        version: link:../theme-choose
+      d3:
+        specifier: ^7.9.0
+        version: 7.9.0
+      rxjs:
+        specifier: ^7.8.2
+        version: 7.8.2
+    devDependencies:
+      '@orbcharts/core':
+        specifier: 5.2.0
+        version: 5.2.0
+      '@types/d3':
+        specifier: ^7.4.3
+        version: 7.4.3
+      typescript:
+        specifier: ^5.9.2
+        version: 5.9.3
+      vite:
+        specifier: ^6.4.6
+        version: 6.4.6(@types/node@26.6.11)(jiti@2.6.1)(lightningcss@1.32.0)(terser@5.44.1)(yaml@2.9.0)
+      vitest:
+        specifier: ^4.1.0
+        version: 4.1.12(@types/node@26.6.11)(vite@6.4.6(@types/node@26.6.11)(jiti@2.6.1)(lightningcss@1.32.0)(terser@5.44.1)(yaml@2.9.0))
+
+  packages/@bpcharts/theme-choose:
+    devDependencies:
+      '@orbcharts/core':
+        specifier: 5.2.0
+        version: 5.2.0
+      typescript:
+        specifier: ^5.9.2
+        version: 5.9.3
+      vite:
+        specifier: ^6.4.6
+        version: 6.4.6(@types/node@26.6.11)(jiti@2.6.1)(lightningcss@1.32.0)(terser@5.44.1)(yaml@2.9.0)
+      vitest:
+        specifier: ^4.1.0
+        version: 4.1.12(@types/node@26.6.11)(vite@6.4.6(@types/node@26.6.11)(jiti@2.6.1)(lightningcss@1.32.0)(terser@5.44.1)(yaml@2.9.0))
+
   packages/@orbcharts/core:
     dependencies:
       rxjs:
@@ -111,8 +361,8 @@ importers:
   packages/@orbcharts/plugin-basic:
     dependencies:
       '@orbcharts/core':
-        specifier: workspace:*
-        version: link:../core
+        specifier: 5.2.0
+        version: 5.2.0
       '@types/d3':
         specifier: ^7.4.3
         version: 7.4.3
@@ -142,8 +392,8 @@ importers:
   packages/@orbcharts/plugin-density:
     dependencies:
       '@orbcharts/core':
-        specifier: workspace:*
-        version: link:../core
+        specifier: 5.2.0
+        version: 5.2.0
       '@orbcharts/plugin-basic':
         specifier: workspace:*
         version: link:../plugin-basic
@@ -173,8 +423,8 @@ importers:
   packages/@orbcharts/plugin-flow:
     dependencies:
       '@orbcharts/core':
-        specifier: workspace:*
-        version: link:../core
+        specifier: 5.2.0
+        version: 5.2.0
       d3:
         specifier: ^7.9.0
         version: 7.9.0
@@ -207,8 +457,8 @@ importers:
   packages/@orbcharts/plugin-set:
     dependencies:
       '@orbcharts/core':
-        specifier: workspace:*
-        version: link:../core
+        specifier: 5.2.0
+        version: 5.2.0
       '@upsetjs/venn.js':
         specifier: ^2.0.0
         version: 2.0.0
@@ -238,8 +488,8 @@ importers:
   packages/@orbcharts/plugin-wordcloud:
     dependencies:
       '@orbcharts/core':
-        specifier: workspace:*
-        version: link:../core
+        specifier: 5.2.0
+        version: 5.2.0
       d3-cloud:
         specifier: ^1.2.7
         version: 1.2.9
@@ -264,11 +514,10 @@ importers:
         version: 4.1.12(@types/node@26.6.11)(vite@6.4.6(@types/node@26.6.11)(jiti@2.6.1)(lightningcss@1.32.0)(terser@5.44.1)(yaml@2.9.0))
 
   packages/@orbcharts/theme-basic:
-    dependencies:
-      '@orbcharts/core':
-        specifier: workspace:*
-        version: link:../core
     devDependencies:
+      '@orbcharts/core':
+        specifier: 5.2.0
+        version: 5.2.0
       typescript:
         specifier: ^5.9.2
         version: 5.9.3
@@ -282,8 +531,8 @@ importers:
   packages/orbcharts:
     dependencies:
       '@orbcharts/core':
-        specifier: workspace:*
-        version: link:../@orbcharts/core
+        specifier: 5.2.0
+        version: 5.2.0
       '@orbcharts/plugin-basic':
         specifier: workspace:*
         version: link:../@orbcharts/plugin-basic
@@ -315,6 +564,15 @@ importers:
 
   site:
     dependencies:
+      '@bpcharts/examples':
+        specifier: workspace:*
+        version: link:../examples
+      '@bpcharts/plugin-choose':
+        specifier: workspace:*
+        version: link:../packages/@bpcharts/plugin-choose
+      '@bpcharts/theme-choose':
+        specifier: workspace:*
+        version: link:../packages/@bpcharts/theme-choose
       '@codemirror/lang-javascript':
         specifier: ^6.2.5
         version: 6.2.5
@@ -334,23 +592,8 @@ importers:
         specifier: 16.5.0
         version: 16.5.0(@mdx-js/loader@3.1.1(supports-color@8.1.1)(webpack@5.104.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(esbuild@0.25.12)))(@mdx-js/react@3.1.1(@types/react@19.2.14)(react@19.2.4))(next@16.5.0(@babel/core@7.29.7(supports-color@8.1.1))(@playwright/test@1.65.1)(@types/node@26.6.11)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4))
       '@orbcharts/core':
-        specifier: workspace:*
-        version: link:../packages/@orbcharts/core
-      '@orbcharts/plugin-basic':
-        specifier: workspace:*
-        version: link:../packages/@orbcharts/plugin-basic
-      '@orbcharts/plugin-density':
-        specifier: workspace:*
-        version: link:../packages/@orbcharts/plugin-density
-      '@orbcharts/plugin-flow':
-        specifier: workspace:*
-        version: link:../packages/@orbcharts/plugin-flow
-      '@orbcharts/plugin-set':
-        specifier: workspace:*
-        version: link:../packages/@orbcharts/plugin-set
-      '@orbcharts/plugin-wordcloud':
-        specifier: workspace:*
-        version: link:../packages/@orbcharts/plugin-wordcloud
+        specifier: 5.2.0
+        version: 5.2.0
       '@orbcharts/theme-basic':
         specifier: workspace:*
         version: link:../packages/@orbcharts/theme-basic
@@ -1211,6 +1454,9 @@ packages:
   '@nolyfill/is-core-module@1.0.39':
     resolution: {integrity: sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==}
     engines: {node: '>=12.4.0'}
+
+  '@orbcharts/core@5.2.0':
+    resolution: {integrity: sha512-14OimI4FPC8WdB3RsWcx502cdt5AwXVmtDMCPLJ7SjIH6do8UgrecmStjb5sKiyMgcMPdZAC9ZZnJ6KJbVaetg==}
 
   '@parcel/watcher-android-arm64@2.6.0':
     resolution: {integrity: sha512-trgpLSCKRC/huFjXX/Smh+0sWe4+YtKfktIToiMl59ghz7z+qkH6kMvNnUbLyRs9N11t8l4svSCs1+5B3rOAhA==}
@@ -6361,6 +6607,10 @@ snapshots:
 
   '@nolyfill/is-core-module@1.0.39': {}
 
+  '@orbcharts/core@5.2.0':
+    dependencies:
+      rxjs: 7.8.2
+
   '@parcel/watcher-android-arm64@2.6.0':
     optional: true
 
@@ -9051,7 +9301,7 @@ snapshots:
 
   estree-walker@3.0.3:
     dependencies:
-      '@types/estree': 1.0.8
+      '@types/estree': 1.0.11
 
   esutils@2.0.3: {}
 

@@ -9,7 +9,7 @@ export default function GlobalError({
   reset: () => void
 }) {
   return (
-    <html lang="en">
+    <html lang="zh-Hant-TW">
       <body style={{ backgroundColor: '#131417', color: '#ffffff', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: 0, fontFamily: 'sans-serif' }}>
         <div style={{ textAlign: 'center', padding: '2rem', maxWidth: '600px' }}>
           <h2 style={{ fontSize: '2rem', margin: '0 0 1rem 0', color: '#f56565' }}>Something went wrong!</h2>

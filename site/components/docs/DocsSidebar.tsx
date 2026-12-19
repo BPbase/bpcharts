@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { Menu, X } from 'lucide-react'
 import { Link } from '@/lib/i18n/navigation'
 import type { NavSection } from '@/lib/docs'
@@ -12,18 +12,16 @@ import { cn } from '@/lib/utils'
 function NavList({
   sections,
   pathname,
-  locale,
   homeLabel,
   onNavigate,
 }: {
   sections: NavSection[]
   pathname: string
-  locale: string
   homeLabel: string
   onNavigate?: () => void
 }) {
   const t = useTranslations('Docs')
-  const isHomeActive = pathname === `/${locale}/docs`
+  const isHomeActive = pathname === '/docs'
   return (
     <nav className="flex flex-col gap-6" aria-label={t('navigation')}>
       {/* 文件首頁連結 */}
@@ -47,7 +45,7 @@ function NavList({
           </p>
           <ul className="flex flex-col gap-0.5">
             {section.items.map((item) => {
-              const isActive = pathname === `/${locale}${item.href}`
+              const isActive = pathname === item.href
               return (
                 <li key={item.href}>
                   <Link
@@ -74,10 +72,9 @@ function NavList({
 
 export function DocsSidebar({ sections }: { sections: NavSection[] }) {
   const pathname = usePathname()
-  const locale = useLocale()
   const [open, setOpen] = useState(false)
   const t = useTranslations('Docs')
-  const homeLabel = locale === 'zh' ? '總覽' : 'Overview'
+  const homeLabel = '總覽'
 
   return (
     <>
@@ -99,7 +96,6 @@ export function DocsSidebar({ sections }: { sections: NavSection[] }) {
           <NavList
             sections={sections}
             pathname={pathname}
-            locale={locale}
             homeLabel={homeLabel}
             onNavigate={() => setOpen(false)}
           />
@@ -112,7 +108,6 @@ export function DocsSidebar({ sections }: { sections: NavSection[] }) {
           <NavList
             sections={sections}
             pathname={pathname}
-            locale={locale}
             homeLabel={homeLabel}
           />
         </div>

@@ -121,7 +121,7 @@ export function ExampleChart({ exampleId, className }: Props) {
 
     // 靜態圖等進場與版面更新停下再取圖，避免快速捲動留下半透明的畫面。
     // 播放中的範例則保留離開時的影格。
-    const playing = spec.chart.plugins.some(p => p.type === 'RacingPlot' || p.params?.FramePlayer)
+    const playing = spec.chart.plugins.some(p => p.params?.FramePlayer)
     const scheduleCapture = () => {
       window.clearTimeout(captureTimer)
       captureTimer = window.setTimeout(capture, 120)

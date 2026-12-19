@@ -51,8 +51,7 @@ export function getParamHintLookup(section: ParamHintSection): ParamHintLookup {
 export function getParamDocsHref(section: ParamHintSection): string | null {
   if (section.kind === 'encoding') return '/docs/api/encoding'
   if (section.kind === 'theme') return '/docs/api/theme'
-  if (section.name === 'Legend') return '/docs/plugins/legend'
-  if (section.name === 'Tooltip') return '/docs/plugins/tooltip'
+  if (section.name === 'StackedLegend' || section.name === 'ChooseTooltip') return '/docs/plugins/standard'
   const meta = pluginMeta[section.name as ChartPluginKey]
   return meta ? `/docs/plugins/${meta.docsSlug}` : null
 }

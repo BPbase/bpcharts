@@ -1,0 +1,253 @@
+---
+title: 蛛思搜尋與比較
+description: 用標準圖表與控制元件組合搜尋、比較和 Beta 版面。
+nav:
+  group: Plugins
+  order: 25
+charts:
+  - s03
+  - s04
+  - s06
+  - s07
+  - s08
+  - s09
+  - s10
+  - c01
+  - c02
+  - c03
+  - c04
+  - c05
+  - c06
+  - c07
+  - c08
+  - c09
+  - c10
+  - b01
+  - b02
+  - b03
+  - h01
+  - a01
+  - a02
+  - m01
+  - d01
+  - d02
+  - w01
+  - w02
+  - w03
+  - w04
+related:
+  - /docs/plugins/choose
+  - /docs/data-formats/series
+---
+
+# 蛛思搜尋與比較
+
+[開啟組合頁](/choose/dashboard) 可切換搜尋 5 或 10 張、比較 6、8 或 10 張，以及 Beta 自訂版。單圖頁提供合成資料、SVG 和 Canvas、原版截圖、明細、PNG 與遊樂場入口。H01 僅供展示。
+
+## 更新資料
+
+容器需有寬高。沿用同一個圖表實例並使用穩定的 `id`。主題色依主題在 core 資料中的順序（`categoryIndex` 或 `seriesIndex`），要保留原色序時傳入完整主題，再以 `hidden` 等參數隱藏。數值更新會從當前影格接續。
+
+```ts
+import { OrbCharts } from '@orbcharts/core'
+import { choose } from '@bpcharts/theme-choose'
+import { ComparisonPlot, ChooseTooltip } from '@bpcharts/plugin-choose'
+
+const plot = new ComparisonPlot({ mode: 'bar', order: 'desc' })
+const data = [
+  { id: 'a', name: 'A', category: 'A', value: 50 },
+  { id: 'b', name: 'B', category: 'B', value: 40 }
+]
+const chart = new OrbCharts(el, { theme: choose, data, plugins: [plot, new ChooseTooltip()] })
+const sub = chart.context.event$.subscribe(({ eventName, data }) => {
+  if (eventName === 'click') console.log(data)
+})
+function update(value: number) {
+  chart.setData([{ ...data[0], value }, data[1]])
+}
+function dispose() {
+  sub.unsubscribe()
+  chart.destroy()
+}
+```
+
+## 圖表與單位
+
+各圖使用 core 的資料列，欄位經 [Encoding](/docs/api/encoding) 對應。遊樂場可直接編輯 JSON 物件。
+
+情緒以 `value.fold` 展開。fold 項目的 name 與 Plugin 參數 `emotionNames` 相符時視為該情緒，預設為「總聲量」「正面」「中立」「負面」，原始欄名可自訂。ComparisonPlot、SharePlot、RankPanelPlot、ProgressPlot 會依 core 的 `fold` 欄位把同一列的各情緒合併回一筆。沒有總聲量項目時，以三種情緒合計。`emotionEncoding()` 可產生對應的 fold。
+
+```ts
+import { emotionEncoding } from '@bpcharts/plugin-choose'
+
+const data = [{ id: 'a', name: '旅遊', category: '旅遊', positive: 40, neutral: 30, negative: 20 }]
+// 等同 { value: { fold: [{ from: 'positive', name: '正面' }, { from: 'neutral', name: '中立' }, { from: 'negative', name: '負面' }] } }
+const encoding = emotionEncoding()
+```
+
+共現關係使用 core 的 graph 模型：熱詞為節點，`source`、`target` 指向兩個節點 id 的列為連線，`value` 為共現則數。觀點占比以 `value.fold` 和則數一起讀取，雷達分數為「項目 × 主題」的列，議題熱詞為「議題 × 熱詞」的列，未完整日期改用 TrendPlot 的 `incompleteCategories` 參數。Plugin 不讀取 `data`，只把它原樣帶入點擊事件，宿主可放 `clusterId` 等自用資訊。
+
+- **ComparisonPlot** 用 `mode` 切換單條 bar、堆疊 stacked、分組 grouped、比例 rate。`palette` 可選 topic、keyword、beta。C07、C08 用 `category` 指定項目，`series` 是比較主題。C08 輸入 0 到 100。用 `order` 指定 input、asc 或 desc，`sortBy` 指定主題，`metric` 選情緒，`hidden` 排除序列或情緒，`barHeight` 設定條高。
+  - `betaLayout` 只用於 `palette: 'beta'` 的 `bar`、`stacked`、`grouped`。預設 `auto` 維持單行標題與原刻度。選 `compare` 時以 300px 高的座標軸為基準，依寬度調整刻度並換行顯示主題，最長的長條占軸寬 95%。用 `betaBarRows(width, titles, grouped).height` 計算容器高度，傳入畫面上的主題名稱，分組模式傳 `true`。建議寬度至少 280px。關閉某種情緒時，堆疊會合攏，分組會保留該位置。全關時保留名稱與前次刻度，未曾顯示時用資料範圍計算。只有可見的非零長條可以點擊。傳空陣列仍顯示空狀態。
+  - `topicLayout` 僅供 `palette: "topic"` 的 `bar` 與 `stacked` 使用。預設 `auto` 保留單行截字。`desktop` 和 `mobile` 讓名稱換行並擴大可點範圍，長數值另排，必要時上下錯開刻度。`topicBarRows(width, layout, stacked, rows).height` 依圖表寬度與當前資料計算所需高度。每列傳入 `{ title, values }`，單條只放一個值，堆疊放可見情緒的各段數值。建議寬度至少 280px。
+  - 僅在 `palette="topic"` 的 grouped、rate 啟用 `itemLabels="wrap"` 時，名稱按欄寬折行，每列使用一個完整命中區。長數字預留右邊界，若中間刻度縮至 10px 仍放不下就只標示兩端。以 `groupedItemRows(width, titles, minimum).height` 取得總列高，`minimum` 是原始單列高度。預設 `auto` 保留單行。
+  - `palette: "topic"` 的 `grouped`、`rate` 可選 `groupedLayout: "top"`。長條從上方每隔 18px 排列，列高至少 60px，隱藏後向上補位。全數隱藏仍可點項目。總量要保留原刻度時搭配 `groupedScale: "all"`。預設 `auto` 維持置中。
+  - `mode: 'grouped'` 搭配 `palette: 'topic'` 時，`groupedScale` 預設為 `visible`，只用可見主題決定比例。選擇 `all` 時，當前 `metric` 的最大值也計入隱藏主題。隱藏項仍不可見且無法點擊。
+  - 在 `mode: "stacked"` 且 `palette: "topic"` 時，`topicEmotionColors` 可傳入逐主題色票，例如 `[{ neutral: "#a5c3ef", positive: "#1357be", negative: "#263147" }]`。每項須有三個六位十六進位色碼。依主題在 category 中的順序取色，色點使用正面色。預設 `[]`，未涵蓋的主題沿用內建色票。
+  - `barMarkerColors` 預設為 `false`。在 `bar` 模式中設為 `true`，主題名稱旁的色點便與長條共用 `encoding.color` 指定的顏色。未指定的主題沿用原色票。
+- **RankPanelPlot** 依 `series` 分榜，`variant` 可選 opinion、author、views、channels。S06 的占比以 `total` 為分母，`auto` 時為各列合計。C05 以 `value.fold` 讀取則數與占比，占比項目的 name 由 `percentName` 指定，預設「占比」；沒有占比時以則數除以 `total`。core 會把 fold 展開後的 series 命名為「原 series + 空白 + fold name」，`encoding.color.assign` 仍可用原 series 指定色碼；色票索引則需以展開後的名稱指定。C06 的 `channels` 提示顯示主題、頻道和聲量則數，事件提供 `topic`、`channel` 和 `value`，不傳 `percent`。用 `filter` 切換情緒，`limit` 和 `expanded` 控制顯示筆數。
+  - `panelLayout` 預設為 `auto`。宿主可在手機斷點改用 `mobile`，C05 的觀點文字會依圖寬折行，數值與長條分行顯示。C06 的頻道名稱、則數與長條保持單列。只有 views 和 channels 使用這個設定。
+  - 比較卡可選 `panelLayout: 'compare'`，平板的 `compareTablet` 依卡寬分配頻道長條，手機可用 `compareMobile`。圖寬小於 500px 也會採手機排版。C05 依寬度將名稱與數值分行，手機長條另占一行，保留資料原百分比。C06 依該列則數預留寬度，名稱放不下才換行。兩者都不加千分位，點擊區涵蓋完整列高，既有 `auto`、`mobile` 不變。
+  - 使用比較卡時，從 `@bpcharts/plugin-choose` 匯入 `comparisonPanelHeight(variant, width, panelLayout, groups, limit, expanded)`。`groups` 按主題順序傳入各組完整名稱與顯示則數，例如 `[[{ name: '旅遊日報', value: 12 }], []]`。空頻道主題保留 `[]`，上限和展開狀態與外掛一致。資料、寬度、版面或狀態改變時重算。
+  - 在手機版以 `mobilePanelHeight(variant, width, titles, limit, expanded)` 取得圖高。從 `@bpcharts/plugin-choose` 匯入此函式。傳入實際圖寬和依主題分組的完整列名陣列，例如 `[['景色優美', '空氣清新'], ['海浪壯觀']]`。筆數上限與展開狀態須和外掛一致，預設為 5 和 false。圖寬、資料或狀態改變時重新計算。
+  - C06 的 `channelScale` 預設為 `group`，每組依自己的可見最大值決定長度。在任一版面設為 `shared` 時，取所有主題全部列的最大則數，包含收合的列。長度四捨五入到整數百分比，全零時長度為零。顯示的則數和事件資料不變。
+  - C06 可用 `channelTopics: [{ series: '山林', index: 0 }, { series: '海岸', index: 1 }]` 指定主題順序。`series` 不可重複，`index` 是非負整數，指定空主題的色票位置。空主題只畫標題和色點，沒有可點擊的列。計算 `mobilePanelHeight` 時為空主題傳入 `[]`。清單外的系列依資料順序接在後方，預設空清單只顯示有資料的系列。
+  - `channelTopics` 每筆可另帶 `color`（`#RRGGBB`），同時設定該主題的色點、長條和數字。省略時沿用原色票。`channelLabelHit` 預設 `false`，整列共用一個點擊區。設為 `true` 後，名稱與數值區分別以 `channel-label:` 和 `channel-bar:` 加上原始資料 id 作為 `target.id`，兩者的 `data.id` 仍是原始 id。桌機及手機都可使用，空主題不建立點擊區。
+  - `views` 模式的 `viewSeriesColors`、`viewLabelHit` 預設均為 `false`，可分開啟用。前者依 `encoding.color.by` 設為 `series` 搭配 `encoding.color.assign` 繪製主題色點及長條，未指定的主題沿用原色。後者讓名稱與數值長條分別回報 `view-label:`、`view-bar:` 加上原始 id 的 `target.id`，保留相同的 `data.id`。手機分行時點擊區上下排列。
+- **SharePlot** 的 channel 使用傳入的排名順序，`top` 預設 3。每個排行環中央顯示該頻道占全部聲量的整數百分比。emotion 為各主題畫一個環，`metric` 標示指定情緒。
+  - 在 `mode: "emotion"` 時，`topicEmotionColors` 與 `ComparisonPlot` 的主題色票格式、取色順序及預設相同。圓環、百分比及滑入文字依情緒著色，主題色點使用正面色。
+  - `emotionEmphasis` 只適用於 `emotion`。預設 `hover` 依滑入顯示比例。設為 `metric` 並選擇單一情緒時，中央固定顯示該情緒及整數百分比（無聲量時為 0%），加粗弧段並淡化其他百分比。中立弧段和中央文字改用正面色。各非零扇區仍可點擊，`metric: "all"` 恢復滑入提示。
+  - `emotionLayout` 只適用於 `emotion`。預設 `auto` 保留單行標題，`wrap` 會讓色點右側的標題依欄寬換行，保留圓環及下方三列百分比。建議每欄至少 190px，使用 `emotionRingHeight(names)` 依同排名稱計算一排所需的高度。高度不足時標題末行顯示省略號，點擊資料保留完整名稱。
+- `channelTitle` 可設定 `channel` 圓環的中央標題。預設空字串顯示「頻道聲量」，指向圓環或排名時仍顯示該頻道的名稱。
+- `channelLayout` 只適用於 `channel`。預設 `auto` 維持單行及圓環點擊。設為 `wrap` 時，排名、名稱及小圓環共用一個點擊區，依欄寬和圖高最多顯示四行名稱，主圖提示最多兩行。超出空間以省略號表示，事件仍保留完整名稱、原始識別碼和排名。
+- **TrendPlot** 用 `mode` 選 emotion 或 topic，`series` 為序列鍵，`category` 是日期。支援 hour、day、month、quarter、year。相同時段加總，缺值處斷線。`start` 和 `end` 包含兩端，`footer` 為控制區預留像素。
+  - `extendDomain: true` 依 `start` 和 `end` 顯示整段日曆。沒有資料的日期只保留時間軸，不建立可操作的資料點。`showPeaks: true` 在每條可見線首次達到區間最高值的位置畫圓點，依序檢查圓點上下兩側的可用空間。移到圓點下方的數字會加上襯底，沒有空位時只保留圓點。點數字回傳該點資料。兩者預設關閉，可獨立設定。
+  - `calendarAxis: true` 依可見區間和寬度選擇日曆刻度。例如整年逐日資料可按月初標示。縱軸依字寬預留空間，顯示不含千分位的整數。預設關閉，資料值及滑入提示維持原格式。
+  - `timeAxisHit: true` 讓可見的時間刻度能以滑鼠或鍵盤選取。`TimeAxis` 事件的 `id` 是 `time-axis:` 加上完整的 `date`，不含 `series`。以 `date` 識別時段，`value` 的 0 是刻度占位值。資料點事件不變，預設為 `false`。
+- **DotMatrixPlot** 的 calendar 以 `series` 為頻道，`unit` 為 day 或 month，`period` 分別用 YYYY-MM 或 YYYY。relation 的 `series` 為項目、`category` 為主題，`value` 使用 0 到 100，沿用原版取整數後決定點徑和有無對應。預設 `bestScope` 為 `visible`，只從可見主題選取最大值。C09 使用 `all`，隱藏主題時只移除該欄圓點，最相關主題仍以完整資料計算。
+  - `mode: "relation"` 可選 `relationLayout: "compare"`，採用與 `bands` 相同的四級點徑，列高不因隱藏主題改變。繪圖寬度自 840px 起圖例靠右，點距 41px。540–839px 圖例置中、點距 22px，標題上方多留 17px。`itemLabels: "wrap"` 可用 `relationItemRows(width, stacked, items, "compare")` 取得文字增高 `extra` 與標題間距 `headerExtra`。手機搭配 `itemLayout: "stacked"`，點列可借用左右留白。
+  - relation 可選 `itemLabels="wrap"`。`relationItemRows(width, stacked, items).extra` 是要追加的高度。每列傳入 `{ item, best }`，寬版 bands 可加 `reserve` 表示原列已多留的高度。兩欄各自保留點擊，直排時依序推移標題與圓點。預設 `auto` 保留單行。
+  - `mode: "relation"` 可選 `relationLayout: "bands"`。截整後的 1–25、26–50、51–75、76–100% 對應 8、12、18、22px 圓點。0 不畫，空間不足時按比例縮小。寬版圖例靠右，列內的名稱與圓點對齊。可用 `relationRowHeight(該列最大可見百分比)` 計算列高，全部隱藏時傳 0。`itemLayout: "stacked"` 只採用分級點徑。預設 `auto` 沿用 `sizeScaleType`。
+  - `mode: "relation"` 時可指定 `relationColors`，例如 `["#1357be", "#9a4123"]`。主題圓點和最相關主題的色點依主題（category）的順序取六位十六進位色碼，隱藏主題不改變順序。預設 `[]`，未指定的項目仍用內建色。
+- `calendarSeriesColors` 預設為 `false`。在 `calendar` 模式設為 `true` 時，搭配 `encoding.color.by` 設為 `series` 和 `encoding.color.assign` 指定各頻道的列名、泡泡與提示顏色。未指定的頻道沿用交替色。
+- **手機日曆**。僅 calendar 模式使用 `calendarLayout`。預設 `auto` 沿用既有排版。宿主可在手機斷點以 `updateParams` 切換為 `mobile`，圖高增加 98px 以維持列高，離開時一併還原。表頭由 137px 增至 235px，圖例視寬度分兩列，宿主可在圖內距頂端 98px 處放置 40px 高的日月按鈕。頻道名稱欄最多 100px，日期優先每五日或每月標示，空間不足會跳過部分刻度。泡泡半徑上限 11px，重疊時只回應各自的日期欄。
+- **RadialRelationPlot** 的 orbit、linear、network 讀 graph 資料：節點的 `category` 為熱詞類別（可用 `encoding.category.from` 指定欄位），連線不分方向，依兩端各自的總數算出方向比例。radar 讀 series 資料，每列為「項目 × 主題」：`series` 為項目識別碼、`name` 為項目名稱（省略時用 `series`）、`category` 為主題、`value` 為 0 到 100 的百分比，與 DotMatrixPlot 的 relation 共用同一份資料。同名項目可用不同 `series` 區分，標籤仍顯示相同名稱。network 用 `center` 指定中心詞，`auto` 取排序後的第一個節點。
+  - 雷達圖可用 `radarTopicOrder` 指定主題先後。例如 `["2026", "2025"]` 讓 2026 使用第一色，兩者並列最高時由 2026 畫大圓點。忽略重複及不存在的名稱，其餘主題接在後面。隱藏主題不重排，也不重新決定同分優先順序。預設 `[]` 沿用資料鍵序。
+  - 雷達圖的 `radarItemLabel` 預設為 `"auto"`。選擇 `"rank"` 時，外圈與清單的無障礙標籤讀出編號和完整項目名稱，例如「1 交通」。資料點仍讀出項目、主題和百分比。
+  - radar 的 `itemLabels="wrap"` 依欄寬換行，編號和續行共用滑入範圍。`radarItemRows(width, stacked, titles).height` 回傳清單高度，窄版雙欄由同一列中較長的名稱決定列高。預設 `auto` 保留單行。
+  - `mode: "radar"` 時可指定 `radarColors`，例如 `["#1357be", "#9a4123"]`。區塊和圓點依主題（`category`）的資料順序取六位十六進位色碼，隱藏時保留原索引。預設 `[]`，未指定的主題沿用內建色票。
+- `networkLayout` 只影響 `network`。預設 `auto` 沿用交錯清單和類別色。`linked` 依類別排序，先排滿右欄再排左欄。兩詞間的共現則數若大於排在前面那個詞 `value` 的四分之一，且 `value` 為正，兩點間會畫出弧線。滑入編號或文字會標示相連的詞和弧線。可透過 `encoding.color.assign` 指定色彩。百分比先四捨五入到小數第二位，達 1% 且非 100% 時顯示一位小數。
+- **手機項目排版**。兩個外掛的 `itemLayout` 預設為 `auto`，沿用依圖寬配置的版面。宿主可在手機斷點設為 `stacked`。只有 DotMatrixPlot 的 relation 和 RadialRelationPlot 的 radar 會採用此設定。變更視窗大小時以 `updateParams` 切回 `auto`。
+  - C09 在每列由上到下放置項目、最相關主題與圓點。建議圖高為 238px 加上每個可見項目 200px。圖寬小於 294px 時標題換行，另加 16px。有展開或收合按鈕時另加 55px。
+  - C10 在雷達圖下方依編號單欄排列清單。建議圖高為 421px 加上每個項目 40px。圖寬不足時縮小半徑以保留兩側的編號。
+
+C09 和 C10 的預設樣本為 30% 等便於辨識的數值。選「原版小數樣本」可對照原圖的 0.3% 等小數。
+
+## 泡泡大小和熱詞分類圖
+
+`sizeScaleType` 預設為 `'area'`。同一張圖中，數值變成四倍時，半徑變成兩倍。改成 `'radius'` 時，半徑變成四倍。S01 資料版、A01、D01、S04、W01、S08、C09 和 D02 共用這個設定。S01 固定版保留指定尺寸。C10 和 H01 的圓點只用於識別角色，數值由位置表示。
+
+S04 和 W01 選擇單一分類時，先取該分類的查詢結果，再將 `mode` 改為 `'linear'`，`category` 對應節點的 `category`。依 `value` 由高到低顯示最多十筆。左側為熱詞，右側為 `value / total`，顯示到小數第一位。把查詢的 `totalArticles` 傳入 `total`。同篇文章可能含多個熱詞，不能用各詞篇數的總和代替。`total` 預設 `auto`，以節點聲量合計為分母，展示用；設為 0 時顯示「—」。
+
+```ts
+plot.updateParams({ mode: 'linear', category: 'people', center: '旅行', total: 1000, sizeScaleType: 'area' })
+```
+
+連線列的 `value` 為共現篇數。弧線從來源詞連到目標詞，分母取來源詞自身的連線（`source` 與 `target` 相同），缺少時用該詞的 `value`。同一對詞只有一條連線時兩個方向共用；兩個方向各有一條時分別讀取。比例達 25%、50%、75% 時，線寬依序為 1、5、10 px。滑入時只強調該詞發出的弧線與相連詞。分類圖右側的文章占比會一直顯示，`showRelationPercent` 控制綜合圖滑入時的雙向百分比。
+
+## 蛛思圖表的滑入效果與圖例
+
+- [熱詞影響力診斷](/choose/s04) 在 orbit 模式用 `center` 設定中央白底標題。右下方的相關度刻度由內向外依序為「高、中、低」，位置隨色帶半徑縮放。orbit 和 linear 都會強調滑入的熱詞與它直接連到的熱詞，其他熱詞降至兩成不透明度。只有滑入的泡泡帶光暈。中央白色圓盤和標題同步淡化，連線畫在圓盤上方。`showRelationPercent` 預設為 `true`。改成 `false` 會隱藏上下兩區的關聯則數與雙向百分比，保留連線、光暈與事件資料。
+- [觀點聚類分析](/choose/s06) 展開後保留列距，新列的長條只向右延伸。範例先等圖表收到新的容器高度，再套用 `expanded`。
+- [評價則數比較](/choose/c02) 滑入列名或任一情緒區段，其他列的主題名稱、圓點、數值與長條同步淡化。
+- [頻道聲量趨勢](/choose/s08) 的圓點依數值連續縮放。灰底圖例以四個區間的上限示範大小。提示框跟隨指標，沿用該列顏色並分兩行顯示日期和則數。calendar 模式自帶提示框，不用再掛載 `ChooseTooltip`。
+- `ComparisonPlot` 和 `RankPanelPlot` 的 `barHoverScale` 預設為 `1`，接受大於或等於 1 的有限數值。例如設成 `1.4` 會讓滑入的橫條增高四成、直條增寬四成，中心線和數值長度不變。此設定涵蓋評價用詞、觀點、頻道、作者及比較圖的資料長條。
+- [作者分析](/choose/s10) 的 X 軸使用 `category`，未提供時使用 `name`。每組虛線軸頂端的圖示由 `authorIcons` 依序指定，可用 `reporter`（麥克風）、`celebrity`（眼鏡）或 24 × 24 座標的 SVG 路徑字串。內建圖示以描邊繪製，自訂路徑以填色繪製。預設使用記者和社群作者。用 `StackedLegend` 顯示正面、中立、負面篇數，也能和其他堆疊圖搭配。圖例的 `items` 由上到下排列，每項包含 `label` 與 `color`，用 `top` 和 `right` 指定像素距離。
+- 僅 `variant: 'author'` 使用 `authorAlign` 和 `authorColors`。預設 `authorAlign: 'auto'` 保留既有位置，`'left'` 將圖軸放在距繪圖區左緣至多 46px 處，窄圖仍保留右側空間。`authorColors` 預設為 `[]`，依原有組序配色。可依畫面上各組的順序傳入 `#RRGGBB` 色碼，設定軸線、圖示、組名、姓名及總數。未指定的組沿用原色，情緒長條與圖例不變。過濾空組時請同步過濾圖示與顏色。
+
+```ts
+import { RankPanelPlot, StackedLegend } from '@bpcharts/plugin-choose'
+
+const plugins = [
+  new RankPanelPlot({ variant: 'author', authorIcons: ['reporter', 'celebrity'] }),
+  new StackedLegend({ top: 60, right: 21 })
+]
+```
+
+## 控制與事件
+
+[時間趨勢](/choose/s07) 示範獨立 SVG 控制元件。宿主訂閱 `chart.context.event$`，處理 click、drag 和 zoom 後以 `updateParams` 同步參數。
+
+- `ChooseLegend` 接收 `items`（key、label、color）、`title` 和 `hidden`。收到 toggle 時用 `series` 更新圖例和趨勢圖的隱藏清單。
+- `TimeWindow` 接收排序後的 `dates`、起訖索引 `start`、`end` 及底部留白 `bottom`。end 為 -1 表示最後一筆。拖曳 start 或 end 時將 `ratio` 轉成索引，並將對應日期傳給趨勢圖。
+- `ChooseTooltip` 讀取滑鼠事件，`placement` 為 pointer 或 side。展開與收合以 expand 和 collapse 通知宿主。資料點的明細可含 topic、item、date、emotion 和 clusterId。
+
+### 比較、篩選與列表圖例
+
+`ChooseLegend` 可單獨掛載在圖表或列表下方。依容器寬度重新計算 `legendLayout(width, items.length, grouped, variant).height`。卡片標題、下載、選單和篩選狀態由宿主管理。
+
+- `trend` 為預設，S07、C04 的圖與表共用同一份 `hidden`。只有這個樣式使用 `grouped` 分隔第一個序列。
+- `comparison` 是 C07～C10 的雙圈圖例。點擊、Enter 或空白鍵發出 `toggle`，宿主用事件的 `series` 同步更新圖例與圖表。
+- `filter` 用於 Beta。每組建立一個圖例。點組名發出 `toggleGroup`，組內仍有啟用項目時全部隱藏，已全隱藏時全部恢復。主題使用名稱，情緒使用 `positive`、`neutral`、`negative`。B01 只有主題，B02、B03 另有情緒組。
+
+H01 的 `RadialRelationPlot` 在 `network` 模式可用 `total` 指定百分比分母。預設 `auto` 為節點聲量合計；設為 0 時改用各詞對中心詞的共現比例。
+
+```ts
+import { ChooseLegend, legendLayout } from '@bpcharts/plugin-choose'
+
+const items = [
+  { key: 'travel', label: 'Travel', color: '#537590' },
+  { key: 'food', label: 'Food', color: '#e95f60' }
+]
+const legend = new ChooseLegend({ variant: 'comparison', items, title: 'Topics', hidden: [] })
+const { height } = legendLayout(660, items.length, false, 'comparison')
+```
+
+### 趨勢圖的互動
+
+[時間聲量趨勢](/choose/s07) 與[聲量趨勢比較](/choose/c04) 共用下列設定。卡片標題、下載、表格、日期欄位與篩選選單留在宿主範例。每個控制元件可單獨掛載。
+
+- `TrendPlot` 接收完整時間序列。只改 `start`、`end` 和 `hidden` 即可篩選。曲線與漸層在固定繪圖區內同步變形，動畫中再次更新會從當下位置接續。若先切掉原始資料，視窗外的線段就無法保留。
+- `Guide` 在同一日期標出所有可見序列。`ChooseTooltip` 取得 `data.trend.rows`，依日期定位 X，跟隨滑鼠的 Y。缺值顯示「—」，日期列在 `incompleteCategories` 中時加上空心點和未完整資料提示。比對依 `unit` 的粒度，例如 month 時 `2026-12` 與 `2026-12-15` 都指十二月。其他圖預設隨指標移動。C01、C02 滑入時維持條高。
+- `TimeWindow.values` 是和 `dates` 等長的全域縮圖資料。範例取第一個序列，空字串保留斷點。拖曳選取區會傳回 pan，`range` 是原先的兩個索引，`ratio` 是全長的位移比例。主圖有預留控制區時，滾輪以結束日為錨點縮放、水平拖曳平移。兩者都發出 zoom，`range` 即目標索引。
+- `ChooseLegend.grouped` 將第一個序列獨立成一組。範例以 `legendLayout(width, count, grouped).height` 設定滑桿 `bottom`，再加上 144px 作為趨勢圖的 `footer`，供日期欄和滑桿使用。主繪圖與座標軸合計 500px。
+
+## 案例
+
+| 編號 | 單圖 | Plugin |
+|---|---|---|
+| S03 | [TOP10 熱詞分析](/choose/s03) | `ComparisonPlot` |
+| S04 | [熱詞影響力診斷](/choose/s04) | `RadialRelationPlot` |
+| S06 | [觀點聚類分析](/choose/s06) | `RankPanelPlot` |
+| S07 | [時間聲量趨勢](/choose/s07) | `TrendPlot` |
+| S08 | [頻道聲量趨勢](/choose/s08) | `DotMatrixPlot` |
+| S09 | [頻道聲量比例](/choose/s09) | `SharePlot` |
+| S10 | [作者分析](/choose/s10) | `RankPanelPlot` + `StackedLegend` |
+| C01 | [總聲量比較](/choose/c01) | `ComparisonPlot` |
+| C02 | [評價則數比較](/choose/c02) | `ComparisonPlot` |
+| C03 | [評價比例比較](/choose/c03) | `SharePlot` |
+| C04 | [聲量趨勢比較](/choose/c04) | `TrendPlot` |
+| C05 | [觀點聚類比較](/choose/c05) | `RankPanelPlot` |
+| C06 | [頻道來源比較](/choose/c06) | `RankPanelPlot` |
+| C07 | [項目總聲量比較](/choose/c07) | `ComparisonPlot` + `ChooseLegend` |
+| C08 | [項目聲量比例比較](/choose/c08) | `ComparisonPlot` + `ChooseLegend` |
+| C09 | [項目相關性比較](/choose/c09) | `DotMatrixPlot` + `ChooseLegend` |
+| C10 | [項目連結度比較](/choose/c10) | `RadialRelationPlot` + `ChooseLegend` |
+| B01 | [總聲量比較 Beta](/choose/b01) | `ComparisonPlot` + `ChooseLegend` |
+| B02 | [評價則數堆疊 Beta](/choose/b02) | `ComparisonPlot` + `ChooseLegend` |
+| B03 | [評價則數分組 Beta](/choose/b03) | `ComparisonPlot` + `ChooseLegend` |
+| H01 | [熱詞網絡](/choose/h01) | `RadialRelationPlot` |
+
+## 文章、用量與展示
+
+[文章詳情](/choose/article) 同時測試 [A01](/choose/a01) 和 [A02](/choose/a02)。宿主負責決定哪些圖要掛載。新聞才有熱詞，有留言、情緒資料及整體情緒分類才畫留言環。`reply.emotion.total` 是分類，三類筆數都為零時保留底環。[M01](/choose/m01) 切換管理者的三項用量和個人兩項用量。
+
+| 模式 | 資料與參數 | 圖層與互動 |
+| --- | --- | --- |
+| RankBubblePlot | 每列用穩定的 id、name、value、series，category 為熱詞類別。layout 設 force，groupBy 可選 none 或 series。A01 的 forceStrength 為 0.03、velocityDecay 為 0.2、collisionSpacing 為 2、metric 為 frequency。radiusScale 控制半徑倍率 | [D01](/choose/d01) 沿用 Bubble、Ripple、Word、Count，縮小容器時按短邊計算 |
+| SharePlot | mode 設 reply，三種情緒以 `value.fold` 放在同一列，圓環依 fold 順序繪製，origin 可用 news、facebook、forum、blog、instagram、youtube | Slice、CenterIcon，宿主另掛 ChooseLegend |
+| ProgressPlot | usagePreset 設定 usage 模式，每圖一筆已用量，total 是上限 | Track、ProgressArc、Value。0 上限保留滿環，數字顯示原值 |
+| DotMatrixPlot | [D02](/choose/d02) 的 rank 模式用 series 識別頻道，category 是 YYYY-MM-DD。start、end 留空使用全期，limit 預設 10。頻道色依 series 順序輪用，可用 `encoding.color` 的 `assign` 指定 | RankAxis 與 Dot。依選取區間總數排序。footer 大於 0 時支援縮放和平移，宿主同步 TimeWindow 的索引及日期 |
+
+[快速搜尋](/choose/quick-search)、[主題](/choose/topics)、[品牌](/choose/amnet-brand)、[活動](/choose/npm-campaign) 分別示範組合。所有 Choose 建構子的 manifest.hints 提供參數型別、列舉與說明。manifest.layers 提供每層的繪製方式、預設、提示與 validate，opacity 預設 1，範圍 0 到 1。
+
+## Lab 與嵌入
+
+[Lab](/choose/lab) 可以切換環境。正式環境的入口只顯示 W01 和 W03。每個範例可選小、中、大，展開 iframe 可取得嵌入碼。資料均為合成，搜尋只替換示範關鍵字，回饋只產生本機事件。
+
+- [W01](/choose/w01) 用 RadialRelationPlot 的 orbit 和 linear。分類改變會送出 category。
+- [W02](/choose/w02) 將 SharePlot 的 mode 設為 donut、rose 或 treemap，分別使用 Slice、Rose 或 Treemap。category 接受 like、wow、ha、love、cry、angry。ReactionIcon 和 CenterIcon 使用本機 SVG。ChooseTooltip 顯示次數及占比。
+- [W03](/choose/w03) 組合三個 ProgressPlot 與兩個 RankPanelPlot。compact 縮短榜首區，切換 all、news、ptt、facebook、blog 時送出 onBottomMenuSelect。
+- [W04](/choose/w04) 的 ComparisonPlot 用 reaction 畫 ReactionBar 和 ReactionIcon，用 percent 畫 PercentBar，情緒筆數以 `value.fold` 放在同一列。RankPanelPlot 的 participants 列出各列情緒，score 以 ScoreStars 顯示零至五顆星，半星為單位。
+
+相容預覽使用 /widget/ 下的 keyword-influence.html、fb-social-reaction.html、media-emotion.html、fanpage-social-reaction.html。只轉送 keyword、size、type、origin，不要傳正式 token。同源 iframe 用 postMessage 發出 widget、event、payload，接收端同時檢查來源網址及視窗。舊版正式 API、定時更新和 UMD 仍由原產品提供。

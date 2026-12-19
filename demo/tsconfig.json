@@ -21,7 +21,6 @@
     ],
     "paths": {
       "@/*": ["./*"],
-      "@orbcharts/core": ["../packages/@orbcharts/core/src/index.ts"],
       "@orbcharts/plugin-basic": ["../packages/@orbcharts/plugin-basic/src/index.ts"]
     }
   },

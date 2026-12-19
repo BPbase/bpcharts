@@ -1,9 +1,9 @@
 // 視覺回歸測試的圖表案例：固定資料、關閉動畫，讓每次繪製結果相同
 // 由 app/visual/page.tsx 繪製（?case=<id>&renderer=<svg|canvas>），由 visual-tests/charts.spec.ts 截圖比對
-import { categoryPieData, personIconPath } from '../../site/lib/examples/data/partition'
-import { regionalHistory, regionalEncoding } from '../../site/lib/examples/data/scatterSequence'
-import { densityData } from '../../site/lib/examples/data/density'
-import { cashBridge, defectCounts, channelChange, trafficMix, surveyScores, channelRevenue } from '../../site/lib/examples/data/gridSpecial'
+import { categoryPieData, personIconPath } from './data/partition'
+import { regionalHistory, regionalEncoding } from './data/scatterSequence'
+import { densityData } from './data/density'
+import { cashBridge, defectCounts, channelChange, trafficMix, surveyScores, channelRevenue } from './data/gridSpecial'
 import { classic } from '@orbcharts/theme-basic'
 import type { RawData, DeepPartial, Encoding, ThemePreset } from '@orbcharts/core'
 import {

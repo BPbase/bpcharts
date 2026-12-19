@@ -1,112 +1,102 @@
 ---
-title: 第一個圖表
-description: 一步步建立你的第一張圓餅圖，理解每段程式碼的作用，並加上 Tooltip 與 Legend。
+title: 第一張圖
+description: 從一份熱詞表畫出排行泡泡，再不改資料換成情緒堆疊長條。
 nav:
   group: 快速開始
   order: 2
 related:
-  - /docs/getting-started/installation
   - /docs/getting-started/core-concepts
-  - /docs/plugins/partition-plot
+  - /docs/data-formats/overview
 ---
 
-# 第一個圖表
+# 第一張圖
 
-本頁帶你一步步建立一張**圓餅圖**，並逐段解釋程式碼的作用。完成後你會理解 OrbCharts 的基本使用流程：準備容器 → 準備資料 → 選擇 Plugin → 建立圖表。
+這一頁用一份熱詞表畫兩張圖：先畫熱詞排行，再換成情緒堆疊。資料不變，只換 Encoding 與 Plugin。
 
-> **提示**：還沒安裝？請先看 [安裝](/docs/getting-started/installation)。
+## 1. 準備資料
 
-## 步驟 1：準備容器
-
-OrbCharts 預設會自動填滿容器，因此容器必須有明確的寬高，否則圖表不會顯示。
-
-```html
-<div id="chart" style="width: 600px; height: 400px;"></div>
-```
-
-> **注意**：尺寸與容器機制是初學者最常踩到的坑，詳見 [核心概念 — 尺寸與容器機制](/docs/getting-started/core-concepts)。
-
-## 步驟 2：準備資料
-
-OrbCharts 接受的原始資料稱為 `RawData`。最簡單的格式是 `series`——每筆資料有一個 `value`，並以 `series` 欄位分組與上色。
+每列是一個熱詞，欄位名稱可以自訂。
 
 ```ts
-import type { RawData } from 'orbcharts'
-
-const data: RawData = [
-  { series: 'A', value: 30 },
-  { series: 'B', value: 70 },
-  { series: 'C', value: 45 },
-  { series: 'D', value: 85 },
+const keywords = [
+  { id: 'w0', name: '花蓮', type: 'location', count: 420, positive: 218, neutral: 140, negative: 62, growth: 3 },
+  { id: 'w1', name: '溫泉', type: 'keyword', count: 383, positive: 192, neutral: 126, negative: 65, growth: 5 },
+  { id: 'w2', name: '晴旅旅行社', type: 'brand', count: 213, positive: 107, neutral: 70, negative: 36, growth: 2 },
 ]
 ```
 
-每一筆 `{ series, value }` 都會成為圓餅圖中的一個扇形。`series` 相同的資料預設會用同一個顏色。資料格式的完整說明請見 [Series 格式](/docs/data-formats/series)。
+## 2. 熱詞排行
 
-## 步驟 3：選擇 Plugin
-
-圖表由 **Plugin** 繪製。畫圓餅圖要用 `PartitionPlot`，並開啟它的 `Pie` Layer：
+`category` 讀熱詞類別，`value` 讀則數。
 
 ```ts
-import { PartitionPlot } from 'orbcharts'
+import { OrbCharts } from '@orbcharts/core'
+import { choose } from '@bpcharts/theme-choose'
+import { RankBubblePlot, ChooseTooltip } from '@bpcharts/plugin-choose'
 
-new PartitionPlot({ Pie: {} })
-```
-
-這裡的 `Pie` 是一個 **Layer**（單一視覺元素）。你在參數中列出哪些 Layer 名稱，就會顯示哪些 Layer——這就是 OrbCharts 的 Layer 顯示機制，詳見 [Plugin 通用 API](/docs/api/plugin-api)。
-
-## 步驟 4：建立圖表
-
-把容器、資料與 Plugin 組合起來，傳給 `OrbCharts` 建構式：
-
-```ts
-import { orionSpur, OrbCharts } from 'orbcharts'
-
-const chart = new OrbCharts(document.querySelector('#chart')!, {
-  theme: orionSpur,
-  data,
-  plugins: [new PartitionPlot({ Pie: {} })],
+const plot = new RankBubblePlot({ layout: 'force', highlight: 'halo' })
+const chart = new OrbCharts(el, {
+  theme: choose,
+  data: keywords,
+  encoding: { category: { from: 'type' }, value: { from: 'count' } },
+  plugins: [plot, new ChooseTooltip()],
 })
 ```
 
-`new OrbCharts(element, options)` 的第一個參數是容器 DOM，第二個是選項物件（這裡用到 `data` 與 `plugins`）。執行後圓餅圖就會渲染到 `#chart` 容器中。
+## 3. 換成情緒堆疊
 
-## 步驟 5：加入 Tooltip 與 Legend
-
-`Tooltip`（懸停提示框）與 `Legend`（圖例）也是 Plugin，只要加進 `plugins` 陣列即可：
+`ComparisonPlot` 以 `value.fold` 一次讀取同一列的總聲量與三種情緒。fold 項目的 `name` 要和 `emotionNames` 對得上，Plugin 才知道哪一項是哪種情緒。
 
 ```ts
-import { orionSpur, OrbCharts, PartitionPlot, Tooltip, Legend } from 'orbcharts'
-import type { RawData } from 'orbcharts'
+import { ComparisonPlot } from '@bpcharts/plugin-choose'
 
-const data: RawData = [
-  { series: 'A', value: 30 },
-  { series: 'B', value: 70 },
-  { series: 'C', value: 45 },
-  { series: 'D', value: 85 },
-]
-
-const chart = new OrbCharts(document.querySelector('#chart')!, {
-  theme: orionSpur,
-  data,
-  plugins: [new PartitionPlot({ Pie: {} }), new Tooltip(), new Legend()],
+const emotionNames = { all: '總聲量', positive: '正面', neutral: '中立', negative: '負面' }
+const stacked = new OrbCharts(el, {
+  theme: choose,
+  data: keywords,
+  encoding: {
+    category: { from: 'type' },
+    value: {
+      fold: [
+        { from: 'count', name: '總聲量' },
+        { from: 'positive', name: '正面' },
+        { from: 'neutral', name: '中立' },
+        { from: 'negative', name: '負面' },
+      ],
+    },
+  },
+  plugins: [new ComparisonPlot({ mode: 'stacked', palette: 'keyword', emotionNames }), new ChooseTooltip()],
 })
 ```
 
-現在滑鼠懸停在扇形上會顯示提示框，圖表周圍也會出現可互動的圖例。
+`emotionNames` 的預設值就是上面這組中文名稱，用中文時可以省略。
 
-## 步驟 6：清理
+## 4. 更新資料與參數
 
-當圖表不再需要時（例如元件卸載），呼叫 `destroy()` 釋放資源與移除事件監聽：
+沿用同一個圖表實例更新，圖形會從目前的位置接續動畫。
 
 ```ts
+// 改資料
+chart.setData(keywords.map(row => row.id === 'w1' ? { ...row, count: 500 } : row))
+
+// 改看成長倍數：Encoding 讀 growth，Plugin 以倍數顯示
+chart.updateEncoding({ category: { from: 'type' }, value: { from: 'growth' } })
+plot.updateParams({ metric: 'growth' })
+```
+
+## 5. 處理事件
+
+```ts
+const sub = chart.context.event$.subscribe(event => {
+  if (event.eventName === 'click') console.log(event.data)
+})
+
+// 卸載時
+sub.unsubscribe()
 chart.destroy()
 ```
 
-> **提示**：在 React 的 `useEffect` cleanup 或 Vue 的 `onUnmounted` 中呼叫 `chart.destroy()`，可避免記憶體洩漏。
+## 下一步
 
-## 相關連結
-
-- [核心概念](/docs/getting-started/core-concepts) — 資料流、Plugin、Layer 與尺寸機制
-- [Series 格式](/docs/data-formats/series) — 本範例使用的資料格式
-- [PartitionPlot](/docs/plugins/partition-plot) — 圓餅圖、玫瑰圖、泡泡圖的完整參數
+- [核心概念](/docs/getting-started/core-concepts)
+- [蛛思資料表](/docs/data-formats/overview)：熱詞、每日聲量與共現三張表能畫哪些圖

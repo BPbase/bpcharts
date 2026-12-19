@@ -70,7 +70,11 @@ export function ExampleCard({ spec, title, openLabel, variant = 'default', selec
         <ExampleChart exampleId={spec.id} />
       </div>
       <div className="flex items-center justify-between gap-2 px-4 py-3">
-        <h3 className="text-sm font-semibold">{title}</h3>
+        <div className="min-w-0">
+          <h3 className="text-sm font-semibold">{title}</h3>
+          {/* 展示頁改以套件分段，卡片標出所屬 Plugin */}
+          <p className="mt-0.5 font-mono text-xs text-muted-foreground">{spec.plugin}</p>
+        </div>
         <ChevronRight
           aria-hidden="true"
           className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-brand"
