@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { useTranslations, useLocale } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { Menu } from 'lucide-react'
 import { Link } from '@/lib/i18n/navigation'
 import { Button } from '@/components/ui/button'
@@ -19,7 +19,6 @@ export function MobileNav() {
   const [open, setOpen] = useState(false)
   const t = useTranslations('Nav')
   const pathname = usePathname()
-  const locale = useLocale()
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -36,11 +35,11 @@ export function MobileNav() {
       {/* SheetContent 基底無內距（shadcn 慣例由使用端提供），需自行加 p-6 */}
       <SheetContent side="right" className="w-72 p-6">
         <SheetTitle className="text-left font-bold text-lg mb-6">
-          OrbCharts
+          BPCharts
         </SheetTitle>
         <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
           {NAV_ITEMS.map(({ href, key }) => {
-            const isActive = pathname.startsWith(`/${locale}${href}`)
+            const isActive = pathname.startsWith(href)
             return (
               <Link
                 key={key}

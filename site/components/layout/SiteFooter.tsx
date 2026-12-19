@@ -19,7 +19,7 @@ export async function SiteFooter() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Brand */}
           <div className="flex flex-col items-center md:items-start gap-1">
-            <span className="font-bold text-base tracking-tight">OrbCharts</span>
+            <span className="font-bold text-base tracking-tight">BPCharts</span>
             <span className="text-xs text-muted-foreground">{tFooter('tagline')}</span>
           </div>
 
@@ -50,7 +50,7 @@ export async function SiteFooter() {
           <p className="text-xs text-muted-foreground/70">
             {tFooter('licensePrefix')}
             <a
-              href="https://github.com/BPbase/orbcharts/blob/main/LICENSE"
+              href="https://github.com/BPbase/bpcharts/blob/main/LICENSE"
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2 hover:text-foreground transition-colors"

@@ -1,5 +1,6 @@
 const catalog = {
   "groups": {
+    "bpcharts": { "zh": "蛛思", "en": "BPCharts" },
     "space": {
       "zh": "太空科技",
       "en": "Space technology"
@@ -34,6 +35,12 @@ const catalog = {
     }
   },
   "themes": [
+    {
+      "id": "choose", "name": "Choose", "zh": "蛛思", "group": "bpcharts", "rank": 0,
+      "description": "蛛思主題比較的十色序列，搭配固定語意色。",
+      "descriptionEn": "Ten topic colors with semantic assignments for Choose.",
+      "night": "沿用淺色", "nightEn": "Light palette only"
+    },
     {
       "name": "Pulsar",
       "zh": "脈衝星",

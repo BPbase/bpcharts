@@ -1,127 +1,84 @@
-# OrbCharts
+# BPCharts
 
-![OrbCharts logo](https://bpbase.github.io/orbcharts/favicon/favicon-128.png)
+蛛思圖表開發工作區。這個目錄可單獨複製、安裝、建置及啟動。使用 Node.js 26 與 pnpm 12.25.1，無需安裝 Vue、啟動產品後端或登入。
 
-OrbCharts is a **data-driven JavaScript chart library**. One data format for every chart — data is decoupled from rendering, so you can switch how the same data is visualized at any time. Built for dashboards.
+## 開始開發
 
-[Official Website](https://bpbase.github.io/orbcharts) | [Documentation](https://bpbase.github.io/orbcharts/docs)
-
-> In v5, every chart requires a theme. Import a preset from `orbcharts` and pass it as `theme` when creating the chart. `classic` preserves the first 10 colors from 4.x.
-
-> Upgrading from 4.x? See the [v5 migration guide](https://bpbase.github.io/orbcharts/en/docs/advanced/migration-from-v4).
-
-## Features
-
-### (1) One data format for every chart
-
-In OrbCharts, every chart reads the same data format — a plain array of objects. You don't reshape your data one way for a bar chart and another way for a pie chart. Define your data once and declare field mappings with Encoding. The data layer stays clean and simple: what you maintain is the data itself, not a chart-specific format.
-
-### (2) Data and rendering, decoupled
-
-In OrbCharts, the visual presentation is a swappable layer. Show the same data as a bar chart today and switch to a line or pie chart tomorrow — only the chart declaration changes, while your data and fetching logic stay untouched. Visual decisions can be made later and changed at any time. Once the data is ready, the only question left is how you want to look at it.
-
-### (3) Flexibility built for dashboards
-
-Dashboard requirements never stop changing: try a different chart for this metric, add a trend line to that panel. OrbCharts' composable design lets layers be plugged in and toggled at runtime, and combined with a unified data format, the cost of adding or adjusting a chart is minimal. The data pipeline stays stable while the presentation evolves freely — exactly the developer experience dashboard products need.
-
-## Get Started!
-
-### Installation
-
-OrbCharts supports CDN downloads and npm installation, is not limited to specific front-end frameworks, and supports both JavaScript and TypeScript development environments.
-
-Here are several installation methods:
-
-1. npm installation
+在此目錄執行以下指令。第一次啟動及切換套件版本時先建置所有套件。
 
 ```sh
-npm i orbcharts
+nvm use
+pnpm install --frozen-lockfile
+pnpm build:packages
+pnpm dev
 ```
 
-> The `orbcharts` package re-exports everything from `@orbcharts/core` (the chart engine), `@orbcharts/theme-basic` (themes), and `@orbcharts/plugin-basic` (the built-in plugins). If you prefer to manage them separately, you can also install the individual packages:
->
-> ```sh
-> npm i @orbcharts/core @orbcharts/plugin-basic @orbcharts/theme-basic
-> ```
+| 指令 | 用途 |
+|---|---|
+| `pnpm dev` | 同時啟動兩站和蛛思 Theme、Plugin 的 TypeScript 監看 |
+| `pnpm dev:demo` | 單獨啟動 [測試頁](http://localhost:3101/) |
+| `pnpm dev:site` | 單獨啟動[官網](http://localhost:3102/) |
+| `pnpm watch:theme` | 單站開發時另開終端，將 Theme 變更編譯到 dist/es |
+| `pnpm build` | 依序建置套件、demo 和靜態官網，官網產物位於 site/out |
+| `pnpm test` | 共用範例契約和所有套件測試，先執行 build:packages |
+| `pnpm test:theme` | 只驗證蛛思色票與覆寫 |
+| `pnpm test:smoke` | 兩站啟動後用本機 Chrome 驗證操作、SVG、Canvas、手機寬度和遊樂場 |
+| `pnpm test:choose` | 兩站啟動後驗證排行榜、評價分析、原版對照、互動、匯出與手機版 |
+| `pnpm test:details` | 用 SVG 和 Canvas 驗證關聯標示、頻道提示與比例、作者圖例及滑入粗細 |
+| `pnpm test:trends` | 驗 C01／C02 的條高、提示框跟隨，以及 S07／C04 的多序列提示、過渡、遮罩和滑桿 |
+| `pnpm test:standard` | 兩站啟動後驗證搜尋、比較、Beta、組合頁、遊樂場與匯出 |
+| `node scripts/compare-standard.mjs` | 啟動測試頁後，用 Chrome 檢查 24 個案例的斷點並建立本機比對報告 `coverage/standard.html`，可並排或調整疊圖透明度 |
+| `pnpm test:visual` | 上游 Playwright 畫面與互動回歸，需要本機 Chrome，會啟動或重用 3101 的 demo |
 
-2. ESM format CDN download
+[ThemeLab](examples/ThemeLab.tsx) 色票頁只在測試頁。官網只提供繁體中文，網址不帶語系。在[遊樂場](http://localhost:3102/playground/s07?theme=choose)點資料格可改值，切換 Encoding、Theme、Plugin Params 後按「重新繪圖」，Source Code 可檢視程式。靜態部署子路徑可在建置前設 `BPCHARTS_BASE_PATH`，例如 `/bpcharts`。正式站址以 `BPCHARTS_SITE_URL` 指定，包含子路徑，結尾不加斜線。
 
-```html
-<script type="module">
-import * as orbcharts from 'https://cdn.jsdelivr.net/npm/orbcharts@5/+esm'
-const { orionSpur } = orbcharts
-</script>
-```
+## 排行榜與評價分析
 
-3. UMD format CDN download
+| 案例 | 官網 | 測試頁 |
+|---|---|---|
+| 熱詞排行榜 | [固定](http://localhost:3102/choose/keyword-classic) · [資料](http://localhost:3102/choose/keyword-bubble) | [固定](http://localhost:3101/choose/keyword-classic) · [資料](http://localhost:3101/choose/keyword-bubble) |
+| 議題排行榜 | [名次](http://localhost:3102/choose/topic-classic) · [資料](http://localhost:3102/choose/topic-weighted) | [名次](http://localhost:3101/choose/topic-classic) · [資料](http://localhost:3101/choose/topic-weighted) |
+| 評價分析 | [文章占比環](http://localhost:3102/choose/progress) · [詞彙排行面板](http://localhost:3102/choose/rank-panel) · [組合](http://localhost:3102/choose/evaluation) | [文章占比環](http://localhost:3101/choose/progress) · [詞彙排行面板](http://localhost:3101/choose/rank-panel) · [組合](http://localhost:3101/choose/evaluation) |
 
-```html
-<script src="https://cdn.jsdelivr.net/npm/orbcharts@5/dist/orbcharts.umd.js"></script>
-<!-- Use orbcharts.orionSpur as the theme option. -->
-```
+兩站共用 [Gallery](examples/Gallery.tsx) 和[合成資料](examples/rankings.ts)。開啟「原版對照」可核對舊元件在預設資料下的截圖。切換排行榜版本保留同一組輸入，議題可並排比較名次、半徑與面積。評價分析用 `evaluationRecipe` 建立五個獨立實例，父層更新資料、處理點選及合併匯出 PNG。六個單圖案例另可在[遊樂場](http://localhost:3102/playground/topic-weighted?theme=choose)編輯原始資料和參數。
 
-### Execution
+## 搜尋、比較與 Beta
 
-Prepare a container element with an explicit width and height (by default the chart automatically fills its container):
+[共用圖例與事件](docs/zh/plugins/standard.mdx) 支援趨勢圖與列表、C07～C10 雙圈標記、Beta 主題及情緒分組。圖例可點選或用 Enter、空白鍵開關。卡片與選單位於 examples，下載的 PNG 會保留圖例。
 
-```html
-<div id="chart" style="width: 600px; height: 400px;"></div>
-```
+[官網組合頁](http://localhost:3102/choose/dashboard) · [測試組合頁](http://localhost:3101/choose/dashboard) · [文件](docs/zh/plugins/standard.mdx)
 
-This is an executable program to start creating your first pie chart:
+[Dashboard](examples/Dashboard.tsx) 共用[案例參數與合成資料](examples/standard.ts)。切換搜尋 5／10 張、比較 6／8／10 張或 Beta 自訂版，可重排、調整卡片色彩、模擬失敗與下載。每個案例也能在測試站用同名路徑開啟，例如 [S07](http://localhost:3101/choose/s07)。C09 和 C10 可選原版小數樣本比對。
 
-```js
-import { orionSpur, OrbCharts, PartitionPlot, Tooltip, Legend } from 'orbcharts'
+| 編號 | 官網單圖 | Plugin |
+|---|---|---|
+| S03 | [TOP10 熱詞分析](http://localhost:3102/choose/s03) | `ComparisonPlot` |
+| S04 | [熱詞影響力診斷](http://localhost:3102/choose/s04) | `RadialRelationPlot` |
+| S06 | [觀點聚類分析](http://localhost:3102/choose/s06) | `RankPanelPlot` |
+| S07 | [時間聲量趨勢](http://localhost:3102/choose/s07) | `TrendPlot` |
+| S08 | [頻道聲量趨勢](http://localhost:3102/choose/s08) | `DotMatrixPlot` |
+| S09 | [頻道聲量比例](http://localhost:3102/choose/s09) | `SharePlot` |
+| S10 | [作者分析](http://localhost:3102/choose/s10) | `RankPanelPlot` + `StackedLegend` |
+| C01 | [總聲量比較](http://localhost:3102/choose/c01) | `ComparisonPlot` |
+| C02 | [評價則數比較](http://localhost:3102/choose/c02) | `ComparisonPlot` |
+| C03 | [評價比例比較](http://localhost:3102/choose/c03) | `SharePlot` |
+| C04 | [聲量趨勢比較](http://localhost:3102/choose/c04) | `TrendPlot` |
+| C05 | [觀點聚類比較](http://localhost:3102/choose/c05) | `RankPanelPlot` |
+| C06 | [頻道來源比較](http://localhost:3102/choose/c06) | `RankPanelPlot` |
+| C07 | [項目總聲量比較](http://localhost:3102/choose/c07) | `ComparisonPlot` |
+| C08 | [項目聲量比例比較](http://localhost:3102/choose/c08) | `ComparisonPlot` |
+| C09 | [項目相關性比較](http://localhost:3102/choose/c09) | `DotMatrixPlot` |
+| C10 | [項目連結度比較](http://localhost:3102/choose/c10) | `RadialRelationPlot` |
+| B01 | [總聲量比較 Beta](http://localhost:3102/choose/b01) | `ComparisonPlot` |
+| B02 | [評價則數堆疊 Beta](http://localhost:3102/choose/b02) | `ComparisonPlot` |
+| B03 | [評價則數分組 Beta](http://localhost:3102/choose/b03) | `ComparisonPlot` |
+| H01 | [熱詞網絡](http://localhost:3102/choose/h01) | `RadialRelationPlot` |
 
-const element = document.querySelector('#chart')
+## 模組與來源
 
-const data = [
-  { series: 'A', value: 30 },
-  { series: 'B', value: 70 },
-  { series: 'C', value: 45 },
-  { series: 'D', value: 85 },
-]
-
-const chart = new OrbCharts(element, {
-  theme: orionSpur,
-  data,
-  plugins: [new PartitionPlot({ Pie: {} }), new Tooltip(), new Legend()],
-})
-```
-
-### Same data, different views
-
-The data never changes — switching the visualization is a single declaration:
-
-```js
-import { orionSpur } from 'orbcharts'
-
-const plot = new PartitionPlot({ Pie: {}, PieLabel: {} })
-
-const chart = new OrbCharts(element, { theme: orionSpur, data, plugins: [plot, new Tooltip(), new Legend()] })
-
-// Later, switch the same chart to a rose chart — the data stays untouched
-plot.showOnly(['Rose', 'RoseLabel'])
-```
-
-Parameters can be updated at runtime as well — for example, splitting one chart into a separate chart per series:
-
-```js
-plot.updateParams({
-  separateSeries: true
-})
-```
-
-You can also subscribe to the chart's reactive data streams — when the data updates, everything downstream updates with it:
-
-```js
-chart.context.seriesData$.subscribe(data => {
-  console.log(data)
-})
-
-chart.setData(newData) // the chart re-renders, and the subscription above receives the update
-```
-
-## License
-
-OrbCharts is released under the [Apache License 2.0](https://github.com/BPbase/orbcharts/blob/main/LICENSE).
+- [蛛思 Theme](docs/zh/api/theme.mdx) · [模組實作](packages/@bpcharts/theme-choose/src/index.ts)
+- [蛛思 Plugin](docs/zh/plugins/choose.mdx) · [模組實作](packages/@bpcharts/plugin-choose/src/index.ts)
+- `@bpcharts/theme-choose`、`@bpcharts/plugin-choose` 供工作區使用，輸出 ESM、UMD 和型別。單站開發時另開終端執行 `pnpm --filter @bpcharts/plugin-choose run dev:bp` 監看 Plugin。
+- 上游 [BPbase/orbcharts](https://github.com/BPbase/orbcharts/tree/909f6bf217fcce066180aeca1d41ea389f027a8e) 和 [BPbase/bpcharts](https://github.com/BPbase/bpcharts/tree/909f6bf217fcce066180aeca1d41ea389f027a8e) 共同起點為 `909f6bf217fcce066180aeca1d41ea389f027a8e`。保留 [Apache 2.0](LICENSE)、[上游 README](README.orbcharts.md)、docs、測試及範例。主要異動見 [CHANGELOG](CHANGELOG.md)，上游歷史見 [CHANGELOG.orbcharts.md](CHANGELOG.orbcharts.md)。
+- 套件與範例的部分圖示改自 [Lucide](https://lucide.dev)（ISC 授權），聲明見 [THIRD_PARTY_NOTICES.md](packages/@bpcharts/plugin-choose/THIRD_PARTY_NOTICES.md)。
+- 本地 core 留作原始碼與測試對照。兩站、範例和套件消費端使用 npm `@orbcharts/core@5.2.0`。執行 `node scripts/check-core.mjs` 可驗證版本及實體路徑。上游工作流程已移到 `.github/workflows-disabled`，尚未啟用部署與發布。

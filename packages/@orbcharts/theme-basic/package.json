@@ -30,9 +30,10 @@
     "prepublishOnly": "node -e \"if (!process.env.npm_config_user_agent || !process.env.npm_config_user_agent.startsWith('pnpm')) { console.error('請使用 pnpm publish，不要用 npm publish'); process.exit(1); }\" && node ../../../scripts/check-package-dist.mjs"
   },
   "peerDependencies": {
-    "@orbcharts/core": "workspace:*"
+    "@orbcharts/core": "5.2.0"
   },
   "devDependencies": {
+    "@orbcharts/core": "5.2.0",
     "typescript": "^5.9.2",
     "vite": "^6.4.6",
     "vitest": "^4.1.0"

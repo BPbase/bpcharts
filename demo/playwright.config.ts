@@ -17,7 +17,7 @@ export default defineConfig({
     }
   },
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL: 'http://localhost:3101',
     // 使用本機已安裝的 Google Chrome，不另外下載瀏覽器
     channel: 'chrome',
     viewport: { width: 900, height: 600 },
@@ -27,8 +27,8 @@ export default defineConfig({
     locale: 'en-US'
   },
   webServer: {
-    command: 'pnpm dev',
-    url: 'http://localhost:3000',
+    command: 'pnpm dev:bp',
+    url: 'http://localhost:3101',
     reuseExistingServer: true,
     timeout: 120_000
   }

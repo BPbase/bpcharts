@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
-import type { Locale } from './i18n/routing'
+import { locale } from './i18n/routing'
 
 // docs 內容獨立放在 repo 頂層的 docs/ 資料夾（供其他開發者／AI agent 直接讀取，不需跑網站）
 const CONTENT_ROOT = path.join(/*turbopackIgnore: true*/ process.cwd(), '..', 'docs')
@@ -45,13 +45,13 @@ const SECTION_ORDER = [
   'advanced',
 ]
 
-function docsDir(locale: string) {
+function docsDir() {
   return path.join(CONTENT_ROOT, locale)
 }
 
-/** 遞迴收集某語系底下所有 .mdx 的 slug（相對於 docs/，副檔名去除） */
-export function getDocSlugs(locale: Locale): string[][] {
-  const root = docsDir(locale)
+/** 遞迴收集所有 .mdx 的 slug（相對於 docs/zh，副檔名去除） */
+export function getDocSlugs(): string[][] {
+  const root = docsDir()
   if (!fs.existsSync(root)) return []
 
   const slugs: string[][] = []
@@ -71,8 +71,8 @@ export function getDocSlugs(locale: Locale): string[][] {
   return slugs
 }
 
-function resolveFilePath(locale: string, slug: string[]): string | null {
-  const root = docsDir(locale)
+function resolveFilePath(slug: string[]): string | null {
+  const root = docsDir()
   const candidates =
     slug.length === 0
       ? [path.join(root, 'index.mdx')]
@@ -84,25 +84,25 @@ function resolveFilePath(locale: string, slug: string[]): string | null {
 }
 
 /** 讀取單篇文件（frontmatter + 內容）；找不到回傳 null */
-export function getDoc(locale: Locale, slug: string[]): DocContent | null {
-  const file = resolveFilePath(locale, slug)
+export function getDoc(slug: string[]): DocContent | null {
+  const file = resolveFilePath(slug)
   if (!file) return null
   const raw = fs.readFileSync(file, 'utf-8')
   const { data, content } = matter(raw)
   return { frontmatter: data as DocFrontmatter, content }
 }
 
-/** 取得某語系所有文件的 meta（含 frontmatter），供導覽列使用 */
-export function getAllDocsMeta(locale: Locale): DocMeta[] {
-  return getDocSlugs(locale).map((slug) => {
-    const doc = getDoc(locale, slug)
+/** 取得所有文件的 meta（含 frontmatter），供導覽列使用 */
+export function getAllDocsMeta(): DocMeta[] {
+  return getDocSlugs().map((slug) => {
+    const doc = getDoc(slug)
     return { slug, frontmatter: doc?.frontmatter ?? { title: slug.join('/') } }
   })
 }
 
 /** 依固定區段順序、frontmatter.nav.order 建立側邊欄導覽資料 */
-export function buildNav(locale: Locale): NavSection[] {
-  const metas = getAllDocsMeta(locale).filter((m) => m.slug.length > 0)
+export function buildNav(): NavSection[] {
+  const metas = getAllDocsMeta().filter((m) => m.slug.length > 0)
 
   const sections: NavSection[] = []
   for (const section of SECTION_ORDER) {

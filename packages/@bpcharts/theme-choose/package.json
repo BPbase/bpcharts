@@ -1,0 +1,59 @@
+{
+  "name": "@bpcharts/theme-choose",
+  "version": "5.0.0",
+  "description": "藍星球資訊圖表的蛛思主題與色票，搭配 @orbcharts/core 使用",
+  "author": "Blue Planet Inc.",
+  "license": "Apache-2.0",
+  "keywords": [
+    "bpcharts",
+    "orbcharts",
+    "chart",
+    "visualization",
+    "typescript",
+    "theme",
+    "palette"
+  ],
+  "homepage": "https://github.com/BPbase/bpcharts#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BPbase/bpcharts.git",
+    "directory": "packages/@bpcharts/theme-choose"
+  },
+  "bugs": {
+    "url": "https://github.com/BPbase/bpcharts/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/es/index.d.ts",
+      "import": "./dist/es/index.js",
+      "require": "./dist/bpcharts-theme-choose.umd.cjs"
+    }
+  },
+  "types": "./dist/es/index.d.ts",
+  "main": "./dist/bpcharts-theme-choose.umd.cjs",
+  "module": "./dist/es/index.js",
+  "scripts": {
+    "build": "tsc -p . && vite build",
+    "dev:bp": "tsc -p . --watch --preserveWatchOutput",
+    "test": "vitest run",
+    "prepublishOnly": "node -e \"if (!process.env.npm_config_user_agent || !process.env.npm_config_user_agent.startsWith('pnpm')) { console.error('請使用 pnpm publish，不要用 npm publish'); process.exit(1); }\" && node ../../../scripts/check-package-dist.mjs"
+  },
+  "peerDependencies": {
+    "@orbcharts/core": "^5.2.0"
+  },
+  "devDependencies": {
+    "@orbcharts/core": "5.2.0",
+    "typescript": "^5.9.2",
+    "vite": "^6.4.6",
+    "vitest": "^4.1.0"
+  }
+}

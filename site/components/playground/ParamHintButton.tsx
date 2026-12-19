@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react'
 import { CircleHelp, ExternalLink } from 'lucide-react'
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { Link } from '@/lib/i18n/navigation'
 import type { ParamHint } from '@/lib/playground/param-hints'
 
@@ -19,7 +19,6 @@ export function ParamHintButton({ name, hint, docsHref }: {
   docsHref: string | null
 }) {
   const t = useTranslations('Playground.Editor')
-  const locale = useLocale()
   const popoverId = useId()
   const buttonRef = useRef<HTMLButtonElement | null>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -46,7 +45,7 @@ export function ParamHintButton({ name, hint, docsHref }: {
   useEffect(() => cancelClose, [])
 
   // 說明目前以繁中撰寫：只在中文介面顯示，英文介面顯示型別與文件連結
-  const showDoc = !!hint.doc && locale === 'zh'
+  const showDoc = !!hint.doc
 
   return (
     <>

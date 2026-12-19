@@ -1,0 +1,22 @@
+{
+  "name": "@bpcharts/examples",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./uses": "./uses.ts",
+    "./applications": "./Applications.tsx",
+    "./uses.css": "./uses.css",
+    "./rankings": "./rankings.ts",
+    "./standard":"./standard.ts",
+    "./dashboard":"./Dashboard.tsx",
+    "./gallery": "./Gallery.tsx",
+    "./gallery.css": "./gallery.css",
+     ".": "./index.ts", "./lab": "./ThemeLab.tsx", "./style.css": "./lab.css" },
+  "dependencies": {
+    "@bpcharts/theme-choose": "workspace:*",
+    "@bpcharts/plugin-choose": "workspace:*",
+    "@orbcharts/core": "5.2.0",
+    "react": "19.2.3"
+  },
+  "devDependencies": { "@types/react": "^19" }
+}

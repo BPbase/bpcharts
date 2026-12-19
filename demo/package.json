@@ -4,13 +4,17 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:bp": "next dev --port 3101",
     "build": "next build",
     "start": "next start",
     "test:visual": "playwright test",
     "test:visual:update": "playwright test --update-snapshots"
   },
   "dependencies": {
-    "@orbcharts/core": "workspace:*",
+    "@bpcharts/theme-choose": "workspace:*",
+    "@bpcharts/plugin-choose": "workspace:*",
+    "@bpcharts/examples": "workspace:*",
+    "@orbcharts/core": "5.2.0",
     "@orbcharts/plugin-density": "workspace:*",
     "@orbcharts/plugin-wordcloud": "workspace:*",
     "@orbcharts/plugin-basic": "workspace:*",

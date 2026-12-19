@@ -115,7 +115,7 @@ export function generateExampleCode(spec: ExampleSpec, options: CodegenOptions):
 
   const chartOptionLines = ['  data,', spec.chart.theme
     ? `  theme: ${serializeValue(spec.chart.theme, 1)},`
-    : `  theme: ${options.themeExpression ?? 'pulsar'},`]
+    : `  theme: ${options.themeExpression ?? 'choose'},`]
   if (spec.chart.encoding && Object.keys(spec.chart.encoding).length > 0) {
     chartOptionLines.push(`  encoding: ${serializeValue(spec.chart.encoding, 1)},`)
   }
@@ -127,31 +127,21 @@ export function generateExampleCode(spec: ExampleSpec, options: CodegenOptions):
   const blocks: string[] = []
 
   if (options.mode === 'standalone') {
-    // 獨立模組分開 import，其餘由 orbcharts 統包匯出
-    const externalPluginPackages: Partial<Record<string, string>> = {
-      WordCloudPlot: '@orbcharts/plugin-wordcloud',
-      FlowPlot: '@orbcharts/plugin-flow',
-      SetPlot: '@orbcharts/plugin-set',
-      ScatterPlotWithHexbin: '@orbcharts/plugin-density',
-    }
+    // core 提供 OrbCharts，圖表與工具類 Plugin 都來自 @bpcharts/plugin-choose。
+    // 主題選 choose 時從 theme-choose 匯入，其他色票仍來自 @orbcharts/theme-basic。
     const pluginTypes = [...new Set(spec.chart.plugins.map((p) => p.type))]
-    const basicPlugins = pluginTypes.filter((t) => !externalPluginPackages[t])
-    const externalByPkg = new Map<string, string[]>()
-    for (const t of pluginTypes) {
-      const pkg = externalPluginPackages[t]
-      if (!pkg) continue
-      if (!externalByPkg.has(pkg)) externalByPkg.set(pkg, [])
-      externalByPkg.get(pkg)!.push(t)
-    }
+    const themeName = options.themeName ?? 'choose'
+    const isChoose = !spec.chart.theme && themeName === 'choose'
     const importLines = [
-      `import { ${['OrbCharts', ...(!spec.chart.theme ? [options.themeName ?? 'pulsar'] : []), ...basicPlugins].join(', ')} } from 'orbcharts'`,
-      ...Array.from(externalByPkg.entries()).map(
-        ([pkg, names]) => `import { ${names.join(', ')} } from '${pkg}'`
-      ),
+      "import { OrbCharts } from '@orbcharts/core'",
+      ...(spec.chart.theme ? [] : isChoose
+        ? ["import { choose } from '@bpcharts/theme-choose'"]
+        : [`import { ${themeName} } from '@orbcharts/theme-basic'`]),
+      `import { ${pluginTypes.join(', ')} } from '@bpcharts/plugin-choose'`,
     ]
     blocks.push(importLines.join('\n'))
   } else {
-    blocks.push('// 可用變數：OrbCharts、pulsar 等主題、各 Plugin 類別、el（圖表容器）、console')
+    blocks.push('// 可用變數：OrbCharts、choose 等主題、各 Plugin 類別、el（圖表容器）、console')
   }
 
   blocks.push(serializeData(data))

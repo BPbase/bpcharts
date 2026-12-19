@@ -6303,6 +6303,1852 @@
         "doc": "篩選要顯示的任務或事件。"
       }
     },
+    "RankBubblePlot": {
+      "Bubble": {
+        "type": "LayerStyle"
+      },
+      "Bubble.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Count": {
+        "type": "LayerStyle"
+      },
+      "Count.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Ripple": {
+        "type": "LayerStyle"
+      },
+      "Ripple.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Word": {
+        "type": "LayerStyle"
+      },
+      "Word.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "bubbleFontAdjustRate": {
+        "type": "number",
+        "doc": "字寬相對直徑的比例。"
+      },
+      "collisionSpacing": {
+        "type": "number",
+        "doc": "每個泡泡額外的碰撞半徑。"
+      },
+      "datasetIndex": {
+        "type": "number",
+        "doc": "使用第幾個資料集，從 0 起算。"
+      },
+      "device": {
+        "type": "'auto' | 'desktop' | 'mobile'",
+        "doc": "依視窗 767px 分界或指定裝置。",
+        "options": [
+          "auto",
+          "desktop",
+          "mobile"
+        ]
+      },
+      "emptyText": {
+        "type": "string",
+        "doc": "無資料時的提示。"
+      },
+      "forceStrength": {
+        "type": "number",
+        "doc": "力導向吸引力。"
+      },
+      "graphicRenderer": {
+        "type": "'svg' | 'canvas'",
+        "doc": "資料圖形繪製方式。文字與無障礙標籤使用 SVG。",
+        "options": [
+          "svg",
+          "canvas"
+        ]
+      },
+      "groupBy": {
+        "type": "'none' | 'series'",
+        "doc": "依系列聚集或共用中心。",
+        "options": [
+          "none",
+          "series"
+        ]
+      },
+      "haloDuration": {
+        "type": "number",
+        "doc": "波紋毫秒數，0 停用進場動畫。"
+      },
+      "haloScale": {
+        "type": "number",
+        "doc": "漸層光暈的半徑倍率。"
+      },
+      "haloStops": {
+        "type": "number[]",
+        "doc": "由內到外的透明度色標。"
+      },
+      "highlight": {
+        "type": "'classic' | 'halo'",
+        "doc": "classic 放大本體並推開鄰居。halo 僅疊加光暈。",
+        "options": [
+          "classic",
+          "halo"
+        ]
+      },
+      "layout": {
+        "type": "'fixed' | 'force'",
+        "doc": "固定名次半徑或依聲量計算的力導向版面。",
+        "options": [
+          "fixed",
+          "force"
+        ]
+      },
+      "metric": {
+        "type": "'count' | 'growth' | 'frequency'",
+        "doc": "count 顯示則數，growth 顯示數值四捨五入後的倍數（以 `encoding.value.from` 指定成長倍數欄位），frequency 顯示出現次數。",
+        "options": [
+          "count",
+          "growth",
+          "frequency"
+        ]
+      },
+      "minFontSize": {
+        "type": "number",
+        "doc": "自動字級下限。"
+      },
+      "mobileRadiusBands": {
+        "type": "RadiusBand[]",
+        "doc": "手機版排名規格。"
+      },
+      "mobileRadiusBands.[]": {
+        "type": "RadiusBand"
+      },
+      "mobileRadiusBands.[].count": {
+        "type": "number"
+      },
+      "mobileRadiusBands.[].radius": {
+        "type": "number"
+      },
+      "mobileRadiusBands.[].showLabel": {
+        "type": "boolean"
+      },
+      "radiusBands": {
+        "type": "RadiusBand[]",
+        "doc": "依排名套用的半徑、數量及標籤開關。"
+      },
+      "radiusBands.[]": {
+        "type": "RadiusBand"
+      },
+      "radiusBands.[].count": {
+        "type": "number"
+      },
+      "radiusBands.[].radius": {
+        "type": "number"
+      },
+      "radiusBands.[].showLabel": {
+        "type": "boolean"
+      },
+      "radiusScale": {
+        "type": "number",
+        "doc": "力導向泡泡半徑的倍率。"
+      },
+      "sizeScaleType": {
+        "type": "'area' | 'radius'",
+        "doc": "資料值對應面積或半徑。",
+        "options": [
+          "area",
+          "radius"
+        ]
+      },
+      "slots": {
+        "type": "Slot[]",
+        "doc": "以畫面中心為原點的指定位置，缺少的名次自動排位。"
+      },
+      "slots.[]": {
+        "type": "Slot"
+      },
+      "slots.[].radius": {
+        "type": "number"
+      },
+      "slots.[].x": {
+        "type": "number"
+      },
+      "slots.[].y": {
+        "type": "number"
+      },
+      "space": {
+        "type": "number",
+        "doc": "固定版圓周間距。"
+      },
+      "startDeg": {
+        "type": "number",
+        "doc": "第二顆泡泡相對正下方的角度。"
+      },
+      "styles": {
+        "type": "{ transitionDuration: number; unhighlightedOpacity: number; highlightTarget: 'none' }",
+        "doc": "動畫時間以毫秒計算，0 立即顯示。"
+      },
+      "styles.highlightTarget": {
+        "type": "'none'",
+        "options": [
+          "none"
+        ]
+      },
+      "styles.transitionDuration": {
+        "type": "number"
+      },
+      "styles.unhighlightedOpacity": {
+        "type": "number"
+      },
+      "unit": {
+        "type": "string",
+        "doc": "自訂數字後的單位文字，包含所需空白。空字串沿用 metric 的預設單位。"
+      },
+      "velocityDecay": {
+        "type": "number",
+        "doc": "每次迭代的速度衰減率。"
+      }
+    },
+    "RankBadgePlot": {
+      "Badge": {
+        "type": "LayerStyle"
+      },
+      "Badge.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Count": {
+        "type": "LayerStyle"
+      },
+      "Count.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "WordStack": {
+        "type": "LayerStyle"
+      },
+      "WordStack.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "datasetIndex": {
+        "type": "number",
+        "doc": "使用第幾個資料集，從 0 起算。"
+      },
+      "device": {
+        "type": "'auto' | 'desktop' | 'mobile'",
+        "doc": "手機直排或桌機置中折行。",
+        "options": [
+          "auto",
+          "desktop",
+          "mobile"
+        ]
+      },
+      "emptyText": {
+        "type": "string",
+        "doc": "無資料時的提示。"
+      },
+      "graphicRenderer": {
+        "type": "'svg' | 'canvas'",
+        "doc": "資料圖形繪製方式。文字與無障礙標籤使用 SVG。",
+        "options": [
+          "svg",
+          "canvas"
+        ]
+      },
+      "maxFill": {
+        "type": "BadgeFill",
+        "doc": "大圖的底色與透明度。"
+      },
+      "maxFill.color": {
+        "type": "string",
+        "doc": "單色底。"
+      },
+      "maxFill.opacity": {
+        "type": "number",
+        "doc": "只套用於底圖，文字不跟著變淡。"
+      },
+      "maxFill.stops": {
+        "type": "string[]",
+        "doc": "垂直漸層色標。兩端使用相同數量，留空則用單色。"
+      },
+      "maxSize": {
+        "type": "number",
+        "doc": "最大邊長，單位為 px。"
+      },
+      "minFill": {
+        "type": "BadgeFill",
+        "doc": "小圖的底色與透明度。"
+      },
+      "minFill.color": {
+        "type": "string",
+        "doc": "單色底。"
+      },
+      "minFill.opacity": {
+        "type": "number",
+        "doc": "只套用於底圖，文字不跟著變淡。"
+      },
+      "minFill.stops": {
+        "type": "string[]",
+        "doc": "垂直漸層色標。兩端使用相同數量，留空則用單色。"
+      },
+      "minSize": {
+        "type": "number",
+        "doc": "最小邊長，單位為 px。"
+      },
+      "scaleBy": {
+        "type": "'rank' | 'value'",
+        "doc": "依原版名次錨點或依數值取尺寸與顏色。",
+        "options": [
+          "rank",
+          "value"
+        ]
+      },
+      "sizeScaleType": {
+        "type": "'radius' | 'area'",
+        "doc": "資料版尺寸對應半徑或面積。",
+        "options": [
+          "radius",
+          "area"
+        ]
+      },
+      "styles": {
+        "type": "{ transitionDuration: number; unhighlightedOpacity: number; highlightTarget: 'none' }",
+        "doc": "動畫時間以毫秒計算，0 立即顯示。"
+      },
+      "styles.highlightTarget": {
+        "type": "'none'",
+        "options": [
+          "none"
+        ]
+      },
+      "styles.transitionDuration": {
+        "type": "number"
+      },
+      "styles.unhighlightedOpacity": {
+        "type": "number"
+      },
+      "unit": {
+        "type": "string",
+        "doc": "顯示數量的單位。"
+      }
+    },
+    "ProgressPlot": {
+      "CenterLabel": {
+        "type": "LayerStyle"
+      },
+      "CenterLabel.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "ProgressArc": {
+        "type": "LayerStyle"
+      },
+      "ProgressArc.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Track": {
+        "type": "LayerStyle"
+      },
+      "Track.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Value": {
+        "type": "LayerStyle"
+      },
+      "Value.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "datasetIndex": {
+        "type": "number",
+        "doc": "使用第幾個資料集，從 0 起算。"
+      },
+      "diameter": {
+        "type": "number | 'auto'",
+        "doc": "指定外徑，auto 時兩側 168、中立 140。",
+        "options": [
+          "auto"
+        ]
+      },
+      "emotion": {
+        "type": "Emotion",
+        "doc": "情緒決定預設標題、半徑和資料色。",
+        "expanded": "keyof typeof p.ring",
+        "options": [
+          "positive",
+          "negative",
+          "neutral"
+        ]
+      },
+      "emotionNames": {
+        "type": "EmotionNames",
+        "doc": "情緒與總聲量在 `encoding.value.fold` 中的 name。fold 展開的同一列依此合併，\n原始欄名可自訂。沒有總聲量項目時以三種情緒合計。"
+      },
+      "emptyText": {
+        "type": "string",
+        "doc": "無資料時的提示。"
+      },
+      "graphicRenderer": {
+        "type": "'svg' | 'canvas'",
+        "doc": "資料圖形繪製方式。文字與無障礙標籤使用 SVG。",
+        "options": [
+          "svg",
+          "canvas"
+        ]
+      },
+      "strokeWidth": {
+        "type": "number",
+        "doc": "進度線寬度。"
+      },
+      "styles": {
+        "type": "{ transitionDuration: number; unhighlightedOpacity: number; highlightTarget: 'none' }",
+        "doc": "動畫時間以毫秒計算，0 立即顯示。"
+      },
+      "styles.highlightTarget": {
+        "type": "'none'",
+        "options": [
+          "none"
+        ]
+      },
+      "styles.transitionDuration": {
+        "type": "number"
+      },
+      "styles.unhighlightedOpacity": {
+        "type": "number"
+      },
+      "title": {
+        "type": "string | 'auto'",
+        "doc": "自訂環中央的說明文字。",
+        "expanded": "string",
+        "options": [
+          "auto"
+        ]
+      },
+      "total": {
+        "type": "number | 'auto'",
+        "doc": "分母。auto 時，文章占比為三種情緒合計，使用量為同一資料集的有效值合計。",
+        "options": [
+          "auto"
+        ]
+      },
+      "variant": {
+        "type": "'sentiment' | 'usage'",
+        "doc": "文章占比或服務使用量。",
+        "options": [
+          "sentiment",
+          "usage"
+        ]
+      }
+    },
+    "RankPanelPlot": {
+      "Bar": {
+        "type": "LayerStyle"
+      },
+      "Bar.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Crown": {
+        "type": "LayerStyle"
+      },
+      "Crown.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Header": {
+        "type": "LayerStyle"
+      },
+      "Header.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "More": {
+        "type": "LayerStyle"
+      },
+      "More.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Percent": {
+        "type": "LayerStyle"
+      },
+      "Percent.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "PercentBar": {
+        "type": "LayerStyle"
+      },
+      "PercentBar.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "RowLabel": {
+        "type": "LayerStyle"
+      },
+      "RowLabel.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "ScoreStars": {
+        "type": "LayerStyle"
+      },
+      "ScoreStars.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "SegmentBar": {
+        "type": "LayerStyle"
+      },
+      "SegmentBar.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Value": {
+        "type": "LayerStyle"
+      },
+      "Value.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "authorAlign": {
+        "type": "'auto' | 'left'",
+        "doc": "僅作者分析。auto 保留原位置，left 將作者軸放在距繪圖區左緣至多 46px 處。",
+        "options": [
+          "auto",
+          "left"
+        ]
+      },
+      "authorColors": {
+        "type": "string[]",
+        "doc": "僅作者分析。依顯示組序指定圖軸、姓名與總數的 #RRGGBB 色碼，未指定的組沿用原配色。"
+      },
+      "authorIcons": {
+        "type": "string[]",
+        "doc": "各組的圖軸圖示，依序指定 reporter、celebrity 或 24 × 24 SVG 路徑。內建圖示以描邊繪製，自訂路徑以填色繪製。"
+      },
+      "barHoverScale": {
+        "type": "number",
+        "doc": "滑入時長條粗細倍率。1 維持原樣，1.4 加粗四成。"
+      },
+      "channelLabelHit": {
+        "type": "boolean",
+        "doc": "僅頻道排行。啟用時，名稱和數值長條使用不同的點擊區，事件資料保留原始 id。"
+      },
+      "channelScale": {
+        "type": "'group' | 'shared'",
+        "doc": "頻道長條比例。group 各主題分開計算，shared 以所有主題的最大則數為準，長度取整數百分比。",
+        "options": [
+          "group",
+          "shared"
+        ]
+      },
+      "channelTopics": {
+        "type": "{ series: string; index: number; color?: string }[]",
+        "doc": "頻道主題順序。series 對應資料系列，index 為空主題的原始色票位置。color 可指定該主題的 #RRGGBB 色碼。空陣列只顯示有資料的系列。"
+      },
+      "channelTopics.[]": {
+        "type": "{ series: string; index: number; color?: string | undefined }"
+      },
+      "channelTopics.[].color": {
+        "type": "string"
+      },
+      "channelTopics.[].index": {
+        "type": "number"
+      },
+      "channelTopics.[].series": {
+        "type": "string"
+      },
+      "columnSize": {
+        "type": "number",
+        "doc": "熱詞列表每欄筆數。"
+      },
+      "compact": {
+        "type": "boolean",
+        "doc": "嵌入版雙榜，縮短表頭並將單位移到右下。"
+      },
+      "datasetIndex": {
+        "type": "number",
+        "doc": "使用第幾個資料集，從 0 起算。"
+      },
+      "emotion": {
+        "type": "'positive' | 'negative'",
+        "doc": "選擇正面或負面色票。",
+        "options": [
+          "positive",
+          "negative"
+        ]
+      },
+      "emotionNames": {
+        "type": "EmotionNames",
+        "doc": "情緒與總聲量在 `encoding.value.fold` 中的 name。fold 展開的同一列依此合併，\n原始欄名可自訂。沒有總聲量項目時以三種情緒合計。"
+      },
+      "emptyText": {
+        "type": "string",
+        "doc": "無資料時的提示。"
+      },
+      "expanded": {
+        "type": "boolean",
+        "doc": "切換展開狀態，點擊 More 會送出 expand 或 collapse。"
+      },
+      "extraction": {
+        "type": "string",
+        "doc": "回傳給宿主的詞彙抽取方式。"
+      },
+      "filter": {
+        "type": "'all' | 'positive' | 'neutral' | 'negative'",
+        "doc": "作者與觀點的情緒篩選。",
+        "options": [
+          "all",
+          "positive",
+          "neutral",
+          "negative"
+        ]
+      },
+      "graphicRenderer": {
+        "type": "'svg' | 'canvas'",
+        "doc": "資料圖形繪製方式。文字與無障礙標籤使用 SVG。",
+        "options": [
+          "svg",
+          "canvas"
+        ]
+      },
+      "limit": {
+        "type": "number",
+        "doc": "初始顯示筆數。"
+      },
+      "maxBarWidth": {
+        "type": "number",
+        "doc": "最長的色條寬度。"
+      },
+      "metric": {
+        "type": "'count' | 'growth'",
+        "doc": "熱詞顯示則數或取整倍數。",
+        "options": [
+          "count",
+          "growth"
+        ]
+      },
+      "opinionColors": {
+        "type": "string[]",
+        "doc": "僅觀點聚類。依列序循環使用 #RRGGBB 色碼，省略或空陣列沿用主題的兩色。"
+      },
+      "opinionLayout": {
+        "type": "'auto' | 'wrap'",
+        "doc": "僅觀點聚類。auto 維持單行，wrap 依名稱欄寬換行，配合 opinionPanelHeight 設定圖高。",
+        "options": [
+          "auto",
+          "wrap"
+        ]
+      },
+      "opinionPercentFormat": {
+        "type": "'fixed' | 'legacy'",
+        "doc": "僅觀點聚類。fixed 固定一位小數，legacy 先取兩位小數，達 1% 時截至一位。",
+        "options": [
+          "fixed",
+          "legacy"
+        ]
+      },
+      "panelLayout": {
+        "type": "'auto' | 'mobile' | 'compare' | 'compareTablet' | 'compareMobile'",
+        "doc": "主題觀點與頻道來源的排版。auto 沿用原樣，mobile 將觀點分行並加寬頻道名稱。compare、compareTablet 和 compareMobile 分別為桌機、平板與手機比較卡，依欄寬換行，保留原始百分比與無千分位的數字，搭配 comparisonPanelHeight。",
+        "options": [
+          "auto",
+          "mobile",
+          "compare",
+          "compareTablet",
+          "compareMobile"
+        ]
+      },
+      "percentName": {
+        "type": "string",
+        "doc": "僅觀點聲量（views）。`encoding.value.fold` 中占比項目的 name，未提供時以數值除以 total。"
+      },
+      "styles": {
+        "type": "{ transitionDuration: number; unhighlightedOpacity: number; highlightTarget: 'none' }",
+        "doc": "動畫時間以毫秒計算，0 立即顯示。"
+      },
+      "styles.highlightTarget": {
+        "type": "'none'",
+        "options": [
+          "none"
+        ]
+      },
+      "styles.transitionDuration": {
+        "type": "number"
+      },
+      "styles.unhighlightedOpacity": {
+        "type": "number"
+      },
+      "title": {
+        "type": "string | 'auto'",
+        "doc": "自訂面板標題。",
+        "expanded": "string",
+        "options": [
+          "auto"
+        ]
+      },
+      "total": {
+        "type": "number | 'auto'",
+        "doc": "文章總則數，與詞頻互相獨立。auto 為各列數值合計。",
+        "options": [
+          "auto"
+        ]
+      },
+      "variant": {
+        "type": "'words' | 'keyword' | 'opinion' | 'author' | 'views' | 'channels' | 'participants' | 'score'",
+        "doc": "詞彙、熱詞、觀點、作者、主題觀點、頻道排行、活躍參與者或星等。",
+        "options": [
+          "words",
+          "keyword",
+          "opinion",
+          "author",
+          "views",
+          "channels",
+          "participants",
+          "score"
+        ]
+      },
+      "viewLabelHit": {
+        "type": "boolean",
+        "doc": "僅主題觀點。將名稱和數值長條分成兩個點擊區，事件資料保留原始 id。"
+      },
+      "viewSeriesColors": {
+        "type": "boolean",
+        "doc": "僅主題觀點。以指定的系列色繪製主題色點及長條，未指定時沿用原色票。"
+      }
+    },
+    "ComparisonPlot": {
+      "Bar": {
+        "type": "LayerStyle"
+      },
+      "Bar.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "GroupedBar": {
+        "type": "LayerStyle"
+      },
+      "GroupedBar.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "PercentBar": {
+        "type": "LayerStyle"
+      },
+      "PercentBar.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "ReactionBar": {
+        "type": "LayerStyle"
+      },
+      "ReactionBar.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "ReactionIcon": {
+        "type": "LayerStyle"
+      },
+      "ReactionIcon.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Reference": {
+        "type": "LayerStyle"
+      },
+      "Reference.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "RowAxis": {
+        "type": "LayerStyle"
+      },
+      "RowAxis.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "RowLabel": {
+        "type": "LayerStyle"
+      },
+      "RowLabel.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "SegmentLabel": {
+        "type": "LayerStyle"
+      },
+      "SegmentLabel.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "StackedBar": {
+        "type": "LayerStyle"
+      },
+      "StackedBar.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Track": {
+        "type": "LayerStyle"
+      },
+      "Track.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Value": {
+        "type": "LayerStyle"
+      },
+      "Value.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "ValueAxis": {
+        "type": "LayerStyle"
+      },
+      "ValueAxis.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "barHeight": {
+        "type": "number",
+        "doc": "色條高度。"
+      },
+      "barHoverScale": {
+        "type": "number",
+        "doc": "滑入時長條粗細倍率。1 維持原樣，1.4 加粗四成。"
+      },
+      "barMarkerColors": {
+        "type": "boolean",
+        "doc": "僅單條 bar 模式。讓名稱旁的色點跟隨長條指定的顏色，未指定時沿用原色票。"
+      },
+      "betaLayout": {
+        "type": "'auto' | 'compare'",
+        "doc": "僅 beta 的 bar、stacked、grouped。compare 依欄寬換行及配置刻度，篩選全關時保留座標軸。auto 維持原排版。",
+        "options": [
+          "auto",
+          "compare"
+        ]
+      },
+      "datasetIndex": {
+        "type": "number",
+        "doc": "使用第幾個資料集，從 0 起算。"
+      },
+      "emotionNames": {
+        "type": "EmotionNames",
+        "doc": "情緒與總聲量在 `encoding.value.fold` 中的 name。fold 展開的同一列依此合併，\n原始欄名可自訂。沒有總聲量項目時以三種情緒合計。"
+      },
+      "emptyText": {
+        "type": "string",
+        "doc": "無資料時的提示。"
+      },
+      "graphicRenderer": {
+        "type": "'svg' | 'canvas'",
+        "doc": "資料圖形繪製方式。文字與無障礙標籤使用 SVG。",
+        "options": [
+          "svg",
+          "canvas"
+        ]
+      },
+      "groupedLayout": {
+        "type": "'auto' | 'top'",
+        "doc": "僅 grouped、rate 的 topic 色票。top 由上方依序補位，全部隱藏時仍保留項目列。auto 維持置中。",
+        "options": [
+          "auto",
+          "top"
+        ]
+      },
+      "groupedScale": {
+        "type": "'visible' | 'all'",
+        "doc": "僅 grouped 主題分組。visible 依可見主題決定最大值，all 讓隱藏主題仍參與計算。",
+        "options": [
+          "visible",
+          "all"
+        ]
+      },
+      "hidden": {
+        "type": "string[]",
+        "doc": "隱藏的主題或情緒鍵。"
+      },
+      "itemLabels": {
+        "type": "'auto' | 'wrap'",
+        "doc": "僅grouped、rate 的 topic 色票。auto 維持單行截字，wrap 依欄寬換行並延伸命中區。",
+        "options": [
+          "auto",
+          "wrap"
+        ]
+      },
+      "metric": {
+        "type": "'all' | 'positive' | 'neutral' | 'negative'",
+        "doc": "總量或單一情緒。",
+        "options": [
+          "all",
+          "positive",
+          "neutral",
+          "negative"
+        ]
+      },
+      "mode": {
+        "type": "'bar' | 'stacked' | 'grouped' | 'rate' | 'reaction' | 'percent'",
+        "doc": "單條、情緒堆疊、分組、比例、社群反應或留言占比。",
+        "options": [
+          "bar",
+          "stacked",
+          "grouped",
+          "rate",
+          "reaction",
+          "percent"
+        ]
+      },
+      "order": {
+        "type": "'input' | 'asc' | 'desc'",
+        "doc": "原始順序或依數值排序。",
+        "options": [
+          "input",
+          "asc",
+          "desc"
+        ]
+      },
+      "palette": {
+        "type": "'topic' | 'keyword' | 'beta'",
+        "doc": "主題、熱詞或比較 Beta。",
+        "options": [
+          "topic",
+          "keyword",
+          "beta"
+        ]
+      },
+      "sortBy": {
+        "type": "string",
+        "doc": "分組排序採用的主題名稱。"
+      },
+      "styles": {
+        "type": "{ transitionDuration: number; unhighlightedOpacity: number; highlightTarget: 'none' }",
+        "doc": "動畫時間以毫秒計算，0 立即顯示。"
+      },
+      "styles.highlightTarget": {
+        "type": "'none'",
+        "options": [
+          "none"
+        ]
+      },
+      "styles.transitionDuration": {
+        "type": "number"
+      },
+      "styles.unhighlightedOpacity": {
+        "type": "number"
+      },
+      "topicEmotionColors": {
+        "type": "TopicEmotionColors[]",
+        "doc": "僅 stacked 的 topic 色票。依原主題索引指定中立、正面、負面三種 #RRGGBB 顏色。未指定的主題沿用預設色票。"
+      },
+      "topicEmotionColors.[]": {
+        "type": "TopicEmotionColors"
+      },
+      "topicEmotionColors.[].negative": {
+        "type": "string"
+      },
+      "topicEmotionColors.[].neutral": {
+        "type": "string"
+      },
+      "topicEmotionColors.[].positive": {
+        "type": "string"
+      },
+      "topicLayout": {
+        "type": "'auto' | 'desktop' | 'mobile'",
+        "doc": "僅 topic 的 bar、stacked。auto 單行截字，desktop 和 mobile 依主題名稱與數值換行並調整列高。",
+        "options": [
+          "auto",
+          "desktop",
+          "mobile"
+        ]
+      }
+    },
+    "SharePlot": {
+      "CenterIcon": {
+        "type": "LayerStyle"
+      },
+      "CenterIcon.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "CenterText": {
+        "type": "LayerStyle"
+      },
+      "CenterText.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "PanelTitle": {
+        "type": "LayerStyle"
+      },
+      "PanelTitle.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Ranking": {
+        "type": "LayerStyle"
+      },
+      "Ranking.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "ReactionIcon": {
+        "type": "LayerStyle"
+      },
+      "ReactionIcon.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Rose": {
+        "type": "LayerStyle"
+      },
+      "Rose.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Slice": {
+        "type": "LayerStyle"
+      },
+      "Slice.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "SliceLabel": {
+        "type": "LayerStyle"
+      },
+      "SliceLabel.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Treemap": {
+        "type": "LayerStyle"
+      },
+      "Treemap.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "channelLayout": {
+        "type": "'auto' | 'wrap'",
+        "doc": "僅 channel 模式。auto 沿用單行排名，wrap 依欄寬折行、整欄可點並限制中央提示寬度。",
+        "options": [
+          "auto",
+          "wrap"
+        ]
+      },
+      "channelTitle": {
+        "type": "string",
+        "doc": "僅 channel 模式。未指向頻道時的中央標題，空字串顯示「頻道聲量」。"
+      },
+      "datasetIndex": {
+        "type": "number",
+        "doc": "使用第幾個資料集，從 0 起算。"
+      },
+      "emotionEmphasis": {
+        "type": "'hover' | 'metric'",
+        "doc": "僅 emotion 模式。hover 滑入才顯示比例，metric 在選定單一情緒時固定顯示比例並加粗該弧段。",
+        "options": [
+          "hover",
+          "metric"
+        ]
+      },
+      "emotionLayout": {
+        "type": "'auto' | 'wrap'",
+        "doc": "僅 emotion 模式。auto 維持單行標題，wrap 依欄寬換行並在圓環下方排列三項百分比。",
+        "options": [
+          "auto",
+          "wrap"
+        ]
+      },
+      "emotionNames": {
+        "type": "EmotionNames",
+        "doc": "情緒與總聲量在 `encoding.value.fold` 中的 name。fold 展開的同一列依此合併，\n原始欄名可自訂。沒有總聲量項目時以三種情緒合計。"
+      },
+      "emptyText": {
+        "type": "string",
+        "doc": "無資料時的提示。"
+      },
+      "graphicRenderer": {
+        "type": "'svg' | 'canvas'",
+        "doc": "資料圖形繪製方式。文字與無障礙標籤使用 SVG。",
+        "options": [
+          "svg",
+          "canvas"
+        ]
+      },
+      "metric": {
+        "type": "'all' | 'neutral' | 'positive' | 'negative'",
+        "doc": "情緒選取。",
+        "options": [
+          "all",
+          "neutral",
+          "positive",
+          "negative"
+        ]
+      },
+      "mode": {
+        "type": "'channel' | 'emotion' | 'reply' | 'donut' | 'rose' | 'treemap'",
+        "doc": "頻道、評價、留言環或社群甜甜圈、玫瑰圖、樹狀圖。",
+        "options": [
+          "channel",
+          "emotion",
+          "reply",
+          "donut",
+          "rose",
+          "treemap"
+        ]
+      },
+      "origin": {
+        "type": "'news' | 'facebook' | 'instagram' | 'forum' | 'blog' | 'youtube'",
+        "doc": "留言環的中央來源圖示。",
+        "options": [
+          "news",
+          "facebook",
+          "instagram",
+          "forum",
+          "blog",
+          "youtube"
+        ]
+      },
+      "styles": {
+        "type": "{ transitionDuration: number; unhighlightedOpacity: number; highlightTarget: 'none' }",
+        "doc": "動畫時間以毫秒計算，0 立即顯示。"
+      },
+      "styles.highlightTarget": {
+        "type": "'none'",
+        "options": [
+          "none"
+        ]
+      },
+      "styles.transitionDuration": {
+        "type": "number"
+      },
+      "styles.unhighlightedOpacity": {
+        "type": "number"
+      },
+      "top": {
+        "type": "number",
+        "doc": "顯示幾個頻道排行。"
+      },
+      "topicEmotionColors": {
+        "type": "TopicEmotionColors[]",
+        "doc": "僅 emotion 模式。依原主題索引指定中立、正面、負面三種 #RRGGBB 顏色。未指定的主題沿用預設色票。"
+      },
+      "topicEmotionColors.[]": {
+        "type": "TopicEmotionColors"
+      },
+      "topicEmotionColors.[].negative": {
+        "type": "string"
+      },
+      "topicEmotionColors.[].neutral": {
+        "type": "string"
+      },
+      "topicEmotionColors.[].positive": {
+        "type": "string"
+      }
+    },
+    "TrendPlot": {
+      "Area": {
+        "type": "LayerStyle"
+      },
+      "Area.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Grid": {
+        "type": "LayerStyle"
+      },
+      "Grid.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Guide": {
+        "type": "LayerStyle"
+      },
+      "Guide.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Line": {
+        "type": "LayerStyle"
+      },
+      "Line.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Point": {
+        "type": "LayerStyle"
+      },
+      "Point.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "TimeAxis": {
+        "type": "LayerStyle"
+      },
+      "TimeAxis.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "ValueAxis": {
+        "type": "LayerStyle"
+      },
+      "ValueAxis.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "calendarAxis": {
+        "type": "boolean",
+        "doc": "依日曆選擇可見刻度，縱軸保留完整整數寬度且不加千分位。預設停用。"
+      },
+      "datasetIndex": {
+        "type": "number",
+        "doc": "使用第幾個資料集，從 0 起算。"
+      },
+      "emptyText": {
+        "type": "string",
+        "doc": "無資料時的提示。"
+      },
+      "end": {
+        "type": "string"
+      },
+      "extendDomain": {
+        "type": "boolean",
+        "doc": "將時間軸延伸至 start 與 end，空白時段只保留刻度，不產生資料點。預設停用。"
+      },
+      "footer": {
+        "type": "number",
+        "doc": "預留底部範圍軸與圖例高度。"
+      },
+      "graphicRenderer": {
+        "type": "'svg' | 'canvas'",
+        "doc": "資料圖形繪製方式。文字與無障礙標籤使用 SVG。",
+        "options": [
+          "svg",
+          "canvas"
+        ]
+      },
+      "hidden": {
+        "type": "string[]",
+        "doc": "關閉的系列名稱。"
+      },
+      "incompleteCategories": {
+        "type": "string[]",
+        "doc": "資料未涵蓋完整區間的日期，例如尚未結束的當月。依時間軸粒度比對，該點以空心圓標示，讀值註明未完整。預設空陣列。"
+      },
+      "mode": {
+        "type": "'topic' | 'emotion'",
+        "doc": "主題或總聲量與情緒。",
+        "options": [
+          "topic",
+          "emotion"
+        ]
+      },
+      "showPeaks": {
+        "type": "boolean",
+        "doc": "標示各可見線在顯示期間第一次達到的最高值。點選數字與點選資料點回傳相同內容。預設停用。"
+      },
+      "start": {
+        "type": "string",
+        "doc": "範圍起點與終點，空字串代表不限。"
+      },
+      "styles": {
+        "type": "{ transitionDuration: number; unhighlightedOpacity: number; highlightTarget: 'none' }",
+        "doc": "動畫時間以毫秒計算，0 立即顯示。"
+      },
+      "styles.highlightTarget": {
+        "type": "'none'",
+        "options": [
+          "none"
+        ]
+      },
+      "styles.transitionDuration": {
+        "type": "number"
+      },
+      "styles.unhighlightedOpacity": {
+        "type": "number"
+      },
+      "timeAxisHit": {
+        "type": "boolean",
+        "doc": "允許點選可見時間刻度。回傳 time-axis: 開頭的 id 與完整 date，不指定系列。預設停用。"
+      },
+      "unit": {
+        "type": "'hour' | 'day' | 'month' | 'quarter' | 'year'",
+        "doc": "時間軸粒度，輸入時間視為當地日曆時間。",
+        "options": [
+          "hour",
+          "day",
+          "month",
+          "quarter",
+          "year"
+        ]
+      }
+    },
+    "DotMatrixPlot": {
+      "BestMatch": {
+        "type": "LayerStyle"
+      },
+      "BestMatch.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Callout": {
+        "type": "LayerStyle"
+      },
+      "Callout.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "ColumnHeader": {
+        "type": "LayerStyle"
+      },
+      "ColumnHeader.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Dot": {
+        "type": "LayerStyle"
+      },
+      "Dot.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Grid": {
+        "type": "LayerStyle"
+      },
+      "Grid.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "More": {
+        "type": "LayerStyle"
+      },
+      "More.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "RankAxis": {
+        "type": "LayerStyle"
+      },
+      "RankAxis.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "RowLabel": {
+        "type": "LayerStyle"
+      },
+      "RowLabel.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "TimeHeader": {
+        "type": "LayerStyle"
+      },
+      "TimeHeader.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "bestScope": {
+        "type": "'all' | 'visible'",
+        "doc": "最相關主題的候選範圍。all 只隱藏點，visible 會依可見主題重算。",
+        "options": [
+          "all",
+          "visible"
+        ]
+      },
+      "calendarLayout": {
+        "type": "'auto' | 'mobile'",
+        "doc": "calendar 的手機排版。auto 維持原配置，mobile 加寬名稱、折行圖例並在圖例和日期之間預留宿主操作區。",
+        "options": [
+          "auto",
+          "mobile"
+        ]
+      },
+      "calendarSeriesColors": {
+        "type": "boolean",
+        "doc": "僅 calendar 模式。以系列指定色繪製頻道列名、泡泡與提示，未指定時沿用交替色。"
+      },
+      "datasetIndex": {
+        "type": "number",
+        "doc": "使用第幾個資料集，從 0 起算。"
+      },
+      "emptyText": {
+        "type": "string",
+        "doc": "無資料時的提示。"
+      },
+      "end": {
+        "type": "string",
+        "doc": "日期排名迄日，空字串使用最後一天。"
+      },
+      "expanded": {
+        "type": "boolean",
+        "doc": "顯示全部列。"
+      },
+      "footer": {
+        "type": "number",
+        "doc": "保留滑桿高度，正值啟用縮放及平移。"
+      },
+      "graphicRenderer": {
+        "type": "'svg' | 'canvas'",
+        "doc": "資料圖形繪製方式。文字與無障礙標籤使用 SVG。",
+        "options": [
+          "svg",
+          "canvas"
+        ]
+      },
+      "hidden": {
+        "type": "string[]",
+        "doc": "隱藏的主題。"
+      },
+      "itemLabels": {
+        "type": "'auto' | 'wrap'",
+        "doc": "僅relation 的項目和最相關主題。auto 維持單行截字，wrap 依欄寬換行並延伸命中區。",
+        "options": [
+          "auto",
+          "wrap"
+        ]
+      },
+      "itemLayout": {
+        "type": "'auto' | 'stacked'",
+        "doc": "relation 的項目排版。auto 依圖寬配置，stacked 將項目和最相關主題由上到下排列。",
+        "options": [
+          "auto",
+          "stacked"
+        ]
+      },
+      "limit": {
+        "type": "number",
+        "doc": "預設列數。"
+      },
+      "mode": {
+        "type": "'calendar' | 'relation' | 'rank'",
+        "doc": "頻道日期格、項目關係格或日期排名。",
+        "options": [
+          "calendar",
+          "relation",
+          "rank"
+        ]
+      },
+      "period": {
+        "type": "string",
+        "doc": "指定 YYYY-MM 或 YYYY，空白從首筆決定。"
+      },
+      "relationColors": {
+        "type": "string[]",
+        "doc": "僅 relation 模式。最相關主題色點及各主題圓點，依主題（category）的順序指定 #RRGGBB 色票，未指定的主題沿用內建配色。"
+      },
+      "relationLayout": {
+        "type": "'auto' | 'bands' | 'compare'",
+        "doc": "僅 relation。auto 維持連續比例。bands、compare 採四級點徑，寬版 bands 依可見圓點增高，compare 採固定列距及分寬度圖例。",
+        "options": [
+          "auto",
+          "bands",
+          "compare"
+        ]
+      },
+      "sizeScaleType": {
+        "type": "'area' | 'radius'",
+        "doc": "頻道日期格、相關性與日期排名的泡泡大小。預設 area 以面積對應數值，radius 以半徑對應。",
+        "options": [
+          "area",
+          "radius"
+        ]
+      },
+      "start": {
+        "type": "string",
+        "doc": "日期排名起日，空字串使用第一天。"
+      },
+      "styles": {
+        "type": "{ transitionDuration: number; unhighlightedOpacity: number; highlightTarget: 'none' }",
+        "doc": "動畫時間以毫秒計算，0 立即顯示。"
+      },
+      "styles.highlightTarget": {
+        "type": "'none'",
+        "options": [
+          "none"
+        ]
+      },
+      "styles.transitionDuration": {
+        "type": "number"
+      },
+      "styles.unhighlightedOpacity": {
+        "type": "number"
+      },
+      "unit": {
+        "type": "'day' | 'month'",
+        "doc": "日格或月格。",
+        "options": [
+          "day",
+          "month"
+        ]
+      }
+    },
+    "RadialRelationPlot": {
+      "ArcLink": {
+        "type": "LayerStyle"
+      },
+      "ArcLink.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Center": {
+        "type": "LayerStyle"
+      },
+      "Center.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Edge": {
+        "type": "LayerStyle"
+      },
+      "Edge.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Glow": {
+        "type": "LayerStyle"
+      },
+      "Glow.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Index": {
+        "type": "LayerStyle"
+      },
+      "Index.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "LinearNode": {
+        "type": "LayerStyle"
+      },
+      "LinearNode.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Node": {
+        "type": "LayerStyle"
+      },
+      "Node.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Orbit": {
+        "type": "LayerStyle"
+      },
+      "Orbit.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "RelationLabel": {
+        "type": "LayerStyle"
+      },
+      "RelationLabel.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "SideList": {
+        "type": "LayerStyle"
+      },
+      "SideList.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Spoke": {
+        "type": "LayerStyle"
+      },
+      "Spoke.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "category": {
+        "type": "string",
+        "doc": "關鍵字類別，all 為綜合。"
+      },
+      "center": {
+        "type": "string | 'auto'",
+        "doc": "熱詞綜合圖、分類圖或展示網絡的主題詞。auto 時展示網絡取排序後的第一個節點，其餘模式不顯示。",
+        "expanded": "string",
+        "options": [
+          "auto"
+        ]
+      },
+      "datasetIndex": {
+        "type": "number",
+        "doc": "使用第幾個資料集，從 0 起算。"
+      },
+      "emptyText": {
+        "type": "string",
+        "doc": "無資料時的提示。"
+      },
+      "graphicRenderer": {
+        "type": "'svg' | 'canvas'",
+        "doc": "資料圖形繪製方式。文字與無障礙標籤使用 SVG。",
+        "options": [
+          "svg",
+          "canvas"
+        ]
+      },
+      "hidden": {
+        "type": "string[]",
+        "doc": "隱藏的主題。"
+      },
+      "itemLabels": {
+        "type": "'auto' | 'wrap'",
+        "doc": "僅radar 的項目清單。auto 維持單行截字，wrap 依欄寬換行並延伸命中區。",
+        "options": [
+          "auto",
+          "wrap"
+        ]
+      },
+      "itemLayout": {
+        "type": "'auto' | 'stacked'",
+        "doc": "radar 的項目排版。auto 依圖寬配置，stacked 在雷達圖下依編號單欄排列。",
+        "options": [
+          "auto",
+          "stacked"
+        ]
+      },
+      "mode": {
+        "type": "'orbit' | 'linear' | 'radar' | 'network'",
+        "doc": "熱詞軌道、直向分類弧線、項目雷達或展示網絡。",
+        "options": [
+          "orbit",
+          "linear",
+          "radar",
+          "network"
+        ]
+      },
+      "networkLayout": {
+        "type": "'auto' | 'linked'",
+        "doc": "僅 network 模式。linked 套用指定色、繪出共現超過四分之一的弧線並由右欄開始排列清單。",
+        "options": [
+          "auto",
+          "linked"
+        ]
+      },
+      "radarColors": {
+        "type": "string[]",
+        "doc": "僅 radar 模式。雷達圖區塊和圓點，依所有主題的原始順序指定 #RRGGBB 色票，未指定的主題沿用內建配色。"
+      },
+      "radarItemLabel": {
+        "type": "'auto' | 'rank'",
+        "doc": "僅 radar 模式。外圈與清單的無障礙標籤。auto 沿用名稱與數值，rank 讀出編號和完整項目名稱。",
+        "options": [
+          "auto",
+          "rank"
+        ]
+      },
+      "radarTopicOrder": {
+        "type": "string[]",
+        "doc": "僅 radar 模式。指定主題繪製、配色和同分優先順序。預設空陣列，沿用主題（category）的資料順序。重複和不存在的名稱會略過，未指定的主題依資料順序接在後面。"
+      },
+      "showRelationPercent": {
+        "type": "boolean",
+        "doc": "綜合圖滑入時在上下方顯示關聯則數與雙向百分比。"
+      },
+      "sizeScaleType": {
+        "type": "'area' | 'radius'",
+        "doc": "熱詞綜合與分類圖的泡泡大小。預設 area 以面積對應數值，radius 以半徑對應。",
+        "options": [
+          "area",
+          "radius"
+        ]
+      },
+      "styles": {
+        "type": "{ transitionDuration: number; unhighlightedOpacity: number; highlightTarget: 'none' }",
+        "doc": "動畫時間以毫秒計算，0 立即顯示。"
+      },
+      "styles.highlightTarget": {
+        "type": "'none'",
+        "options": [
+          "none"
+        ]
+      },
+      "styles.transitionDuration": {
+        "type": "number"
+      },
+      "styles.unhighlightedOpacity": {
+        "type": "number"
+      },
+      "total": {
+        "type": "number | 'auto'",
+        "doc": "查詢文章總數。auto 為全部節點的聲量合計。0 時直向圖以破折號表示未知占比，網絡圖沿用各詞對中央詞的關聯。",
+        "options": [
+          "auto"
+        ]
+      }
+    },
+    "StackedLegend": {
+      "Label": {
+        "type": "LayerStyle"
+      },
+      "Label.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Swatch": {
+        "type": "LayerStyle"
+      },
+      "Swatch.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "items": {
+        "type": "{ label: string; color: string }[]",
+        "doc": "依上至下排列的圖例文字與色票。"
+      },
+      "items.[]": {
+        "type": "{ label: string; color: string }"
+      },
+      "items.[].color": {
+        "type": "string"
+      },
+      "items.[].label": {
+        "type": "string"
+      },
+      "right": {
+        "type": "number",
+        "doc": "與繪圖區右側的距離。"
+      },
+      "top": {
+        "type": "number",
+        "doc": "與繪圖區頂端的距離。"
+      }
+    },
+    "ChooseLegend": {
+      "GroupLabel": {
+        "type": "LayerStyle"
+      },
+      "GroupLabel.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Swatch": {
+        "type": "LayerStyle"
+      },
+      "Swatch.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Toggle": {
+        "type": "LayerStyle"
+      },
+      "Toggle.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "grouped": {
+        "type": "boolean",
+        "doc": "情緒趨勢的總量和情緒分成兩組。"
+      },
+      "hidden": {
+        "type": "string[]",
+        "doc": "停用的鍵。"
+      },
+      "items": {
+        "type": "{ key: string; label: string; color: string }[]",
+        "doc": "原始鍵、顯示文字與固定色票。"
+      },
+      "items.[]": {
+        "type": "{ key: string; label: string; color: string }"
+      },
+      "items.[].color": {
+        "type": "string"
+      },
+      "items.[].key": {
+        "type": "string"
+      },
+      "items.[].label": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string",
+        "doc": "圖例標題。"
+      },
+      "variant": {
+        "type": "'trend' | 'comparison' | 'filter'",
+        "doc": "trend 趨勢圓點、comparison 雙圈比較、filter 可整組切換的篩選圖例。",
+        "options": [
+          "trend",
+          "comparison",
+          "filter"
+        ]
+      }
+    },
+    "ChooseTooltip": {
+      "Anchor": {
+        "type": "LayerStyle"
+      },
+      "Anchor.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Content": {
+        "type": "LayerStyle"
+      },
+      "Content.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "placement": {
+        "type": "'pointer' | 'side'",
+        "doc": "顯示位置。",
+        "options": [
+          "pointer",
+          "side"
+        ]
+      }
+    },
+    "TimeWindow": {
+      "Handle": {
+        "type": "LayerStyle"
+      },
+      "Handle.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Overview": {
+        "type": "LayerStyle"
+      },
+      "Overview.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "Selection": {
+        "type": "LayerStyle"
+      },
+      "Selection.opacity": {
+        "type": "number",
+        "doc": "此圖層的透明度，範圍 0 到 1。"
+      },
+      "bottom": {
+        "type": "number",
+        "doc": "底端留給圖例的高度。"
+      },
+      "dates": {
+        "type": "string[]",
+        "doc": "依時間升冪排列的日期。"
+      },
+      "end": {
+        "type": "number",
+        "doc": "結束索引，-1 表示最後一筆。"
+      },
+      "start": {
+        "type": "number",
+        "doc": "起始索引，從 0 起算。"
+      },
+      "values": {
+        "type": "(number | '')[]",
+        "doc": "與 dates 對齊的全區間背景折線。未觀測日期用空字串保留缺口。",
+        "expanded": "(number | \"\")[]"
+      }
+    },
     "SetPlot": {
       "Venn": {
         "type": "SetPlotVennParams"

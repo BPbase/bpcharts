@@ -1,298 +1,58 @@
 ---
 title: Encoding
-description: Encoding 將 RawData 的欄位對應到圖表的資料維度,並可指定排序與聚合方式。
+description: 蛛思圖表會讀取的 Encoding 欄位：分組、fold、加總與指定顏色。
 nav:
   group: API 參考
-  order: 3
+  order: 1
 related:
+  - /docs/getting-started/core-concepts
   - /docs/data-formats/overview
-  - /docs/api/orbcharts-class
 ---
 
 # Encoding
 
-`Encoding` 是 OrbCharts 的「欄位對應層」:它決定 `RawData` 中的哪個欄位對應到圖表的哪個**資料維度**(dataset、series、category、value 等),並可在過程中改欄位名、排序、做聚合。換句話說,你不必為了符合圖表而改寫資料,而是用 Encoding 把現有資料**對映**進來。
+Encoding 宣告資料列的哪個欄位對應到 core 的資料維度。建立圖表時以 `encoding` 傳入，之後可用 `chart.updateEncoding()` 調整。以下列出蛛思圖表會讀取的部分，完整定義見 [OrbCharts 文件](https://bpbase.github.io/orbcharts/docs)。
 
-Encoding 在建立圖表時透過 `encoding` 選項傳入,也可之後用 `chart.updateEncoding()` 動態調整。資料本身的格式請見 [資料格式總覽](/docs/data-formats/overview)。
+| 欄位 | 常見用法 |
+|---|---|
+| `dataset.from` | 依主題拆分，以 Plugin 參數 `datasetIndex` 選擇 |
+| `series.from` | 趨勢的線、頻道日曆的列、雷達的項目 |
+| `category.from` | 熱詞類別、日期、頻道或比較主題 |
+| `value.from` | 數值欄位，例如則數或成長倍數 |
+| `value.fold` | 同一列的多個數值，例如總聲量與三種情緒 |
+| `value.aggregate` | 相同分組的列加總，例如 `'sum'` |
+| `color.by`、`color.assign` | 依 series、category 或 dataset 指定顏色 |
 
-## Encoding 結構
+## fold
 
 ```ts
-interface Encoding {
-  dataset:  { from: string; sort: 'original' | 'alphabetical' | string[]; ignore?: boolean }
-  series:   { from: string; sort: 'original' | 'alphabetical' | string[]; ignore?: boolean }
-  category: { from: string; sort: 'original' | 'alphabetical' | 'time' | string[]; ignore?: boolean; type?: 'text' | 'time' }
-  value:    {
-    from: string
-    sort: 'original' | 'asc' | 'desc'
-    aggregate: 'sum' | 'mean' | 'median' | 'min' | 'max' | 'count' | 'none'
-    fold?: 'none' | Array<{ from: string; name: string }>   // 寬表格的多個數值展開成 series
-  }
-  multivariate: Array<{ from: string; name: string; type?: 'number' | 'time' }>
-  color:    {
-    by: 'index' | 'series' | 'category' | 'dataset' | 'value'
-    scale?: 'sequential' | 'diverging'    // by 為 'value' 時使用
-    domain?: 'auto' | [number, number]
-    midpoint?: number
-    dimension?: 'auto' | string | number
-    assign?: 'auto' | Record<string, number | string>   // 指定名稱的顏色
-  }
+const encoding = {
+  value: {
+    fold: [
+      { from: 'count', name: '總聲量' },
+      { from: 'positive', name: '正面' },
+      { from: 'neutral', name: '中立' },
+      { from: 'negative', name: '負面' },
+    ],
+  },
 }
 ```
 
-| 維度 | 用途 | `from` 預設 | `sort` 預設 |
-|---|---|---|---|
-| `dataset` | 資料集分組(二維 `RawData`) | `'dataset'` | `'original'` |
-| `series` | 系列分組(常用於上色、圖例) | `'series'` | `'original'` |
-| `category` | 類別分組(常用於座標軸) | `'category'` | `'original'` |
-| `value` | 數值欄位 | `'value'` | `'original'` |
-| `multivariate` | 多變量欄位陣列 | — | — |
-| `color` | 取色依據（分類或依數值，見[依數值上色](#依數值上色)） | — | — |
+core 把每列展開成多筆，`series` 會變成「原 series + 空白 + fold name」；沒有 series 時就是 fold name。`ComparisonPlot`、`SharePlot`、`RankPanelPlot`、`ProgressPlot` 會依 fold 資訊把同一列的各情緒合併回一筆，以 `emotionNames` 參數辨識各情緒。
 
-### 各欄位預設值
+## aggregate
 
-- 各維度的 `from` 預設與維度**同名**(例如 `series.from` 預設為 `'series'`)。
-- 各維度的 `sort` 預設為 `'original'`(維持原始順序)。
-- `dataset`／`series`／`category` 的 `ignore` 預設為 `false`(不忽略,見下方[忽略某個維度](#忽略某個維度))。
-- `value.aggregate` 預設為 `'none'`(不聚合)，`value.fold` 預設為 `'none'`(不展開，見[寬表格：多個數值展開成 series](#寬表格多個數值展開成-series))。
-- `multivariate` 預設為 `[{ from: 'x', name: 'x' }, { from: 'y', name: 'y' }, { from: 'z', name: 'z' }]`。
-- `color.by` 預設為 `'series'`(依系列上色)。`color.scale` 預設 `'sequential'`、`color.domain` 預設 `'auto'`、`color.midpoint` 預設 `0`、`color.dimension` 預設 `'auto'`、`color.assign` 預設 `'auto'`（見[指定顏色](#指定顏色)）。
+`aggregate: 'sum'` 可以和 `fold` 一起使用，加總後仍保留 fold 資訊。依 `@orbcharts/core` 5.2.0 實測，加總後的順序是各分組在資料中第一次出現的順序，不會依 `value.sort` 重新排序。需要依數值排列時，先排好資料列。
 
-> **提示**:Encoding 採**深層合併**。用 `updateEncoding` 時只需寫出想改的欄位,其餘維度與設定都會沿用預設。例外：`color.assign` 是以名稱為 key 的物件，更新時整個取代，不與原本的值合併。
-
-## 依數值上色
-
-`color.by` 設為 `'value'` 時，每筆資料依數值取連續色階的顏色（色階定義在 [Theme](/docs/api/theme) 的 `sequential`、`diverging`），適合熱力圖、依數值深淺上色的 Treemap 或泡泡圖。搭配 [Legend](/docs/plugins/legend) 時會自動顯示連續色條。
-
-| 欄位 | 型別 | 預設值 | 說明 |
-|---|---|---|---|
-| `scale` | `'sequential' \| 'diverging'` | `'sequential'` | `'sequential'` 低 → 高；`'diverging'` 以 `midpoint` 為中點，適合有正負的數值 |
-| `domain` | `'auto' \| [number, number]` | `'auto'` | 數值範圍。`'auto'` 為各 dataset 的最小值與最大值（`'diverging'` 時以 `midpoint` 為中心取對稱範圍）；指定時超出範圍的值取兩端的顏色 |
-| `midpoint` | `number` | `0` | `'diverging'` 的中點數值 |
-| `dimension` | `'auto' \| string \| number` | `'auto'` | multivariate 資料以哪個維度上色（`multivariate` 的 `name` 或索引）；`'auto'` 為最後一個維度 |
-
-- 值為 `null` 的資料使用 Theme 的 `secondary` 色。
-- tree 資料以**葉節點**計算數值範圍（父節點通常是子節點的加總，納入會讓葉節點的深淺差異變小）；graph 資料的節點與連線各自計算範圍。
+## color.assign
 
 ```ts
-import { orionSpur } from '@orbcharts/theme-basic'
+import { choosePalettes } from '@bpcharts/theme-choose'
 
-const chart = new OrbCharts(el, {
-  theme: orionSpur,
-  data,
-  encoding: {
-    color: { by: 'value', scale: 'diverging', midpoint: 0 }
-  },
-  plugins: [new GridPlot({ Bar: {} }), new Legend()]
-})
-```
-
-## 指定顏色
-
-`color.by` 為 `'series'`、`'category'`、`'dataset'` 時，預設依順序取 [Theme](/docs/api/theme) 的 `data` 色票。用 `color.assign` 可以指定某個名稱（series、類別或 dataset 的名稱，依 `by` 而定）的顏色：
-
-```ts
-encoding: {
-  color: {
-    by: 'series',
-    assign: {
-      MA20: 2,          // 色票索引（0 起算）：切換淺色、深色時跟著 Theme 換色
-      MA60: '#7F99EF'   // 色碼：固定的顏色
-    }
-  }
+const color = {
+  by: 'series',
+  assign: { 總聲量: choosePalettes.trend.all, 正面: choosePalettes.trend.positive },
 }
 ```
 
-| 值 | 說明 |
-|---|---|
-| `'auto'`（預設） | 依順序取色 |
-| `{ 名稱: 色票索引 }` | 取 Theme `data` 色票的第幾個（超出長度時取餘數） |
-| `{ 名稱: 色碼 }` | 固定的顏色，不隨 Theme 改變 |
-
-- 未列出的名稱依原本的位置取色，並**略過已被指定的色票索引**，避免與指定的顏色重複（色碼無法對應到色票位置，不列入略過）。
-- 資料中不存在的名稱不會報錯（資料可能在執行期更新）。
-- `by` 為 `'index'` 或 `'value'` 時忽略 `assign`。
-- [Legend](/docs/plugins/legend)、[Tooltip](/docs/plugins/tooltip) 的顏色取自資料，自動一致。
-
-### 整張圖共用 series 的顏色順序
-
-`by` 為 `'series'` 時，顏色依 series **名稱**在整張圖的 series 顏色順序中的位置決定（每個 dataset 各一份），而不是各資料模型自己的 series 編號。一般情況下兩者相同；使用 [`value.fold`](#寬表格多個數值展開成-series) 時，讀 value 的 Plugin（如 GridPlot）與讀 multivariate 的 Plugin（如 ScatterPlot、RangePlot）會有不同的 series，這個規則讓兩邊不會撞色：fold 的名稱排在前面，multivariate 的 series 接在後面。
-
-## 寬表格：多個數值展開成 series
-
-一筆資料有多個數值欄位（寬表格，例如 `month, revenue, growthRate`）時，用 `value.fold` 把這些欄位展開成 series，資料本身不需要轉換：
-
-```ts
-import { orionSpur } from '@orbcharts/theme-basic'
-
-const chart = new OrbCharts(el, {
-  theme: orionSpur,
-  data: [
-    { month: '2026-01', revenue: 120, growthRate: 0.05 },
-    { month: '2026-02', revenue: 135, growthRate: 0.12 }
-  ],
-  encoding: {
-    category: { from: 'month' },
-    value: {
-      fold: [
-        { from: 'revenue', name: '營收' },
-        { from: 'growthRate', name: '成長率' }
-      ]
-    }
-  },
-  plugins: [
-    // 左軸：營收長條
-    new GridPlot({ visibleFilter: d => d.series === '營收', Bar: {}, CategoryAxis: {}, ValueAxis: {} }),
-    // 右軸：成長率折線
-    new GridPlot({ visibleFilter: d => d.series === '成長率', Line: {}, ValueAxis: { opposite: true } }),
-    new Legend()
-  ]
-})
-```
-
-展開後 Plugin 收到的資料：
-
-| category | series | value |
-|---|---|---|
-| 2026-01 | 營收 | 120 |
-| 2026-01 | 成長率 | 0.05 |
-| 2026-02 | 營收 | 135 |
-| 2026-02 | 成長率 | 0.12 |
-
-- 每一列依 `fold` 的順序展開成多筆，series 為 `name`、value 為 `from` 欄位的值（非數字為 `null`）；此時忽略 `value.from`。顏色、[Legend](/docs/plugins/legend)、[Tooltip](/docs/plugins/tooltip) 都依數值的種類區分。
-- 搭配 `visibleFilter` 讓不同 Plugin 畫不同的數值；GridPlot 的數值軸只依顯示中的資料計算，所以能做成雙軸圖（第二個 ValueAxis 設 `opposite: true`）。
-- 只影響 series、grid 資料（GridPlot、PartitionPlot、RacingPlot、RankPlot 等）；multivariate（ScatterPlot、RangePlot）、graph、tree 資料不受影響。例如股票圖可以同時用 `multivariate` 宣告開高低收給 K 線，用 `fold` 展開成交量與均線。
-- 資料本身也有 series 欄位時（例如同一張表有多檔股票），series 名稱為「原本的 series + 空白 + name」，例如 `'2330 MA20'`；`series.ignore: true` 時只用 `name`。
-- `series.sort` 為 `'original'` 時依 `fold` 的順序；指定陣列時以展開後的名稱指定。`value.aggregate`、`value.sort` 照常在各 series 中計算。
-- 原始資料有 `id` 時，展開後的 id 為 `` `${id}-${name}` ``。跨 Plugin 依 id 的 highlight（`highlightTarget: 'datum'`）因此不會與 multivariate 的資料互相對應，股票圖建議用 `'category'`。
-- 不同單位的數值放在同一張圖時，不建議搭配依數值上色（`color.by: 'value'`，色階範圍會混合所有數值）；Tooltip 的數值格式也是共用的。
-
-## 改欄位名
-
-當資料的欄位名與預設不同時,用 `from` 指向實際欄位。例如資料用 `amount` 而非 `value`:
-
-```ts
-import { orionSpur } from '@orbcharts/theme-basic'
-import { OrbCharts } from '@orbcharts/core'
-import type { RawData } from '@orbcharts/core'
-
-const data: RawData = [
-  { series: 'A', amount: 30 },
-  { series: 'B', amount: 70 },
-]
-
-const chart = new OrbCharts(element, {
-  theme: orionSpur,
-  data,
-  encoding: {
-    value: { from: 'amount' },
-  },
-})
-```
-
-如此一來 `amount` 欄位就會被當作數值維度使用。
-
-## 排序
-
-`sort` 控制該維度的排列順序:
-
-```ts
-chart.updateEncoding({
-  category: { sort: 'alphabetical' },  // 類別依字母排序
-  value:    { sort: 'desc' },          // 數值由大到小
-})
-```
-
-- `dataset` / `series` / `category` 支援 `'original'`、`'alphabetical'`,或自訂順序的 `string[]`。`category` 宣告為時間（`type: 'time'`）時另支援 `'time'`（依時間先後）。
-- `value` 支援 `'original'`、`'asc'`、`'desc'`。
-
-```ts
-// 以自訂順序排列 series
-chart.updateEncoding({
-  series: { sort: ['北區', '中區', '南區'] },
-})
-```
-
-## 時間類別
-
-類別是日期或時間時（例如每日收盤價、每月營收），設定 `category.type: 'time'`：
-
-```ts
-import { orionSpur } from '@orbcharts/theme-basic'
-
-new OrbCharts(el, {
-  theme: orionSpur,
-  data: [
-    { series: '收盤價', category: '2026-12-01', value: 512 },
-    { series: '收盤價', category: '2026-12-02', value: 518 },
-    // ...
-  ],
-  encoding: {
-    category: { type: 'time', sort: 'time' }
-  },
-  plugins: [new GridPlot({ Line: {}, CategoryAxis: { ticks: 'auto' }, ValueAxis: {} })]
-})
-```
-
-- 類別值可以是 `Date`、epoch 毫秒或 ISO 8601 字串（`'2026-12-03'`、`'2026-12'`、`'2026-12-03T14:30'`、`'2026-12-03T14:30:00+08:00'`）。只有日期或沒有時區的字串視為**當地時間**（JavaScript 的 `new Date('2026-12-03')` 會視為 UTC，在 UTC 負時區會變成前一天）；其他字串（如 `'2024Q1'`）不視為時間。
-- 解析結果寫入資料的 `categoryTime`（epoch 毫秒，無法解析時為 `null`）；`category` 維持原本的字串，`Date` 與數字會轉為 `'2026-12-03'`、`'2026-12-03T14:30'` 這類名稱。
-- 資料依類別索引**等距排列**，沒有資料的時間（週末、假日、休市）不佔位置；類別軸改以時間單位（年、季、月、週、日、時、分）選擇刻度，刻度落在每個時間單位開始後的第一筆資料，標籤依語系顯示日期（見 [語系與數字格式](/docs/api/format#日期格式)）。CategoryGuide 的標籤與 Tooltip 的標題也以日期顯示。
-- 預設 `type: 'text'`，未設定時行為不變。GridPlot 可選用 `categoryScale.scaleType: 'time'`，依經過時間排列。
-
-## 聚合
-
-`value.aggregate` 會在同一分組內把多筆數值合併成一個值,適合原始資料較細、需要彙總的情況:
-
-```ts
-chart.updateEncoding({
-  value: { aggregate: 'sum' },  // 同分組數值加總
-})
-```
-
-可用的聚合方式:
-
-| 值 | 說明 |
-|---|---|
-| `'sum'` | 加總 |
-| `'mean'` | 平均 |
-| `'median'` | 中位數 |
-| `'min'` | 最小值 |
-| `'max'` | 最大值 |
-| `'count'` | 筆數 |
-| `'none'` | 不聚合(預設) |
-
-## 忽略某個維度
-
-`dataset`／`series`／`category` 都可以設定 `ignore: true`,代表計算時完全不讀取該維度對應的原始欄位,所有資料在這個維度上會被視為同一組。
-
-> **注意**:單獨設定 `ignore: true` **不會**合併資料——它只是讓原本不同組的資料變成同一組,每一筆資料仍然各自輸出一筆 ModelData。真正把同一組資料合併成一筆的是 `value.aggregate`。也就是說,`ignore` 決定「什麼算同一組」,`aggregate` 決定「同一組要不要合併、怎麼合併」,**兩者要一起設定**才能達到「忽略某個維度、把資料合併」的效果。
-
-一個常見情境:同一份 series × category 的資料,想在長條圖裡讓每個 series × category 各自獨立顯示,但切換成圓餅圖時想依 series 把所有 category 加總成一筆:
-
-```ts
-// 長條圖：series × category 各自獨立（預設行為）
-chart.updateEncoding({ value: { aggregate: 'none' } })
-
-// 圓餅圖：忽略 category，同一 series 全部加總成一筆
-chart.updateEncoding({
-  category: { ignore: true },
-  value: { aggregate: 'sum' },
-})
-```
-
-被 `ignore` 的維度,輸出的 ModelData 中對應欄位(例如 `category`／`categoryIndex`)會是空字串／`0`,代表「此維度不適用」。
-
-## 動態調整
-
-```ts
-chart.updateEncoding({ value: { from: 'amount' } })  // 局部更新(深層合併)
-chart.getEncoding()                                   // 取得目前 Encoding(唯讀)
-chart.forceReplaceEncoding(fullEncoding)              // 完整取代
-```
-
-詳見 [OrbCharts 類別](/docs/api/orbcharts-class) 中的 `updateEncoding` / `forceReplaceEncoding` / `getEncoding`。
-
-## 相關連結
-
-- [資料格式總覽](/docs/data-formats/overview) — `RawData` 的欄位與各維度格式
-- [OrbCharts 類別](/docs/api/orbcharts-class) — `updateEncoding` 等方法
+鍵為 series、category 或 dataset 的值，值為 `#RRGGBB` 或色票索引。fold 展開後的資料，若原 series 指定了 `#RRGGBB` 色碼，Plugin 會沿用該色碼；指定色票索引時，鍵仍須使用展開後的名稱。`chooseEncoding()` 可依蛛思的預設組合產生這段設定，見 [主題](/docs/api/theme)。

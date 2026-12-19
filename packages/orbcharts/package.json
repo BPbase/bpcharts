@@ -48,7 +48,7 @@
   },
   "dependencies": {
     "@orbcharts/theme-basic": "workspace:*",
-    "@orbcharts/core": "workspace:*",
+    "@orbcharts/core": "5.2.0",
     "@orbcharts/plugin-basic": "workspace:*",
     "d3": "^7.9.0",
     "rxjs": "^7.8.2"

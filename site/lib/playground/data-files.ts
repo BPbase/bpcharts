@@ -41,6 +41,7 @@ export async function readRows(file: File, existingRows: ExampleDatum[]): Promis
     if (row.length > header.length) throw new Error('Extra column')
     return Object.fromEntries(header.map((key, i) => {
       const value = row[i] ?? null
+      if (key === 'data' && typeof value === 'string' && value.startsWith('{')) return [key, JSON.parse(value)]
       if (!isCsv || typeof value !== 'string') return [key, value]
       if (value === '') return [key, null]
       const numeric = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(value)
@@ -56,7 +57,7 @@ function csvCell(value: Value): string {
 
 export async function downloadRows(rows: ExampleDatum[], format: FileFormat, filename: string) {
   const columns = [...new Set(rows.flatMap(row => Object.keys(row)))]
-  const values = rows.map(row => columns.map(key => row[key] ?? null))
+  const values = rows.map(row => columns.map(key => row[key] && typeof row[key] === 'object' ? JSON.stringify(row[key]) : row[key] ?? null))
   let blob: Blob
   if (format === 'xlsx') {
     const { Workbook } = await import('exceljs')

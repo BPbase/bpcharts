@@ -26,7 +26,7 @@
   --ring: oklch(0.708 0 0);
   --radius: 0.5rem;
 
-  --brand: #5145EB;
+  --brand: #587791;
   --brand-foreground: oklch(0.985 0 0);
 }
 
@@ -50,7 +50,7 @@
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
 
-  --brand: #8674FF;
+  --brand: #8FAAC2;
   --brand-foreground: oklch(0.145 0 0);
 }
 
@@ -82,8 +82,8 @@
   --radius-xl: calc(var(--radius) + 4px);
 
   /* Font stacks — set in locale layout body class */
-  --font-sans: var(--font-inter), var(--font-noto-sans-tc), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: Inter, "Noto Sans TC", "PingFang TC", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
 }
 
 /* 注意：必須放在 @layer base 內。未分層的樣式會優先於所有 @layer 規則，

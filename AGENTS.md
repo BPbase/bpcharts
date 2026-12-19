@@ -5,7 +5,7 @@
 ## 專案概述
 - pnpm monorepo：`packages/@orbcharts/core`（核心、型別、Plugin/Layer 基礎設施）、`packages/@orbcharts/theme-basic`（17 組亮暗主題）、`packages/@orbcharts/plugin-basic`（內建 Plugin）、`packages/orbcharts`（整合 re-export）、`demo/`（開發用範例）、`site/`（官網）、`docs/`（zh/en 文件）。
 - 開發環境：Node.js 版本以 `.nvmrc` 為準（目前 26），套件管理使用 pnpm 12；CI（`.github/workflows/`）須與本機版本一致，升版時一併更新。
-- 架構說明見 `docs/zh/advanced/architecture.mdx`，自訂 Plugin/Layer 見 `docs/zh/advanced/`。
+- core 的架構與自訂 Plugin/Layer 見 [OrbCharts 文件](https://bpbase.github.io/orbcharts/docs)；BPCharts 的使用說明見 `docs/zh`。
 
 ## 核心精神（不可變更）
 所有設計都必須符合以下三點，違反者不予採納：
@@ -44,7 +44,7 @@
 ## 參數設計一致性
 - 同一概念在所有 Plugin/Layer 使用相同名稱、型別與預設值（如顏色用 `xxxColorType: ColorType`、顯示開關用 `xxxVisible: boolean`、由函式庫自動決定用 `'auto'`）。
 - 參數值**不使用 `null`** 表示「未設定／自動」：由函式庫決定用 `'auto'`、全部用 `'all'`、不使用或不顯示用 `'none'`，讓參數易讀，也能在介面（如遊樂場的輸入框）中設定。例外：值為任意字串（如 series 名稱）或函式的參數，字串值可能與合法值衝突，可保留 `null`，但須在 JSDoc 與文件說明其意義。
-- 新增或修改參數時，**必須同步更新**：型別（`types.ts`）、預設值（`defaults.ts`）、validator、`docs/zh` 與 `docs/en` 文件、受影響的 `demo/` 與 `site/` 範例。
+- 新增或修改參數時，**必須同步更新**：型別（`types.ts`）、預設值（`defaults.ts`）、validator、`docs/zh` 文件、受影響的 `demo/` 與 `site/` 範例。
 - 參數型別要精確：可選的值寫成字串常數的聯集（如 `number | 'auto'`），避免 `any` 或過寬的 `string`；並以 JSDoc 第一段說明用途與各選項。site 遊樂場的參數提示（型別、輸入建議、說明）由這些型別產生。
 - 修改參數的型別或 JSDoc 後，建置套件並執行 `node scripts/generate-param-hints.mjs`，提交產生的 `site/lib/playground/param-hints.generated.json`；CI 會檢查它是否最新，以及預設參數是否都有型別。
 - 新增或修改後，搜尋其他 Plugin/Layer 是否有相同概念的參數需要一併調整，並在 PR 中說明。
@@ -57,8 +57,11 @@
 
 ## 新圖表品質驗收
 
+- **蛛思重製以原版為驗收基準。** 使用相同輸入、卡片尺寸、滑鼠座標與篩選動作比對原始元件，逐項確認繪圖區、留白、線型、色票、提示內容與位置、指引線、滑桿縮圖及過渡中間幀。記錄預期外的差異，先按原版還原。若有改善方案，列出取捨供使用者決定。範例頁卡頭、下載、表格和篩選選單保留在宿主，圖表控制元件須可獨立選用。
+
 - **自適應須先試排。** 凡圖軸、標題或圖例會改變繪圖區，沿用共用留白流程。用同一份候選尺寸計算比例尺、刻度與變形；需要文字實際尺寸時，在已掛載且設為 `visibility: hidden` 的 SVG 量測。所有可見軸都回報目前版面、圖例佔位也確定後，再顯示圖層並啟動資料動畫。實作可參照 GridPlot 與 `createAutoPadding.afterInitialAxes`。
 - **驗證第一個可見影格。** 首次直接套用最終座標系，保留圖形的進場動畫。以真實 Chrome 逐幀比對首幀與穩定後的圖軸原點及資料圖層座標系；縮放、拖曳或更新資料後，再確認圖形、軸與命中位置同步。支援 SVG、Canvas 時兩者都要驗證。
+- **資料更新要延續動畫。** 以穩定 ID 或固定圖形位置對應前後資料。只有首次出現的圖形播放進場動畫。既有圖形從最後一幀實際繪出的狀態移到新目標，動畫中途改值時也要能直接轉向。保留未取整的幾何值，讓標籤和圖形同步，避免更新時重建圖表。測試增減、歸零、連續改值及關閉動畫，並逐幀驗證 SVG、Canvas。可參考 `ProgressPlot` 的 `displayedPercent` 與 `scripts/check-choose.mjs`。
 - **驗證空間與資料邊界。** 測試長標題、旋轉刻度、圖例佔位、窄容器，以及尺寸縮至零再恢復。確認有可用空間時資料能完整顯示、標籤可讀、座標為有限值。依圖表支援的輸入驗證空資料、缺值、零及單筆資料，並實測切換 Layer 與重新掛載。
 - **用官網縮圖驗收。** 修改共用版面或進場流程時，在官網 demo 以桌面、手機及欄數切換的臨界寬度重複開啟，並快速捲出再捲回。核對預期圖形數量、首幀位置、空白縮圖與瀏覽器錯誤。在 PR 記錄測試版本、視窗尺寸、次數、成功率與異常；涉及卡頓時另記進場幀間隔，區分延遲顯示與繪製失敗。
 
@@ -75,4 +78,4 @@
 - Commit 訊息使用 `feat:` / `fix:` / `docs:` / `chore:` 前綴，描述可用繁體中文。
 - 影響使用者的變更（新增/修改/棄用/移除 API、改變預設行為、修正 bug）須同步更新 `CHANGELOG.md` 的 `[Unreleased]` 區塊，依 Added / Changed / Deprecated / Removed / Fixed 分類；改變預設行為時須寫明對既有使用者的影響。內部重構、文件、範例調整不需記錄。
 - 發版時將 `[Unreleased]` 改為版本號與日期並推送 `v*` tag，GitHub Release 會由 `.github/workflows/release.yml` 依 CHANGELOG 自動建立，不要手動撰寫 Release 說明。
-- 文件以繁體中文（zh）為主，en 同步更新。
+- 文件只提供繁體中文（`docs/zh`），官網不提供英文版。

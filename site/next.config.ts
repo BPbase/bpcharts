@@ -13,12 +13,11 @@ const withMDX = createMDX({
   },
 })
 
-const BASE_PATH = '/orbcharts'
+const BASE_PATH = process.env.BPCHARTS_BASE_PATH ?? ''
 
 const nextConfig: NextConfig = {
   output: 'export',
-  // 部署於 GitHub Pages（project page）：<user-or-org>.github.io/orbcharts，
-  // 所有路由與 /_next 資源都需要 /orbcharts 前綴
+  devIndicators: false,
   basePath: BASE_PATH,
   env: {
     NEXT_PUBLIC_BASE_PATH: BASE_PATH,

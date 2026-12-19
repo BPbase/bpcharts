@@ -42,7 +42,7 @@ export function ExampleSwitcher({ currentId, currentTitle }: Props) {
         </header>
         <div className="min-h-0 flex-1 space-y-6 overflow-y-auto px-5 pb-5">
           {modules.map(module => <section key={module.name} aria-label={module.name}>
-            <h3 className="sticky top-0 z-20 flex h-7 items-center bg-popover font-mono text-xs text-muted-foreground">@orbcharts/{module.name}</h3>
+            <h3 className="sticky top-0 z-20 flex h-7 items-center bg-popover font-mono text-xs text-muted-foreground">{module.name === 'plugin-choose' ? '@bpcharts' : '@orbcharts'}/{module.name}</h3>
             {module.groups.map(({ plugin, examples, dataFormats }) => (
             <section key={plugin} aria-label={plugin}>
               <div className="sticky top-7 z-10 mb-2 flex items-baseline gap-2 bg-popover py-1">

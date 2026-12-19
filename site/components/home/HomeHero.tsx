@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { Link } from '@/lib/i18n/navigation'
 import { Button } from '@/components/ui/button'
 import styles from './field-hero.module.css'
-import { FieldBackground } from './FieldBackground'
+import { TerrainBackground } from './TerrainBackground'
 import { HeroBackground } from './HeroBackground'
 
 export async function HomeHero({ variant = 'field' }: { variant?: 'field' | 'orbit' }) {
@@ -12,9 +12,9 @@ export async function HomeHero({ variant = 'field' }: { variant?: 'field' | 'orb
 
   return (
     <section className={orbit ? "relative overflow-hidden" : styles.hero}>
-      {orbit ? <HeroBackground /> : <FieldBackground />}
+      {orbit ? <HeroBackground /> : <TerrainBackground />}
       <div className={orbit ? "relative mx-auto flex max-w-3xl flex-col items-center px-4 py-24 text-center sm:py-32 md:py-40" : styles.copy}>
-        <h1 className="text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl">OrbCharts</h1>
+        <h1 className="text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl">BPCharts</h1>
         <p className={orbit ? "mt-4 text-xl font-medium sm:text-2xl" : styles.subtitle}>{t('subtitle')}</p>
         <div className={orbit ? "mt-8 flex flex-col gap-3 sm:flex-row" : "mt-7 flex flex-wrap items-center gap-3 text-foreground"}>
           <Button asChild size="lg" className="bg-brand text-brand-foreground hover:bg-brand/90">

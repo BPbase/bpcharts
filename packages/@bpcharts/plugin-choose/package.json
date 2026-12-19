@@ -1,0 +1,68 @@
+{
+  "name": "@bpcharts/plugin-choose",
+  "version": "5.0.0",
+  "description": "藍星球資訊圖表的蛛思圖表 Plugin：排行、趨勢、比較、占比與關聯，搭配 @orbcharts/core 使用",
+  "author": "Blue Planet Inc.",
+  "license": "Apache-2.0",
+  "keywords": [
+    "bpcharts",
+    "orbcharts",
+    "chart",
+    "visualization",
+    "typescript",
+    "d3",
+    "rxjs",
+    "svg",
+    "canvas"
+  ],
+  "homepage": "https://github.com/BPbase/bpcharts#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BPbase/bpcharts.git",
+    "directory": "packages/@bpcharts/plugin-choose"
+  },
+  "bugs": {
+    "url": "https://github.com/BPbase/bpcharts/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/es/index.js",
+      "require": "./dist/bpcharts-plugin-choose.umd.cjs"
+    }
+  },
+  "types": "./dist/src/index.d.ts",
+  "module": "./dist/es/index.js",
+  "main": "./dist/bpcharts-plugin-choose.umd.cjs",
+  "scripts": {
+    "build": "tsc -p . && vite build",
+    "dev:bp": "tsc -p . --watch --preserveWatchOutput",
+    "test": "vitest run",
+    "prepublishOnly": "node -e \"if (!process.env.npm_config_user_agent || !process.env.npm_config_user_agent.startsWith('pnpm')) { console.error('請使用 pnpm publish，不要用 npm publish'); process.exit(1); }\" && node ../../../scripts/check-package-dist.mjs"
+  },
+  "peerDependencies": {
+    "@orbcharts/core": "^5.2.0"
+  },
+  "dependencies": {
+    "@bpcharts/theme-choose": "workspace:^",
+    "d3": "^7.9.0",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@orbcharts/core": "5.2.0",
+    "@types/d3": "^7.4.3",
+    "typescript": "^5.9.2",
+    "vite": "^6.4.6",
+    "vitest": "^4.1.0"
+  }
+}

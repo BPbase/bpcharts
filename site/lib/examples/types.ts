@@ -1,3 +1,4 @@
+import type {StandardId} from '@bpcharts/examples/standard'
 import type { ThemePreset } from '@orbcharts/core'
 
 /**
@@ -5,36 +6,27 @@ import type { ThemePreset } from '@orbcharts/core'
  * 設計原則見 docs-ai/demo-playground-plan.md。
  */
 
-/** 所有可用的 Plugin 名稱（與 @orbcharts/plugin-basic exports 一致） */
+/** 所有可用的 Plugin 名稱（與 @bpcharts/plugin-choose exports 一致） */
 export type PluginKey =
-  | 'GridPlot'
-  | 'PartitionPlot'
-  | 'ScatterPlot'
-  | 'NetworkPlot'
-  | 'HierarchyPlot'
-  | 'RacingPlot'
-  | 'RankPlot'
-  | 'RangePlot'
-  | 'Legend'
-  | 'Tooltip'
-  | 'WordCloudPlot'
-  | 'FlowPlot'
-  | 'MatrixPlot'
-  | 'DistributionPlot'
-  | 'SetPlot'
-  | 'PolarPlot'
-  | 'ScatterPlotWithHexbin'
-  | 'OrbitPlot'
-  | 'TimelinePlot'
+  | 'RankBubblePlot'
+  | 'RankBadgePlot'
+  | 'ProgressPlot'
+  | 'RankPanelPlot'
+  | 'ComparisonPlot'
+  | 'DotMatrixPlot'
+  | 'RadialRelationPlot'
+  | 'SharePlot'
+  | 'TrendPlot'
+  | 'StackedLegend' | 'ChooseTooltip'
 
 /** 圖表類 Plugin（範例分組用，不含工具類） */
-export type ChartPluginKey = Exclude<PluginKey, 'Legend' | 'Tooltip'>
+export type ChartPluginKey = Exclude<PluginKey, 'StackedLegend' | 'ChooseTooltip'>
 
-/** OrbCharts 的五種資料格式 */
+/** core 的五種資料模型 */
 export type DataFormat = 'series' | 'grid' | 'multivariate' | 'graph' | 'tree'
 
 /** 範例資料的單筆物件（RawDataColumn 的子集） */
-export type ExampleDatum = Record<string, string | number | null>
+export type ExampleDatum = Record<string, string | number | null | Record<string, unknown>>
 
 /** 一維（單 dataset）或二維（多 dataset）資料 */
 export type ExampleData = ExampleDatum[] | ExampleDatum[][]
@@ -66,72 +58,21 @@ export interface ExampleSpec {
 
 /** 共用資料的 key（與 data/index.ts 的 exampleDataMap 對應） */
 export type ExampleDataKey =
-  | 'gridData'
-  | 'companyRevenue'
-  | 'partitionData'
-  | 'groupedPieData'
-  | 'categoryPieData'
-  | 'funnelData'
-  | 'progressData'
-  | 'gaugeData'
-  | 'ringData'
-  | 'scatterData'
-  | 'networkData'
-  | 'treeData'
-  | 'racingData'
-  | 'rankedData'
-  | 'categoricalData'
-  | 'rangeData'
-  | 'wideData'
-  | 'panelData'
-  | 'profitLossData'
-  | 'groupedStackData'
-  | 'populationData'
-  | 'wordCloudData'
-  | 'stockData'
-  | 'temperatureData'
-  | 'weeklyOrders'
-  | 'slopeData'
-  | 'sprintData'
-  | 'goalData'
-  | 'punchCardData'
-  | 'calendarData'
-  | 'distributionData'
-  | 'setData'
-  | 'bubbleGroupData'
-  | 'tagCloudData'
-  | 'orbitData'
-  | 'radialData'
-  | 'densityData'
-  | 'cashBridge'
-  | 'defectCounts'
-  | 'channelChange'
-  | 'trafficMix'
-  | 'surveyScores'
-  | 'channelRevenue'
-  | 'regionalHistory'
-  | 'timelineData'
-  | 'releaseEvents'
+  | StandardId
+  | import('@bpcharts/examples/uses').UseId
+  | 'chooseKeywords' | 'chooseTopics' | 'chooseProgress' | 'chooseWords'
 
 /** 各圖表 Plugin 的中繼資料（說明 tab 與展示頁 tag 用，文件連結由此推導） */
 export const pluginMeta: Record<ChartPluginKey, { dataFormat: DataFormat; docsSlug: string }> = {
-  TimelinePlot: { dataFormat: 'multivariate', docsSlug: 'timeline-plot' },
-  GridPlot: { dataFormat: 'grid', docsSlug: 'grid-plot' },
-  PartitionPlot: { dataFormat: 'series', docsSlug: 'partition-plot' },
-  ScatterPlot: { dataFormat: 'multivariate', docsSlug: 'scatter-plot' },
-  NetworkPlot: { dataFormat: 'graph', docsSlug: 'network-plot' },
-  HierarchyPlot: { dataFormat: 'tree', docsSlug: 'hierarchy-plot' },
-  RacingPlot: { dataFormat: 'grid', docsSlug: 'racing-plot' },
-  RankPlot: { dataFormat: 'grid', docsSlug: 'ranked-plot' },
-  RangePlot: { dataFormat: 'multivariate', docsSlug: 'range-plot' },
-  WordCloudPlot: { dataFormat: 'series', docsSlug: 'word-cloud-plot' },
-  FlowPlot: { dataFormat: 'graph', docsSlug: 'flow-plot' },
-  MatrixPlot: { dataFormat: 'grid', docsSlug: 'matrix-plot' },
-  DistributionPlot: { dataFormat: 'multivariate', docsSlug: 'distribution-plot' },
-  SetPlot: { dataFormat: 'series', docsSlug: 'set-plot' },
-  PolarPlot: { dataFormat: 'grid', docsSlug: 'polar-plot' },
-  ScatterPlotWithHexbin: { dataFormat: 'multivariate', docsSlug: 'scatter-plot' },
-  OrbitPlot: { dataFormat: 'series', docsSlug: 'orbit-plot' },
+  RankBubblePlot: { dataFormat: 'series', docsSlug: 'choose' },
+  RankBadgePlot: { dataFormat: 'series', docsSlug: 'choose' },
+  ProgressPlot: { dataFormat: 'series', docsSlug: 'choose' },
+  ComparisonPlot: { dataFormat: 'series', docsSlug: 'standard' },
+  DotMatrixPlot: { dataFormat: 'series', docsSlug: 'standard' },
+  RadialRelationPlot: { dataFormat: 'series', docsSlug: 'standard' },
+  SharePlot: { dataFormat: 'series', docsSlug: 'standard' },
+  TrendPlot: { dataFormat: 'series', docsSlug: 'standard' },
+  RankPanelPlot: { dataFormat: 'series', docsSlug: 'choose' },
 }
 
 export function getExampleDataFormat(spec: ExampleSpec): DataFormat {

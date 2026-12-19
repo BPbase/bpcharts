@@ -1,51 +1,13 @@
-import { pulsar } from '@orbcharts/theme-basic'
-import { WordCloudPlot } from '@orbcharts/plugin-wordcloud'
+import { StackedLegend, ChooseTooltip, ComparisonPlot, DotMatrixPlot, RadialRelationPlot, SharePlot, TrendPlot, RankBubblePlot, RankBadgePlot, ProgressPlot, RankPanelPlot } from '@bpcharts/plugin-choose'
+import { choose } from '@bpcharts/theme-choose'
 import { OrbCharts } from '@orbcharts/core'
 import type { ThemePreset } from '@orbcharts/core'
-import {
-  GridPlot,
-  PartitionPlot,
-  ScatterPlot,
-  NetworkPlot,
-  HierarchyPlot,
-  RacingPlot,
-  RankPlot,
-  RangePlot,
-  Legend,
-  Tooltip,
-  TimelinePlot,
-  MatrixPlot,
-  DistributionPlot,
-  OrbitPlot,
-  PolarPlot,
-} from '@orbcharts/plugin-basic'
-import { FlowPlot } from '@orbcharts/plugin-flow'
-import { ScatterPlotWithHexbin } from '@orbcharts/plugin-density'
-import { SetPlot } from '@orbcharts/plugin-set'
 import type { ExampleData, ExampleSpec, PluginKey } from './types'
 import { exampleDataMap } from './data'
 
 /** Plugin 名稱 → 建構子（卡片與遊樂場共用；遊樂場沙盒也注入這份表） */
 export const pluginConstructors: Record<PluginKey, new (params?: never) => unknown> = {
-  GridPlot,
-  PartitionPlot,
-  ScatterPlot,
-  NetworkPlot,
-  HierarchyPlot,
-  RacingPlot,
-  RankPlot,
-  RangePlot,
-  Legend,
-  Tooltip,
-  WordCloudPlot,
-  FlowPlot,
-  TimelinePlot,
-  MatrixPlot,
-  DistributionPlot,
-  SetPlot,
-  PolarPlot,
-  ScatterPlotWithHexbin,
-  OrbitPlot,
+  StackedLegend, ChooseTooltip, ComparisonPlot, DotMatrixPlot, RadialRelationPlot, SharePlot, TrendPlot, RankBubblePlot, RankBadgePlot, ProgressPlot, RankPanelPlot,
 } as never
 
 export interface CreateChartOptions {
@@ -72,7 +34,7 @@ export function createExampleChart(
   options: CreateChartOptions = {}
 ): CreatedChart {
   const pluginSpecs = options.preview
-    ? spec.chart.plugins.filter((p) => p.type !== 'Tooltip' && p.type !== 'Legend')
+    ? spec.chart.plugins.filter((p) => p.type !== 'StackedLegend' && p.type !== 'ChooseTooltip')
     : spec.chart.plugins
 
   const plugins = pluginSpecs.map((p) => {
@@ -84,7 +46,7 @@ export function createExampleChart(
 
   const chart = new OrbCharts(el, {
     data: (options.data ?? exampleDataMap[spec.dataKey]) as never,
-    theme: options.theme ?? spec.chart.theme ?? pulsar,
+    theme: options.theme ?? spec.chart.theme ?? choose,
     ...(spec.chart.encoding ? { encoding: spec.chart.encoding as never } : {}),
     plugins: plugins as never,
   })
