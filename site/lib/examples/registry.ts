@@ -1,7 +1,7 @@
 import {useCases} from '@bpcharts/examples/uses'
 import {standardCases} from '@bpcharts/examples/standard'
 import { cases } from '@bpcharts/examples/rankings'
-import { getExampleDataFormat, type ChartPluginKey, type ExampleSpec } from './types'
+import { dataFormatOrder, getExampleDataFormat, type ChartPluginKey, type ExampleSpec } from './types'
 
 
 /**
@@ -47,7 +47,9 @@ export function groupExamplesByPlugin() {
   return groups.map(group => ({ ...group, dataFormats: [...new Set(group.examples.map(getExampleDataFormat))] }))
 }
 
-/** 展示頁依套件分組。目前只收錄 @bpcharts/plugin-choose。 */
+/** 展示頁依套件分組。目前只收錄 @bpcharts/plugin-choose。dataFormats 為套件內範例用到的所有資料模型。 */
 export function groupExamplesByModule() {
-  return [{ name: 'plugin-choose', groups: groupExamplesByPlugin() }]
+  const groups = groupExamplesByPlugin()
+  const used = new Set(groups.flatMap((g) => g.dataFormats))
+  return [{ name: 'plugin-choose', groups, dataFormats: dataFormatOrder.filter((f) => used.has(f)) }]
 }

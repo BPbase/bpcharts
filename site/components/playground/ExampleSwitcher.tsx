@@ -19,7 +19,7 @@ interface Props {
 
 /**
  * 範例切換選單 — Header 按鈕開啟 DropdownMenu，
- * 內容為依 Plugin 分組的緊湊卡片（與展示頁共用 ExampleCard）。
+ * 內容與展示頁相同，依套件分區塊列出緊湊卡片（共用 ExampleCard）。
  */
 export function ExampleSwitcher({ currentId, currentTitle }: Props) {
   const t = useTranslations('Playground')
@@ -40,15 +40,18 @@ export function ExampleSwitcher({ currentId, currentTitle }: Props) {
         <header className="border-b px-5 py-4">
           <h2>{t('selectExampleTitle')}</h2>
         </header>
-        <div className="min-h-0 flex-1 space-y-6 overflow-y-auto px-5 pb-5">
-          {modules.map(module => <section key={module.name} aria-label={module.name}>
-            <h3 className="sticky top-0 z-20 flex h-7 items-center bg-popover font-mono text-xs text-muted-foreground">{module.name === 'plugin-choose' ? '@bpcharts' : '@orbcharts'}/{module.name}</h3>
-            {module.groups.map(({ plugin, examples, dataFormats }) => (
-            <section key={plugin} aria-label={plugin}>
-              <div className="sticky top-7 z-10 mb-2 flex items-baseline gap-2 bg-popover py-1">
-                <h4 className="text-sm font-bold">{plugin}</h4>
-                <span className="font-mono text-xs text-muted-foreground">
-                  {dataFormats.join(' / ')}
+        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 pb-5">
+          {modules.map(module => (
+            <section key={module.name} aria-labelledby={'switcher-' + module.name}>
+              {/* 與展示頁相同：同一套件的範例放在同一區塊 */}
+              <div className="sticky top-0 z-10 flex flex-wrap items-baseline gap-x-3 gap-y-1 bg-popover pb-2 pt-4">
+                <h3 id={'switcher-' + module.name} className="font-mono text-base font-bold tracking-tight">@bpcharts/{module.name}</h3>
+                <span className="flex flex-wrap gap-1.5">
+                  {module.dataFormats.map(format => (
+                    <span key={format} className="rounded-full border bg-muted/50 px-2.5 py-0.5 font-mono text-xs text-muted-foreground">
+                      {format}
+                    </span>
+                  ))}
                 </span>
               </div>
               {/* 點擊卡片（Link 導航）後關閉 DropdownMenu */}
@@ -56,7 +59,7 @@ export function ExampleSwitcher({ currentId, currentTitle }: Props) {
                 className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
                 onClick={() => setOpen(false)}
               >
-                {examples.map((spec) => {
+                {module.groups.flatMap(({ examples }) => examples).map((spec) => {
                   const title = tDemo(`Examples.${spec.titleKey}`)
                   return (
                     <ExampleCard
@@ -71,8 +74,7 @@ export function ExampleSwitcher({ currentId, currentTitle }: Props) {
                 })}
               </div>
             </section>
-            ))}
-          </section>)}
+          ))}
         </div>
       </DropdownMenuContent>
     </DropdownMenu>

@@ -33,8 +33,12 @@ export default async function DemoPage() {
               <section key={m.name} id={'module-' + m.name} className="mb-12 scroll-mt-24">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <h2 className="font-mono text-xl font-bold tracking-tight">@bpcharts/{m.name}</h2>
-                  <span className="rounded-full border bg-muted/50 px-2.5 py-0.5 font-mono text-xs text-muted-foreground">
-                    {[...new Set(m.groups.flatMap(g => g.dataFormats))].join(' / ')}
+                  <span className="flex flex-wrap gap-1.5">
+                    {m.dataFormats.map(format => (
+                      <span key={format} className="rounded-full border bg-muted/50 px-2.5 py-0.5 font-mono text-xs text-muted-foreground">
+                        {format}
+                      </span>
+                    ))}
                   </span>
                 </div>
                 <p className="mt-2 text-sm text-muted-foreground">{t(`Packages.${m.name}`)}</p>
