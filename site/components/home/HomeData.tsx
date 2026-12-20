@@ -5,6 +5,9 @@ import { emotionFields, homeTables, type TableKey, type Tables } from '@/lib/hom
 export type { Row, TableKey } from '@/lib/home-demo-data'
 
 type HomeData = {
+  /** 手機版「編輯資料」抽屜是否開啟；開啟時暫停輪播 */
+  editorOpen: boolean
+  setEditorOpen: (open: boolean) => void
   tables: Tables
   /** 目前滑入或顯示中的圖表所讀取的資料表與欄位，供資料表標示 */
   focus: { table: TableKey; tables: TableKey[]; fields: string[] } | null
@@ -16,6 +19,7 @@ const Context = createContext<HomeData | null>(null)
 export function HomeDataProvider({ children }: { children: ReactNode }) {
   const [tables, setTables] = useState<Tables>(() => homeTables())
   const [focus, setFocus] = useState<HomeData['focus']>(null)
+  const [editorOpen, setEditorOpen] = useState(false)
   function edit(table: TableKey, index: number, key: string, value: number) {
     setTables((previous) => {
       const rows = previous[table].slice()
@@ -27,7 +31,7 @@ export function HomeDataProvider({ children }: { children: ReactNode }) {
       return { ...previous, [table]: rows }
     })
   }
-  return <Context.Provider value={{ tables, focus, setFocus, edit }}>{children}</Context.Provider>
+  return <Context.Provider value={{ tables, focus, setFocus, edit, editorOpen, setEditorOpen }}>{children}</Context.Provider>
 }
 export function useHomeData() {
   const context = useContext(Context)
