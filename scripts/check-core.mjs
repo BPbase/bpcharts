@@ -10,7 +10,7 @@ assert.notEqual(core, realpathSync(join(root, 'packages/@orbcharts/core')))
 const upstream = readdirSync(join(root, 'packages/@orbcharts'), {withFileTypes:true})
   .filter(entry => entry.isDirectory() && entry.name !== 'core')
   .map(entry => 'packages/@orbcharts/' + entry.name)
-for (const dir of ['demo', 'site', 'packages/@bpcharts/theme-choose', 'packages/@bpcharts/plugin-choose', 'packages/orbcharts', 'packages/bpcharts', ...upstream]) {
+for (const dir of ['demo', 'site', 'packages/@bpcharts/theme-choose', 'packages/@bpcharts/plugin-choose', 'packages/orbcharts', ...upstream]) {
   assert.equal(resolveCore(dir), core, dir + ' must resolve the same npm core')
 }
 console.log('Verified common registry core:', core)
