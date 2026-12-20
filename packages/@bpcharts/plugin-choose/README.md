@@ -73,7 +73,7 @@ chart.destroy()
 
 ## 文件
 
-使用說明、資料格式與各 Plugin 參數見 [BPCharts 儲存庫](https://github.com/BPbase/bpcharts) 的 `docs/zh`。圖表核心與自訂 Plugin 見 [OrbCharts 文件](https://bpbase.github.io/orbcharts/docs)。
+使用說明、資料格式與各 Plugin 參數見 [BPCharts 文件](https://bpbase.github.io/bpcharts/docs)，各圖表可在[展示頁](https://bpbase.github.io/bpcharts/demo)預覽，並在[遊樂場](https://bpbase.github.io/bpcharts/playground)編輯資料與參數。原始碼見 [BPCharts 儲存庫](https://github.com/BPbase/bpcharts)。圖表核心與自訂 Plugin 見 [OrbCharts 文件](https://bpbase.github.io/orbcharts/docs)。
 
 ## 授權
 

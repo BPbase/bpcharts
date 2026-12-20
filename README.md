@@ -1,5 +1,7 @@
 # BPCharts
 
+[官網](https://bpbase.github.io/bpcharts) · [文件](https://bpbase.github.io/bpcharts/docs) · [展示](https://bpbase.github.io/bpcharts/demo) · [遊樂場](https://bpbase.github.io/bpcharts/playground)
+
 蛛思圖表開發工作區。這個目錄可單獨複製、安裝、建置及啟動。使用 Node.js 26 與 pnpm 12.25.1，無需安裝 Vue、啟動產品後端或登入。
 
 ## 開始開發
@@ -30,7 +32,7 @@ pnpm dev
 | `node scripts/compare-standard.mjs` | 啟動測試頁後，用 Chrome 檢查 24 個案例的斷點並建立本機比對報告 `coverage/standard.html`，可並排或調整疊圖透明度 |
 | `pnpm test:visual` | 上游 Playwright 畫面與互動回歸，需要本機 Chrome，會啟動或重用 3101 的 demo |
 
-[ThemeLab](examples/ThemeLab.tsx) 色票頁只在測試頁。官網只提供繁體中文，網址不帶語系。在[遊樂場](http://localhost:3102/playground/s07?theme=choose)點資料格可改值，切換 Encoding、Theme、Plugin Params 後按「重新繪圖」，Source Code 可檢視程式。靜態部署子路徑可在建置前設 `BPCHARTS_BASE_PATH`，例如 `/bpcharts`。正式站址以 `BPCHARTS_SITE_URL` 指定，包含子路徑，結尾不加斜線。
+[ThemeLab](examples/ThemeLab.tsx) 色票頁只在測試頁。官網只提供繁體中文，網址不帶語系。在[遊樂場](http://localhost:3102/playground/s07?theme=choose)點資料格可改值，切換 Encoding、Theme、Plugin Params 後按「重新繪圖」，Source Code 可檢視程式。靜態部署子路徑可在建置前設 `BPCHARTS_BASE_PATH`，例如 `/bpcharts`。正式站址以 `BPCHARTS_SITE_URL` 指定，包含子路徑，結尾不加斜線。`main` 的官網相關檔案更新時，[`deploy-pages.yml`](.github/workflows/deploy-pages.yml) 會建置並部署到 [GitHub Pages](https://bpbase.github.io/bpcharts)。
 
 ## 排行榜與評價分析
 
@@ -78,7 +80,7 @@ pnpm dev
 
 - [蛛思 Theme](docs/zh/api/theme.mdx) · [模組實作](packages/@bpcharts/theme-choose/src/index.ts)
 - [蛛思 Plugin](docs/zh/plugins/choose.mdx) · [模組實作](packages/@bpcharts/plugin-choose/src/index.ts)
-- `@bpcharts/theme-choose`、`@bpcharts/plugin-choose` 供工作區使用，輸出 ESM、UMD 和型別。整合套件 [`bpcharts`](packages/bpcharts/README.md) 轉出 core 與這兩個套件，另提供自帶依賴的 UMD。單站開發時另開終端執行 `pnpm --filter @bpcharts/plugin-choose run dev:bp` 監看 Plugin。
+- `@bpcharts/theme-choose`、`@bpcharts/plugin-choose` 供工作區使用，輸出 ESM、UMD 和型別。單站開發時另開終端執行 `pnpm --filter @bpcharts/plugin-choose run dev:bp` 監看 Plugin。
 - 上游 [BPbase/orbcharts](https://github.com/BPbase/orbcharts/tree/909f6bf217fcce066180aeca1d41ea389f027a8e) 和 [BPbase/bpcharts](https://github.com/BPbase/bpcharts/tree/909f6bf217fcce066180aeca1d41ea389f027a8e) 共同起點為 `909f6bf217fcce066180aeca1d41ea389f027a8e`。保留 [Apache 2.0](LICENSE)、[上游 README](README.orbcharts.md)、docs、測試及範例。主要異動見 [CHANGELOG](CHANGELOG.md)，上游歷史見 [CHANGELOG.orbcharts.md](CHANGELOG.orbcharts.md)。
 - 套件與範例的部分圖示改自 [Lucide](https://lucide.dev)（ISC 授權），聲明見 [THIRD_PARTY_NOTICES.md](packages/@bpcharts/plugin-choose/THIRD_PARTY_NOTICES.md)。
-- 本地 core 留作原始碼與測試對照。兩站、範例和套件消費端使用 npm `@orbcharts/core@5.2.0`。執行 `node scripts/check-core.mjs` 可驗證版本及實體路徑。上游工作流程已移到 `.github/workflows-disabled`，尚未啟用部署與發布。
+- 本地 core 留作原始碼與測試對照。兩站、範例和套件消費端使用 npm `@orbcharts/core@5.2.0`。執行 `node scripts/check-core.mjs` 可驗證版本及實體路徑。官網部署工作流程已啟用；上游的 CI 與發布工作流程仍在 `.github/workflows-disabled`，尚未啟用。

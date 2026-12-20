@@ -16,7 +16,6 @@
 
 ### Added
 
-- `bpcharts` 整合套件：轉出 `@orbcharts/core`、`@bpcharts/theme-choose` 與 `@bpcharts/plugin-choose` 的所有匯出，安裝一個套件即可使用；另提供自帶依賴的 UMD 檔（`dist/bpcharts.umd.js`），可由 unpkg、jsDelivr 以 `<script>` 載入，全域變數為 `bpcharts`。
 - `@bpcharts/theme-choose`：蛛思主題 `choose`、完整色票 `choosePalettes`、語意色組 `choosePresets`，以及配色工具 `topicColors`、`chooseEncoding`、`keywordRole`。所有匯出經深層凍結，可用覆寫參數調整顏色。
 - `@bpcharts/plugin-choose` 圖表 Plugin：
   - `RankBubblePlot`：熱詞排行泡泡，提供固定版位（`keywordClassic`）與資料映射（`keywordBubble`）兩種預設，資料映射版使用可拖曳的力導向排版。

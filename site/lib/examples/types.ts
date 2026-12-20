@@ -24,6 +24,8 @@ export type ChartPluginKey = Exclude<PluginKey, 'StackedLegend' | 'ChooseTooltip
 
 /** core 的五種資料模型 */
 export type DataFormat = 'series' | 'grid' | 'multivariate' | 'graph' | 'tree'
+/** 標籤的顯示順序 */
+export const dataFormatOrder: DataFormat[] = ['series', 'grid', 'multivariate', 'graph', 'tree']
 
 /** 範例資料的單筆物件（RawDataColumn 的子集） */
 export type ExampleDatum = Record<string, string | number | null | Record<string, unknown>>
@@ -69,12 +71,18 @@ export const pluginMeta: Record<ChartPluginKey, { dataFormat: DataFormat; docsSl
   ProgressPlot: { dataFormat: 'series', docsSlug: 'choose' },
   ComparisonPlot: { dataFormat: 'series', docsSlug: 'standard' },
   DotMatrixPlot: { dataFormat: 'series', docsSlug: 'standard' },
-  RadialRelationPlot: { dataFormat: 'series', docsSlug: 'standard' },
+  RadialRelationPlot: { dataFormat: 'graph', docsSlug: 'standard' },
   SharePlot: { dataFormat: 'series', docsSlug: 'standard' },
   TrendPlot: { dataFormat: 'series', docsSlug: 'standard' },
   RankPanelPlot: { dataFormat: 'series', docsSlug: 'choose' },
 }
 
 export function getExampleDataFormat(spec: ExampleSpec): DataFormat {
-  return spec.dataFormat ?? pluginMeta[spec.plugin].dataFormat
+  if (spec.dataFormat) return spec.dataFormat
+  // RadialRelationPlot 依 mode 選模型：radar 讀 series，其餘（預設 orbit）讀 graph。
+  if (spec.plugin === 'RadialRelationPlot') {
+    const mode = spec.chart.plugins.find((p) => p.type === spec.plugin)?.params?.mode
+    return mode === 'radar' ? 'series' : 'graph'
+  }
+  return pluginMeta[spec.plugin].dataFormat
 }

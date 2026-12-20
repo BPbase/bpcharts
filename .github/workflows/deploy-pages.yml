@@ -1,12 +1,15 @@
 name: Deploy Pages
 
+# 官網以 Next.js static export 建置，部署到 GitHub Pages：https://bpbase.github.io/bpcharts
 on:
   push:
     branches: [main]
     paths:
       - 'site/**'
       - 'docs/**'
-      - 'packages/@orbcharts/**'
+      - 'examples/**'
+      - 'packages/@bpcharts/**'
+      - 'packages/@orbcharts/theme-basic/**'
       - 'pnpm-workspace.yaml'
       - 'pnpm-lock.yaml'
       - '.nvmrc'
@@ -25,6 +28,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # project page 位於 /bpcharts 子路徑；站址用於 canonical、Open Graph 與 sitemap
+      BPCHARTS_BASE_PATH: /bpcharts
+      BPCHARTS_SITE_URL: https://bpbase.github.io/bpcharts
     steps:
       - uses: actions/checkout@v4
 

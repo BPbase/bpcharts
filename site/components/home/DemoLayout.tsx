@@ -26,7 +26,7 @@ export function DemoLayout({ rootRef, labels, groupLabel, viewIndex, select, cha
   return (
     <div data-demo-card ref={rootRef} className="min-w-0">
       {/* 圖表卡片（毛玻璃容器） */}
-      <div className="relative flex flex-col rounded-xl border bg-background/60 p-4 backdrop-blur-sm sm:p-6">
+      <div className="relative flex flex-col rounded-xl border bg-background/60 p-4 backdrop-blur-sm sm:p-6 max-lg:pr-[26px]">
         <div
           role="group"
           aria-label={groupLabel}
