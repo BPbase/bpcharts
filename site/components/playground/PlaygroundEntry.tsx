@@ -14,6 +14,8 @@ export function PlaygroundEntry() {
     if (!legacyExample) return
     const url = new URL(window.location.href)
     url.searchParams.delete('example')
+    url.searchParams.delete('theme')
+    url.searchParams.delete('mode')
     router.replace('/playground/' + legacyExample.id + url.search + url.hash)
   }, [legacyExample, router])
   return legacyExample ? null : <PlaygroundShell exampleId={defaultExample.id} />

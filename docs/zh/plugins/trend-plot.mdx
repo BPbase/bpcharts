@@ -1,0 +1,121 @@
+---
+title: TrendPlot
+description: 以時間為橫軸追蹤數值變化。多個系列可以共用一條指引線，對照同一時段的讀值。
+nav:
+  group: Plugins
+  order: 2
+charts:
+  - s07
+related:
+  - /docs/plugins/choose-tooltip
+  - /docs/plugins/choose-legend
+  - /docs/plugins/time-window
+---
+
+# TrendPlot
+
+以時間為橫軸追蹤數值變化。多個系列可以共用一條指引線，對照同一時段的讀值。
+
+## 使用欄位
+
+| 欄位 | 使用方式 |
+| --- | --- |
+| `category` | 當地日曆時間。按日統計可用 `YYYY-MM-DD`。 |
+| `series` | 一個系列對應一條線。可用門市名、來源名稱或情緒鍵。 |
+| `value` | 該時段的數量。同系列落在相同時段的值會相加。 |
+
+[Series](/docs/data-formats/series) · [Encoding](/docs/api/encoding)
+
+## 支援的圖表
+
+- [面積趨勢圖](/playground/s07) 結合 `Line` 與 `Area`。
+- [多系列折線圖](/choose/c04) 使用 `mode: 'topic'`。隱藏 `Area` 可只保留線條、資料點與座標軸。
+
+## 快速開始
+
+先準備有寬高的容器，例如 `<div id="chart" style="height: 420px"></div>`。
+
+```ts
+import { OrbCharts } from '@orbcharts/core'
+import { choose } from '@bpcharts/theme-choose'
+import { TrendPlot, ChooseTooltip } from '@bpcharts/plugin-choose'
+
+const data = [
+  { series: '線上', category: '2026-03-01', value: 42 },
+  { series: '線上', category: '2026-03-02', value: 58 },
+  { series: '線上', category: '2026-03-03', value: 47 },
+  { series: '門市', category: '2026-03-01', value: 31 },
+  { series: '門市', category: '2026-03-02', value: 27 },
+  { series: '門市', category: '2026-03-03', value: 39 },
+]
+const plot = new TrendPlot({ mode: 'topic', showPeaks: true })
+const chart = new OrbCharts(document.querySelector('#chart')!, {
+  theme: choose, data, plugins: [plot, new ChooseTooltip()],
+})
+```
+
+## 縮小時間範圍
+
+保留完整資料，透過 `start`、`end` 改變可見範圍，兩端都包含在內。保留視窗外的點可讓曲線和漸層在縮放期間一起移動。
+
+```ts
+plot.hide('Area')
+plot.updateParams({
+  start: '2026-03-02', end: '2026-03-03',
+  incompleteCategories: ['2026-03-03'],
+})
+```
+
+缺值會斷線，提示框顯示「—」。零值會畫在基線。資料尚未收齊時可用 `incompleteCategories` 標示空心點。比對會依 `unit` 取時間粒度，例如按月統計時 `2026-03` 和 `2026-03-15` 都代表三月。
+
+## 圖例與指引線
+
+一般序列使用 `topic`。`emotion` 會將 `all`、`positive`、`neutral`、`negative` 對應到總量、正面、中立、負面。要比較同日各線的值，可讀取 `event.data.trend.rows`。開啟 `timeAxisHit` 時，點擊刻度應讀取 `date`，該事件不帶系列，`value` 的 0 只用來佔位。
+
+搭配 [ChooseLegend](/docs/plugins/choose-legend) 切換系列，或搭配 [TimeWindow](/docs/plugins/time-window) 拖曳範圍。以 `footer` 預留控制元件的高度。
+
+## Plugin 參數
+
+| 參數 | 型別 | 預設值 | 說明 |
+| --- | --- | --- | --- |
+| `mode` | `'topic' \| 'emotion'` | `'emotion'` | `topic` 依系列配色。`emotion` 識別總量與三種情緒。 |
+| `unit` | `'hour' \| 'day' \| 'month' \| 'quarter' \| 'year'` | `'day'` | 時間軸粒度，輸入時間視為當地日曆時間。 |
+| `start` | `string` | `''` | 範圍起點，空字串代表不限。 |
+| `end` | `string` | `''` | 範圍終點，空字串代表不限。 |
+| `hidden` | `string[]` | `[]` | 關閉的系列名稱。 |
+| `footer` | `number` | `0` | 底部預留高度，單位為 px。大於 0 時啟用縮放及平移事件。 |
+| `showPeaks` | `boolean` | `false` | 標示各可見線在顯示期間第一次達到的最高值。點選數字與點選資料點回傳相同內容。預設停用。 |
+| `incompleteCategories` | `string[]` | `[]` | 資料未涵蓋完整區間的日期，例如尚未結束的當月。依時間軸粒度比對，該點以空心圓標示，讀值註明未完整。預設空陣列。 |
+| `extendDomain` | `boolean` | `false` | 將時間軸延伸至 start 與 end，空白時段只保留刻度，不產生資料點。預設停用。 |
+| `calendarAxis` | `boolean` | `false` | 依日曆選擇可見刻度，縱軸保留完整整數寬度且不加千分位。預設停用。 |
+| `timeAxisHit` | `boolean` | `false` | 允許點選可見時間刻度。回傳以 `time-axis:` 開頭的 `id` 與完整 `date`，不指定系列。預設停用。 |
+| `datasetIndex` | `number` | `0` | 指定資料集，從 0 起算。 |
+| `graphicRenderer` | `'svg' \| 'canvas'` | `'canvas'` | 選擇資料圖形的繪製方式。文字層使用 SVG。 |
+| `styles` | `object` | [共用設定](/docs/plugins/choose#共用參數) | 設定過渡時間等共用樣式。 |
+| `emptyText` | `string` | `'沒有搜尋結果。'` | 沒有可繪製的資料時顯示的文字。 |
+
+## Layer 參數
+
+每層都可設定 `opacity`（`number`，預設 `1`，範圍 0 到 1）。[切換圖層](/docs/plugins/choose#圖層顯示機制)
+
+| Layer | 繪製方式 | 用途 |
+| --- | --- | --- |
+| `Grid` | SVG、Canvas | 繪圖區背景與格線 |
+| `Area` | SVG、Canvas | 曲線下方的漸層 |
+| `Line` | SVG、Canvas | 趨勢線 |
+| `Point` | SVG、Canvas | 資料點與峰值 |
+| `TimeAxis` | SVG | 日期與時間刻度 |
+| `ValueAxis` | SVG | 數值軸與刻度 |
+| `Guide` | SVG | 滑入時的指引線 |
+
+## TypeScript 型別
+
+`TrendPlotPluginParams` 定義完整的 Plugin 參數，`TrendPlotAllLayerParams` 依 Layer 名稱列出各層的參數。建立圖表時只需傳入要覆寫的設定。
+
+```ts
+import type { TrendPlotPluginParams, TrendPlotAllLayerParams } from '@bpcharts/plugin-choose'
+```
+
+## 相關連結
+
+[ChooseTooltip](/docs/plugins/choose-tooltip) · [ChooseLegend](/docs/plugins/choose-legend) · [TimeWindow](/docs/plugins/time-window) · [Plugin 總覽](/docs/plugins/choose)

@@ -41,6 +41,6 @@ overrides:
   'zod@4.4.3': ^4.6.6
   'cross-spawn@7.0.6': ^7.1.1
 
-# @orbcharts/core 由本公司維護，發布後即可安裝；其他套件仍適用 pnpm 預設的 24 小時發布時間限制。
+# 此工作區允許在上游 OrbCharts 發布 @orbcharts/core 後立即安裝，其他套件仍適用 pnpm 預設的 24 小時等待期。
 minimumReleaseAgeExclude:
   - '@orbcharts/core'

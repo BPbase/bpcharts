@@ -1,11 +1,13 @@
-# OrbCharts — Agent & Contributor Guidelines
+# BPCharts — Agent & Contributor Guidelines
 
 本文件規範所有 AI agent 與開發者在本 repo 的工作方式。子目錄若有自己的 AGENTS.md，以較近者為準並補充本文件。
 
 ## 專案概述
-- pnpm monorepo：`packages/@orbcharts/core`（核心、型別、Plugin/Layer 基礎設施）、`packages/@orbcharts/theme-basic`（17 組亮暗主題）、`packages/@orbcharts/plugin-basic`（內建 Plugin）、`packages/orbcharts`（整合 re-export）、`demo/`（開發用範例）、`site/`（官網）、`docs/`（zh/en 文件）。
+- BPCharts 從 [OrbCharts](https://orbcharts.org)（[upstairs0102/orbcharts](https://github.com/upstairs0102/orbcharts)）分出，兩個專案各自維護與發布。
+- pnpm monorepo 包含 `packages/@bpcharts/`（蛛思 Plugin 與主題）、`examples/`（共用範例）、`demo/`（測試頁）、`site/`（官網）及 `docs/zh/`（繁體中文文件）。
+- `packages/@orbcharts/` 與 `packages/orbcharts/` 保留上游原始碼與測試。BPCharts 套件、範例與兩站使用 npm 發布的 `@orbcharts/core`。
 - 開發環境：Node.js 版本以 `.nvmrc` 為準（目前 26），套件管理使用 pnpm 12；CI（`.github/workflows/`）須與本機版本一致，升版時一併更新。
-- core 的架構與自訂 Plugin/Layer 見 [OrbCharts 文件](https://bpbase.github.io/orbcharts/docs)；BPCharts 的使用說明見 `docs/zh`。
+- core 的架構與自訂 Plugin/Layer 見 [OrbCharts 文件](https://orbcharts.org/zh/docs)；BPCharts 的使用說明見 `docs/zh`。
 
 ## 核心精神（不可變更）
 所有設計都必須符合以下三點，違反者不予採納：

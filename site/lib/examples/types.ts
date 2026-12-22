@@ -1,5 +1,4 @@
 import type {StandardId} from '@bpcharts/examples/standard'
-import type { ThemePreset } from '@orbcharts/core'
 
 /**
  * 範例設定檔型別 — 展示頁與遊樂場共用的單一事實來源。
@@ -54,7 +53,6 @@ export interface ExampleSpec {
   chart: {
     plugins: PluginSpec[]
     encoding?: Record<string, unknown>
-    theme?: ThemePreset
   }
 }
 
@@ -66,15 +64,15 @@ export type ExampleDataKey =
 
 /** 各圖表 Plugin 的中繼資料（說明 tab 與展示頁 tag 用，文件連結由此推導） */
 export const pluginMeta: Record<ChartPluginKey, { dataFormat: DataFormat; docsSlug: string }> = {
-  RankBubblePlot: { dataFormat: 'series', docsSlug: 'choose' },
-  RankBadgePlot: { dataFormat: 'series', docsSlug: 'choose' },
-  ProgressPlot: { dataFormat: 'series', docsSlug: 'choose' },
-  ComparisonPlot: { dataFormat: 'series', docsSlug: 'standard' },
-  DotMatrixPlot: { dataFormat: 'series', docsSlug: 'standard' },
-  RadialRelationPlot: { dataFormat: 'graph', docsSlug: 'standard' },
-  SharePlot: { dataFormat: 'series', docsSlug: 'standard' },
-  TrendPlot: { dataFormat: 'series', docsSlug: 'standard' },
-  RankPanelPlot: { dataFormat: 'series', docsSlug: 'choose' },
+  RankBubblePlot: { dataFormat: 'series', docsSlug: 'rank-bubble-plot' },
+  RankBadgePlot: { dataFormat: 'series', docsSlug: 'rank-badge-plot' },
+  ProgressPlot: { dataFormat: 'series', docsSlug: 'progress-plot' },
+  ComparisonPlot: { dataFormat: 'series', docsSlug: 'comparison-plot' },
+  DotMatrixPlot: { dataFormat: 'series', docsSlug: 'dot-matrix-plot' },
+  RadialRelationPlot: { dataFormat: 'graph', docsSlug: 'radial-relation-plot' },
+  SharePlot: { dataFormat: 'series', docsSlug: 'share-plot' },
+  TrendPlot: { dataFormat: 'series', docsSlug: 'trend-plot' },
+  RankPanelPlot: { dataFormat: 'series', docsSlug: 'rank-panel-plot' },
 }
 
 export function getExampleDataFormat(spec: ExampleSpec): DataFormat {

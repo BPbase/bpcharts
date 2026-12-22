@@ -1,6 +1,6 @@
 # @bpcharts/plugin-choose
 
-藍星球資訊圖表（BPCharts）的蛛思圖表 Plugin，提供排行、趨勢、比較、占比與關聯圖，以及圖例、提示框和時間區間等控制元件。
+BPCharts 的圖表 Plugin，提供排行、趨勢、比較、占比與關聯圖，以及圖例、提示框和時間區間等控制元件。
 
 BPCharts 是藍星球資訊股份有限公司的共用圖表函式庫，建立在 [`@orbcharts/core`](https://www.npmjs.com/package/@orbcharts/core) 之上：資料是一般的平面資料列，用 Encoding 指定欄位，換圖不需改資料。
 
@@ -73,7 +73,9 @@ chart.destroy()
 
 ## 文件
 
-使用說明、資料格式與各 Plugin 參數見 [BPCharts 文件](https://bpbase.github.io/bpcharts/docs)，各圖表可在[展示頁](https://bpbase.github.io/bpcharts/demo)預覽，並在[遊樂場](https://bpbase.github.io/bpcharts/playground)編輯資料與參數。原始碼見 [BPCharts 儲存庫](https://github.com/BPbase/bpcharts)。圖表核心與自訂 Plugin 見 [OrbCharts 文件](https://bpbase.github.io/orbcharts/docs)。
+使用說明、資料格式與各 Plugin 參數見 [BPCharts 文件](https://bpbase.github.io/bpcharts/docs)與 [Plugin 總覽](https://bpbase.github.io/bpcharts/docs/plugins/choose)，各圖表可在[展示頁](https://bpbase.github.io/bpcharts/demo)預覽，並在[遊樂場](https://bpbase.github.io/bpcharts/playground)編輯資料與參數。原始碼見 [BPCharts 儲存庫](https://github.com/BPbase/bpcharts)。
+
+[OrbCharts](https://orbcharts.org) 提供圖表核心，詳見[核心概念](https://orbcharts.org/zh/docs/getting-started/core-concepts)與[自訂 Plugin](https://orbcharts.org/zh/docs/advanced/custom-plugin)。
 
 ## 授權
 

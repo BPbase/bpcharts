@@ -41,7 +41,7 @@ const chart = new OrbCharts(el, {
 
 ## 文件
 
-主題與色票說明見 [BPCharts 文件](https://bpbase.github.io/bpcharts/docs/api/theme)。原始碼見 [BPCharts 儲存庫](https://github.com/BPbase/bpcharts)。
+蛛思主題與色票見 [BPCharts 文件](https://bpbase.github.io/bpcharts/docs/api/theme)，主題設定方式見 [OrbCharts 的主題與色彩](https://orbcharts.org/zh/docs/guides/theming)。原始碼見 [BPCharts 儲存庫](https://github.com/BPbase/bpcharts)。
 
 ## 授權
 

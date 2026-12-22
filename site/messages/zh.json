@@ -114,21 +114,13 @@
     },
     "Cta": {
       "heading": "準備好開始了嗎？",
-      "description": "安裝 core、主題與蛛思 Plugin，就能畫出第一張圖。",
+      "description": "安裝圖表核心、主題與 Plugin，就能畫出第一張圖。",
       "copy": "複製安裝指令",
       "copied": "已複製",
       "ctaDocs": "查看文件"
     }
   },
   "Demo": {
-    "palette": {
-      "label": "圖表主題",
-      "mode": "圖表背景",
-      "light": "亮色",
-      "dark": "暗色",
-      "catalog": "主題色票總表",
-      "swatches": "依序排列的 20 個系列色"
-    },
     "title": "展示",
     "description": "@bpcharts/plugin-choose 所有圖表的即時預覽，點擊任一卡片即可在遊樂場開啟並編輯。",
     "openInPlayground": "在遊樂場開啟{title}",
@@ -184,7 +176,6 @@
     "Tabs": {
       "data": "Data",
       "encoding": "Encoding",
-      "theme": "Theme",
       "params": "Plugin Params",
       "code": "Source Code",
       "console": "Console",

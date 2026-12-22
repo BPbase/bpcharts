@@ -1,11 +1,9 @@
 import { pageMetadata } from '@/lib/seo'
-import { Suspense } from 'react'
 // import { GalleryNav } from '@/components/examples/GalleryNav'
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { groupExamplesByModule } from '@/lib/examples/registry'
 import { ExampleCard } from '@/components/examples/ExampleCard'
-import { DemoThemes } from '@/components/examples/DemoThemes'
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('Demo')
@@ -24,7 +22,7 @@ export default async function DemoPage() {
         <p className="text-lg text-muted-foreground">{t('description')}</p>
       </div>
 
-      <Suspense><DemoThemes>
+      <div className="mt-12">
         {/* 右欄原為 Plugin 導覽（GalleryNav）。範例精簡後暫時移除，保留欄寬讓左側卡片不整個展開；圖表增加後再考慮加回。 */}
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_12rem] lg:gap-6">
           {/* <GalleryNav modules={modules.map(m => ({ name: m.name, plugins: m.groups.map(g => g.plugin) }))} /> */}
@@ -59,7 +57,7 @@ export default async function DemoPage() {
             ))}
           </div>
         </div>
-      </DemoThemes></Suspense>
+      </div>
     </div>
   )
 }

@@ -322,7 +322,7 @@ try {
   for (const { id } of charts) {
     assert.ok(await page.locator(`a[href="${prefix}/choose/${id}"]`).count(), 'link to ' + id)
   }
-  for (const { id } of charts.slice(0, 6)) await open(base + '/playground/' + id + '?theme=choose')
+  for (const { id } of charts.slice(0, 6)) await open(base + '/playground/' + id)
   await open(base + '/demo', '#module-plugin-choose')
   assert.deepEqual(errors, [])
   console.log('7 mobile cases, documentation links, 6 playgrounds and site gallery passed')

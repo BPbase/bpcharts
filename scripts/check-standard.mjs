@@ -76,7 +76,7 @@ async function allPages() {
   console.log('mobile passed')
   // 官網遊樂場的趨勢圖只留 S07
   for (const id of ids.filter((id) => id !== 'c04')) {
-    await go(base + 'playground/' + id + '?theme=choose', '[data-hit]')
+    await go(base + 'playground/' + id, '[data-hit]')
   }
   console.log('playgrounds passed')
 }

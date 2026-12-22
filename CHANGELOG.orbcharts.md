@@ -1,6 +1,6 @@
 # Changelog
 
-本檔案保留 BPCharts 分支前 OrbCharts 的版本歷史（至 5.0.3），供追溯 `@orbcharts/*` 的變更。BPCharts 自身的變更見 [CHANGELOG.md](CHANGELOG.md)。
+本檔案保留 BPCharts 分支前 [OrbCharts](https://github.com/upstairs0102/orbcharts) 的版本歷史（至 5.0.3），供追溯 `@orbcharts/*` 的變更。BPCharts 自身的變更見 [CHANGELOG.md](CHANGELOG.md)。
 
 格式參考 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，版號遵循 [Semantic Versioning](https://semver.org/lang/zh-TW/)。
 日期為台灣時間（UTC+8）。
@@ -329,7 +329,7 @@ v5 移除 `CategoricalPlot`。將 `new CategoricalPlot()` 改為 `new GridPlot({
 
 ## [4.0.0] - 2026-08-28
 
-v4 正式版。詳細說明見 [GitHub Release](https://github.com/BPbase/orbcharts/releases/tag/v4.0.0)。
+v4 正式版。詳細說明見 [GitHub Release](https://github.com/upstairs0102/orbcharts/releases/tag/v4.0.0)。
 
 ## [4.0.0-beta.1] - 2026-08-28
 
@@ -454,26 +454,29 @@ v4 正式版。詳細說明見 [GitHub Release](https://github.com/BPbase/orbcha
 
 第一個正式版本：6 種資料格式、23 種圖表組合、50 個 Plugins、100 個 Preset 組合。
 
-[Unreleased]: https://github.com/BPbase/orbcharts/compare/v5.0.0...HEAD
-[5.0.0]: https://github.com/BPbase/orbcharts/releases/tag/v5.0.0
-[4.1.1]: https://github.com/BPbase/orbcharts/releases/tag/v4.1.1
-[4.1.0]: https://github.com/BPbase/orbcharts/releases/tag/v4.1.0
-[4.0.3]: https://github.com/BPbase/orbcharts/releases/tag/v4.0.3
-[4.0.2]: https://github.com/BPbase/orbcharts/releases/tag/v4.0.2
-[4.0.0]: https://github.com/BPbase/orbcharts/releases/tag/v4.0.0
-[4.0.0-beta.1]: https://github.com/BPbase/orbcharts/releases/tag/v4.0.0-beta.1
-[4.0.0-beta.0]: https://github.com/BPbase/orbcharts/releases/tag/v4.0.0-beta.0
-[4.0.0-alpha.0]: https://github.com/BPbase/orbcharts/releases/tag/v4.0.0-alpha.0
-[3.0.12]: https://github.com/BPbase/orbcharts/releases/tag/v3.0.12
-[3.0.11]: https://github.com/BPbase/orbcharts/releases/tag/v3.0.11
-[3.0.10]: https://github.com/BPbase/orbcharts/releases/tag/v3.0.10
-[3.0.9]: https://github.com/BPbase/orbcharts/releases/tag/v3.0.9
-[3.0.8]: https://github.com/BPbase/orbcharts/releases/tag/v3.0.8
-[3.0.7]: https://github.com/BPbase/orbcharts/releases/tag/v3.0.7
-[3.0.6]: https://github.com/BPbase/orbcharts/releases/tag/v3.0.6
-[3.0.5]: https://github.com/BPbase/orbcharts/releases/tag/v3.0.5
-[3.0.4]: https://github.com/BPbase/orbcharts/releases/tag/v3.0.4
-[3.0.3]: https://github.com/BPbase/orbcharts/releases/tag/v3.0.3
-[3.0.2]: https://github.com/BPbase/orbcharts/releases/tag/v3.0.2
-[3.0.1]: https://github.com/BPbase/orbcharts/releases/tag/v3.0.1
-[3.0.0]: https://github.com/BPbase/orbcharts/releases/tag/v3.0.0
+[Unreleased]: https://github.com/upstairs0102/orbcharts/compare/v5.0.0...HEAD
+[5.0.3]: https://github.com/upstairs0102/orbcharts/tree/909f6bf217fcce066180aeca1d41ea389f027a8e
+[5.0.2]: https://github.com/upstairs0102/orbcharts/releases/tag/v5.0.2
+[5.0.1]: https://github.com/upstairs0102/orbcharts/releases/tag/v5.0.1
+[5.0.0]: https://github.com/upstairs0102/orbcharts/releases/tag/v5.0.0
+[4.1.1]: https://github.com/upstairs0102/orbcharts/releases/tag/v4.1.1
+[4.1.0]: https://github.com/upstairs0102/orbcharts/releases/tag/v4.1.0
+[4.0.3]: https://github.com/upstairs0102/orbcharts/releases/tag/v4.0.3
+[4.0.2]: https://github.com/upstairs0102/orbcharts/releases/tag/v4.0.2
+[4.0.0]: https://github.com/upstairs0102/orbcharts/releases/tag/v4.0.0
+[4.0.0-beta.1]: https://github.com/upstairs0102/orbcharts/releases/tag/v4.0.0-beta.1
+[4.0.0-beta.0]: https://github.com/upstairs0102/orbcharts/releases/tag/v4.0.0-beta.0
+[4.0.0-alpha.0]: https://github.com/upstairs0102/orbcharts/releases/tag/v4.0.0-alpha.0
+[3.0.12]: https://github.com/upstairs0102/orbcharts/releases/tag/v3.0.12
+[3.0.11]: https://github.com/upstairs0102/orbcharts/releases/tag/v3.0.11
+[3.0.10]: https://github.com/upstairs0102/orbcharts/releases/tag/v3.0.10
+[3.0.9]: https://github.com/upstairs0102/orbcharts/releases/tag/v3.0.9
+[3.0.8]: https://github.com/upstairs0102/orbcharts/releases/tag/v3.0.8
+[3.0.7]: https://github.com/upstairs0102/orbcharts/releases/tag/v3.0.7
+[3.0.6]: https://github.com/upstairs0102/orbcharts/releases/tag/v3.0.6
+[3.0.5]: https://github.com/upstairs0102/orbcharts/releases/tag/v3.0.5
+[3.0.4]: https://github.com/upstairs0102/orbcharts/releases/tag/v3.0.4
+[3.0.3]: https://github.com/upstairs0102/orbcharts/releases/tag/v3.0.3
+[3.0.2]: https://github.com/upstairs0102/orbcharts/releases/tag/v3.0.2
+[3.0.1]: https://github.com/upstairs0102/orbcharts/releases/tag/v3.0.1
+[3.0.0]: https://github.com/upstairs0102/orbcharts/releases/tag/v3.0.0

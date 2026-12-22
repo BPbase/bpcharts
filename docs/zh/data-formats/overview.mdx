@@ -1,5 +1,5 @@
 ---
-title: 蛛思資料表
+title: 資料表範例
 description: 熱詞、每日聲量與共現三張資料表，以及各自能畫出的圖。
 nav:
   group: 資料
@@ -9,11 +9,11 @@ related:
   - /docs/data-formats/graph
 ---
 
-# 蛛思資料表
+# 資料表範例
 
-蛛思的查詢結果大多可以整理成三張平面資料表。官網首頁使用的就是這三張表，資料內容為虛構。
+以輿情分析為例，以下三張表分別記錄熱詞、每日聲量和詞語之間的關聯。官網首頁使用這些表格的模擬資料。你的資料表可以使用不同欄名，透過 [Encoding](/docs/api/encoding) 指定對應欄位即可。
 
-## D1 熱詞
+## 熱詞
 
 每列是主題下的一個熱詞。
 
@@ -29,7 +29,7 @@ related:
 
 可畫：熱詞排行（`RankBubblePlot`）、情緒堆疊（`ComparisonPlot`）、評價用詞（`RankPanelPlot`）、文章占比環（`ProgressPlot`）。
 
-## D2 每日聲量
+## 每日聲量
 
 每列是一個主題在某天、某頻道的則數。
 
@@ -40,18 +40,18 @@ related:
 
 可畫：情緒或主題趨勢（`TrendPlot`）、頻道日曆（`DotMatrixPlot`）、頻道比例與情緒比例（`SharePlot`）、主題比較（`ComparisonPlot`）、頻道來源（`RankPanelPlot`）。主題層級的總量以 `value.aggregate: 'sum'` 從明細加總，不需另建彙總表。
 
-## D3 共現
+## 共現
 
 每列是同一主題下兩個熱詞同時出現的則數。
 
 | 欄位 | 說明 |
 |---|---|
 | `topic` | 主題 |
-| `source`、`target` | 兩個熱詞，可寫 D1 的 `id` 或 `name` |
+| `source`、`target` | 兩個熱詞，可寫熱詞表的 `id` 或 `name` |
 | `count` | 共現則數 |
 
-D1 與 D3 合併後交給 `RadialRelationPlot`，畫出熱詞影響力與熱詞網絡。說明見 [Graph](/docs/data-formats/graph)。
+熱詞表與共現表合併後交給 [RadialRelationPlot](/docs/plugins/radial-relation-plot)，畫出熱詞影響力與熱詞網絡。說明見 [Graph](/docs/data-formats/graph)。
 
-## 不放在三張表的圖
+## 其他資料來源
 
-議題聚類、觀點、作者、相關度與連結度等指標由後端另外計算，或屬於不同的資料來源。這些圖的資料格式見各 Plugin 文件。
+議題聚類、觀點、作者、相關度與連結度等指標由後端另外計算，或屬於不同的資料來源。可從 [Plugin 總覽](/docs/plugins/choose)選擇圖表，查看各自需要的欄位。

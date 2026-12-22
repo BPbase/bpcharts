@@ -1,0 +1,149 @@
+---
+title: ComparisonPlot
+description: 用長條比較各項數量、組成或百分比。要看各組差距，可以把同一項目的長條並排。
+nav:
+  group: Plugins
+  order: 1
+charts:
+  - c01
+  - c02
+  - c07
+  - c08
+  - w04
+related:
+  - /docs/plugins/rank-panel-plot
+  - /docs/plugins/share-plot
+  - /docs/plugins/choose-tooltip
+---
+
+# ComparisonPlot
+
+用長條比較各項數量、組成或百分比。要看各組差距，可以把同一項目的長條並排。
+
+## 使用欄位
+
+| 欄位 | 使用方式 |
+| --- | --- |
+| `name` | 單條或堆疊圖的列名，省略時使用 `category`。 |
+| `category` | 分組時，同一類別的資料排在同一列。一般長條依類別順序配色。 |
+| `series` | 分組時識別同一列內的不同系列。 |
+| `value` | 數量或百分比。比例模式輸入 0 到 100，例如 35 表示 35%。 |
+| `id` | 每列的穩定識別碼，排序與更新時沿用。 |
+
+[Series](/docs/data-formats/series) · [Encoding](/docs/api/encoding)
+
+## 支援的圖表
+
+- [長條圖](/playground/c01) 用 `bar` 比較總量。
+- [堆疊圖](/playground/c02) 用 `stacked` 顯示各段對總量的貢獻。
+- [分組圖](/playground/c07) 與[比例圖](/playground/c08) 分別使用 `grouped`、`rate`。
+- [反應次數圖](/playground/w04) 用 `reaction` 顯示各類反應。`percent` 顯示留言情緒比例。
+
+## 快速開始
+
+先準備有寬高的容器，例如 `<div id="chart" style="height: 420px"></div>`。
+
+```ts
+import { OrbCharts } from '@orbcharts/core'
+import { choose } from '@bpcharts/theme-choose'
+import { ComparisonPlot, ChooseTooltip } from '@bpcharts/plugin-choose'
+
+const data = [
+  { id: 'web', name: '網站', category: '網站', value: 86 },
+  { id: 'app', name: '應用程式', category: '應用程式', value: 124 },
+  { id: 'store', name: '門市', category: '門市', value: 52 },
+]
+const plot = new ComparisonPlot({ order: 'desc' })
+const chart = new OrbCharts(document.querySelector('#chart')!, {
+  theme: choose, data, plugins: [plot, new ChooseTooltip()],
+})
+```
+
+## 比較兩個系列
+
+例如比較兩家門市各季的數量。每個「季度 × 門市」佔一列。指定 `sortBy` 後，列順序由該門市的數值決定。
+
+```ts
+chart.setData([
+  { category: '第一季', series: '北區', value: 82 },
+  { category: '第一季', series: '南區', value: 64 },
+  { category: '第二季', series: '北區', value: 95 },
+  { category: '第二季', series: '南區', value: 72 },
+])
+plot.updateParams({ mode: 'grouped', sortBy: '北區', order: 'desc' })
+```
+
+若切換圖例時要保持相同比例尺，設定 `groupedScale: 'all'`。`groupedLayout: 'top'` 從上方以 18 px 間隔排列，列高至少 60 px。隱藏某系列後其餘長條會往上補位。
+
+## 堆疊與配色
+
+[情緒欄位](/docs/plugins/standard#情緒欄位)可透過 `emotionEncoding()` 讀入。在 `stacked` 模式使用 `topic` 色票時，`topicEmotionColors` 依 `category` 順序取色。每組需指定 `neutral`、`positive`、`negative` 三個六位十六進位色碼，名稱旁的色點採正面色。
+
+使用 `keyword` 時，[熱詞堆疊圖](/playground/s03)依關鍵字類別配色。`beta` 提供[單條](/playground/b01)、[堆疊](/playground/b02)和[分組](/playground/b03)三種呈現方式。分組時同一列並排三種情緒，隱藏某種情緒時保留它的位置。
+
+## 長標籤與容器高度
+
+以下函式都從 `@bpcharts/plugin-choose` 匯入。寬度以 px 計算，資料或容器寬度改變時要重新計算。
+
+| 用途 | 取得所需高度 |
+|---|---|
+| 單條、堆疊 | `topicBarRows(width, layout, stacked, rows).height`。每列傳 `{ title, values }`，只放可見區段的數值。 |
+| 分組、比例 | `itemLabels: 'wrap'` 搭配 `groupedItemRows(width, titles, minimum).height`。`minimum` 是原本的單列高度。 |
+| `betaLayout: 'compare'` | `betaBarRows(width, titles, grouped).height`。建議寬度至少 280 px，分組圖傳 `true`。 |
+
+## Plugin 參數
+
+| 參數 | 型別 | 預設值 | 說明 |
+| --- | --- | --- | --- |
+| `mode` | `'bar' \| 'stacked' \| 'grouped' \| 'rate' \| 'reaction' \| 'percent'` | `'bar'` | 單條、情緒堆疊、分組、比例、社群反應或留言占比。 |
+| `palette` | `'topic' \| 'keyword' \| 'beta'` | `'topic'` | `topic` 依類別配色，`keyword` 依關鍵字類別配色，`beta` 使用情緒比較色票。 |
+| `metric` | `'all' \| 'positive' \| 'neutral' \| 'negative'` | `'all'` | 總量或單一情緒。 |
+| `order` | `'input' \| 'asc' \| 'desc'` | `'input'` | 原始順序或依數值排序。 |
+| `sortBy` | `string` | `''` | 依指定系列排序。未指定或找不到時採用該列合計。 |
+| `hidden` | `string[]` | `[]` | 隱藏的主題或情緒鍵。 |
+| `barHeight` | `number` | `10` | 長條高度，單位為 px。 |
+| `barHoverScale` | `number` | `1` | 滑入時的粗細倍率，至少為 1。設為 1.4 時增厚四成。 |
+| `barMarkerColors` | `boolean` | `false` | 僅單條 bar 模式。讓名稱旁的色點跟隨長條指定的顏色，未指定時沿用原色票。 |
+| `emotionNames` | `EmotionNames` | `defaultEmotionNames` | 對應 `value.fold` 項目的名稱。見[情緒欄位](/docs/plugins/standard#情緒欄位)。 |
+| `topicEmotionColors` | `{ neutral: string; positive: string; negative: string }[]` | `[]` | 僅 stacked 的 topic 色票。依原主題索引指定中立、正面、負面三種 #RRGGBB 顏色。未指定的主題沿用預設色票。 |
+| `topicLayout` | `'auto' \| 'desktop' \| 'mobile'` | `'auto'` | 僅 topic 的 bar、stacked。auto 單行截字，desktop 和 mobile 依主題名稱與數值換行並調整列高。 |
+| `betaLayout` | `'auto' \| 'compare'` | `'auto'` | 使用 `beta` 色票時，`compare` 會依欄寬換行並配置刻度。隱藏所有系列後仍保留座標軸。 |
+| `itemLabels` | `'auto' \| 'wrap'` | `'auto'` | 僅 grouped、rate 的 topic 色票。auto 維持單行截字，wrap 依欄寬換行並延伸命中區。 |
+| `groupedLayout` | `'auto' \| 'top'` | `'auto'` | 僅 grouped、rate 的 topic 色票。top 由上方依序補位，全部隱藏時仍保留項目列。auto 維持置中。 |
+| `groupedScale` | `'visible' \| 'all'` | `'visible'` | 僅 grouped 主題分組。visible 依可見主題決定最大值，all 讓隱藏主題仍參與計算。 |
+| `datasetIndex` | `number` | `0` | 指定資料集，從 0 起算。 |
+| `graphicRenderer` | `'svg' \| 'canvas'` | `'canvas'` | 選擇資料圖形的繪製方式。文字層使用 SVG。 |
+| `styles` | `object` | [共用設定](/docs/plugins/choose#共用參數) | 設定過渡時間等共用樣式。 |
+| `emptyText` | `string` | `'沒有搜尋結果。'` | 沒有可繪製的資料時顯示的文字。 |
+
+## Layer 參數
+
+每層都可設定 `opacity`（`number`，預設 `1`，範圍 0 到 1）。[切換圖層](/docs/plugins/choose#圖層顯示機制)
+
+| Layer | 繪製方式 | 用途 |
+| --- | --- | --- |
+| `Reference` | SVG、Canvas | 參考線 |
+| `Track` | SVG、Canvas | 背景軌道 |
+| `Bar` | SVG、Canvas | 數值長條 |
+| `StackedBar` | SVG、Canvas | 堆疊區段 |
+| `GroupedBar` | SVG、Canvas | 分組長條 |
+| `PercentBar` | SVG、Canvas | 比例長條 |
+| `ReactionBar` | SVG、Canvas | 反應數量長條 |
+| `RowLabel` | SVG | 列名與標記 |
+| `Value` | SVG | 數值文字 |
+| `SegmentLabel` | SVG | 區段數值 |
+| `RowAxis` | SVG | 項目軸 |
+| `ValueAxis` | SVG | 數值軸與刻度 |
+| `ReactionIcon` | SVG | 反應圖示 |
+
+## TypeScript 型別
+
+`ComparisonPlotPluginParams` 定義完整的 Plugin 參數，`ComparisonPlotAllLayerParams` 依 Layer 名稱列出各層的參數。建立圖表時只需傳入要覆寫的設定。
+
+```ts
+import type { ComparisonPlotPluginParams, ComparisonPlotAllLayerParams } from '@bpcharts/plugin-choose'
+```
+
+## 相關連結
+
+[RankPanelPlot](/docs/plugins/rank-panel-plot) · [SharePlot](/docs/plugins/share-plot) · [ChooseTooltip](/docs/plugins/choose-tooltip) · [Plugin 總覽](/docs/plugins/choose)

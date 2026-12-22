@@ -47,8 +47,18 @@ try {
     await page.setViewportSize({ width: 1280, height: 860 })
     console.log('Verified', url)
   }
-  await page.goto(site + '/playground/c02?theme=choose')
+  // 舊書籤仍可開啟範例，主題與亮暗參數不再覆寫 choose。
+  const assertNoThemeControls = async () => {
+    assert.equal(await page.getByRole('button', { name: /圖表主題|^亮色$|^暗色$/ }).count(), 0)
+    assert.equal(await page.getByRole('group', { name: /系列色|圖表背景/ }).count(), 0)
+    assert.equal(await page.getByRole('tab', { name: 'Theme', exact: true }).count(), 0)
+  }
+  await page.goto(site + '/playground/c02?theme=pulsar&mode=dark')
   await page.locator('table button').filter({ hasText: /^46$/ }).first().click()
+  await assertNoThemeControls()
+  const theme = await page.evaluate(() => window.__orbchartsPlaygroundChart.getTheme())
+  assert.equal(theme.colorScheme, 'light')
+  assert.equal(theme.colors.light.data[0], '#DE6868')
   const input = page.locator('td input').first()
   await input.fill('251')
   await input.press('Enter')
@@ -56,8 +66,16 @@ try {
   await page.getByText('251', { exact:true }).first().waitFor()
   await page.getByText('Source Code', { exact:true }).first().click()
   await page.waitForFunction(() => document.body.innerText.includes('choose') && document.body.innerText.includes('251'))
+  await page.getByRole('tab', { name: '說明' }).click()
+  const snippet = await page.locator('[role=tabpanel] pre code').innerText()
+  assert.match(snippet, /import \{ choose \} from '@bpcharts\/theme-choose'/)
+  assert.match(snippet, /theme: choose,/)
   // 官網首頁：只有繁中、logo 連回首頁
-  await page.goto(site + '/demo')
+  await page.goto(site + '/demo?theme=pulsar&mode=dark')
+  await page.locator('#module-plugin-choose svg.orbcharts-root-svg').first().waitFor()
+  await assertNoThemeControls()
+  const links = await page.locator('#module-plugin-choose a').evaluateAll(items => items.map(a => a.href))
+  assert.ok(links.length && links.every(href => !new URL(href).search))
   await page.getByRole('link', { name: 'BPCharts 首頁' }).click()
   await page.waitForURL((url) => url.pathname.replace(/\/$/, '') === (process.env.BPCHARTS_BASE_PATH || ''))
   await page.getByRole('heading', { name: 'BPCharts', level: 1 }).waitFor()

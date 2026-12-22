@@ -19,9 +19,6 @@ import {
   type TreePath,
 } from '@/lib/playground/object-utils'
 import type { ExampleData, ExampleSpec } from '@/lib/examples/types'
-import { usePalette } from '@/components/examples/usePalette'
-import { PaletteControls } from '@/components/examples/DemoThemes'
-import { DemoThemeContext } from '@/components/examples/DemoThemeContext'
 import { ExampleSwitcher } from './ExampleSwitcher'
 import {
   PanelTabs,
@@ -36,17 +33,15 @@ const MAX_RATIO = 0.5
 
 /**
  * 範例設定檔與結構化編輯 patch 合併成的設定樹，供面板以底色標示非預設的欄位。
- * 範例目前不自訂主題，Theme 只標示使用者編輯過的欄位。
  */
 function buildMarks(spec: ExampleSpec, patches: CodegenPatches): PlaygroundMarks {
   return {
     encoding: deepMergePatch(spec.chart.encoding ?? {}, patches.encoding ?? {}),
-    theme: patches.theme ?? {},
     params: spec.chart.plugins.map((plugin, i) => deepMergePatch(plugin.params ?? {}, patches.params?.[i] ?? {})),
   }
 }
 
-/** 自圖表實例讀回 Encoding/Theme/各 Plugin Params（含所有函式庫預設值） */
+/** 自圖表實例讀回 Encoding/各 Plugin Params（含所有函式庫預設值） */
 function buildReadback(result: SandboxResult, marks: PlaygroundMarks | null): PlaygroundReadback | null {
   if (!result.chart) return null
   const counts: Record<string, number> = {}
@@ -67,7 +62,6 @@ function buildReadback(result: SandboxResult, marks: PlaygroundMarks | null): Pl
   })
   return {
     encoding: result.chart.getEncoding(),
-    theme: result.chart.getTheme(),
     params,
     marks,
   }
@@ -78,15 +72,12 @@ function buildReadback(result: SandboxResult, marks: PlaygroundMarks | null): Pl
  * 狀態模型見 docs-ai/demo-playground-plan.md §6.1：
  * - 設定檔（spec）為還原基準
  * - 表格編輯 → setData + codegen 重產程式碼
- * - 程式碼執行 → 沙盒重建圖表 → 自實例讀回 encoding/theme/params 刷新面板
+ * - 程式碼執行 → 沙盒重建圖表 → 自實例讀回 encoding/params 刷新面板
  */
 export function PlaygroundShell({ exampleId }: { exampleId: string }) {
   const t = useTranslations('Playground')
   const tDemo = useTranslations('Demo')
 
-  const { palette, mode, theme } = usePalette()
-  const expression = mode === 'light' ? palette.id : `{ ...${palette.id}, colorScheme: 'dark' }`
-  const selection = useRef(expression)
   const spec = useMemo(() => getExampleById(exampleId) ?? defaultExample, [exampleId])
   const exampleTitle = tDemo(`Examples.${spec.titleKey}`)
 
@@ -101,7 +92,7 @@ export function PlaygroundShell({ exampleId }: { exampleId: string }) {
   const mainRef = useRef<HTMLDivElement | null>(null)
   const chartElRef = useRef<HTMLDivElement | null>(null)
   const resultRef = useRef<SandboxResult | null>(null)
-  // 結構化編輯（Encoding/Theme/Params）累積的 patch — 同步到程式碼用；還原/切換範例時清空
+  // 結構化編輯（Encoding/Params）累積的 patch — 同步到程式碼用；還原/切換範例時清空
   const patchesRef = useRef<CodegenPatches>({})
   // 目前程式碼內容（即時同步，供下方判斷是否已被手動編輯，不觸發 re-render）
   const codeRef = useRef('')
@@ -148,7 +139,7 @@ export function PlaygroundShell({ exampleId }: { exampleId: string }) {
   // 範例切換（含初次載入）：以設定檔重建全部狀態
   useEffect(() => {
     patchesRef.current = {}
-    const initialCode = generateExampleCode(spec, { mode: 'playground', themeExpression: selection.current })
+    const initialCode = generateExampleCode(spec, { mode: 'playground' })
     codeRef.current = initialCode
     lastGeneratedCodeRef.current = initialCode
     setCode(initialCode)
@@ -185,7 +176,7 @@ export function PlaygroundShell({ exampleId }: { exampleId: string }) {
       }
 
       const newCode = generateExampleCode(spec, {
-        mode: 'playground', themeExpression: selection.current,
+        mode: 'playground',
         data: newData,
         patches: patchesRef.current,
       })
@@ -197,10 +188,10 @@ export function PlaygroundShell({ exampleId }: { exampleId: string }) {
   )
 
   /**
-   * 樹編輯器（Encoding/Theme/Params）：
+   * 樹編輯器（Encoding/Params）：
    * 即時套用到圖表 → 自實例讀回刷新面板 → patch 同步到程式碼。
    * 若 Source Code 已被手動編輯過，改為在現有程式碼後方追加對應的
-   * updateEncoding/updateTheme/updateParams 呼叫，避免整段覆寫蓋掉手動編輯內容，
+   * updateEncoding/updateParams 呼叫，避免整段覆寫蓋掉手動編輯內容，
    * 同時確保之後按 Run／Re-render 不會遺漏這次修改。
    */
   const handleTreeEdit = useCallback(
@@ -219,14 +210,6 @@ export function PlaygroundShell({ exampleId }: { exampleId: string }) {
           result.chart.updateEncoding(patch as never)
           patches.encoding = deepMergePatch(patches.encoding ?? {}, patch)
           appendStatement = `chart.updateEncoding(${serializeValue(patch, 0)})`
-        } else if (section === 'theme') {
-          const patch = buildPatchAtPath(result.chart.getTheme(), path, value) as Record<
-            string,
-            unknown
-          >
-          result.chart.updateTheme(patch as never)
-          patches.theme = deepMergePatch(patches.theme ?? {}, patch)
-          appendStatement = `chart.updateTheme(${serializeValue(patch, 0)})`
         } else {
           const plugin = result.plugins[pluginIndex]
           if (!plugin) return
@@ -261,7 +244,7 @@ export function PlaygroundShell({ exampleId }: { exampleId: string }) {
       }
 
       const newCode = generateExampleCode(spec, {
-        mode: 'playground', themeExpression: selection.current,
+        mode: 'playground',
         data,
         patches: patchesRef.current,
       })
@@ -272,27 +255,10 @@ export function PlaygroundShell({ exampleId }: { exampleId: string }) {
     [spec, data]
   )
 
-  useEffect(() => {
-    if (selection.current === expression) return
-    selection.current = expression
-    const result = resultRef.current
-    if (!result?.chart) return
-    result.chart.forceReplaceTheme(theme)
-    delete patchesRef.current.theme
-    const edited = codeRef.current !== lastGeneratedCodeRef.current
-    setReadback(buildReadback(result, edited ? null : buildMarks(spec, patchesRef.current)))
-    const next = edited
-      ? codeRef.current.trimEnd() + '\nchart.forceReplaceTheme(' + expression + ')\n'
-      : generateExampleCode(spec, { mode: 'playground', themeExpression: expression, data, patches: patchesRef.current })
-    if (!edited) lastGeneratedCodeRef.current = next
-    codeRef.current = next
-    setCode(next)
-  }, [expression, theme, spec, data])
-
   /** 還原範例：回到設定檔初始狀態 */
   const handleReset = useCallback(() => {
     patchesRef.current = {}
-    const initialCode = generateExampleCode(spec, { mode: 'playground', themeExpression: selection.current })
+    const initialCode = generateExampleCode(spec, { mode: 'playground' })
     codeRef.current = initialCode
     lastGeneratedCodeRef.current = initialCode
     setCode(initialCode)
@@ -355,8 +321,7 @@ export function PlaygroundShell({ exampleId }: { exampleId: string }) {
       <div className="shrink-0 border-b bg-background">
         <div className="mx-auto flex w-full max-w-site flex-col gap-2 px-4 py-2 md:px-6 lg:h-14 lg:flex-row lg:items-center lg:py-0">
           <div className="flex min-w-0 items-center gap-2">
-            <DemoThemeContext.Provider value={theme}><ExampleSwitcher currentId={spec.id} currentTitle={exampleTitle} /></DemoThemeContext.Provider>
-            <PaletteControls compactOnMobile />
+            <ExampleSwitcher currentId={spec.id} currentTitle={exampleTitle} />
           </div>
           <div className="flex shrink-0 items-center gap-2 lg:ml-auto">
             <Button variant="outline" size="sm" onClick={handleReset}>
@@ -416,7 +381,7 @@ export function PlaygroundShell({ exampleId }: { exampleId: string }) {
           className="min-h-0 min-w-0 flex-1 bg-background"
         >
           {/* relative：OrbCharts 的 SVG 為 position:absolute，容器必須是 positioned ancestor */}
-          <div style={{ backgroundColor: theme.colors[mode].background }} ref={chartElRef} className="relative h-[60dvh] w-full lg:h-full" />
+          <div ref={chartElRef} className="relative h-[60dvh] w-full bg-white lg:h-full" />
         </section>
       </div>
 

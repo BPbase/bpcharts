@@ -1,0 +1,146 @@
+---
+title: RadialRelationPlot
+description: 用節點和連線觀察哪些項目經常一起出現。若已有每個項目的評分，也可以用雷達圖比較多組表現。
+nav:
+  group: Plugins
+  order: 9
+charts:
+  - s04
+  - h01
+  - c10
+related:
+  - /docs/plugins/dot-matrix-plot
+  - /docs/plugins/rank-bubble-plot
+---
+
+# RadialRelationPlot
+
+用節點和連線觀察哪些項目經常一起出現。若已有每個項目的評分，也可以用雷達圖比較多組表現。
+
+## 使用欄位
+
+| 欄位 | 使用方式 |
+| --- | --- |
+| `id` | 節點的穩定識別碼，連線可直接引用。 |
+| `name` | 節點或雷達項目的顯示名稱。 |
+| `category` | 節點類別。雷達圖中代表比較對象。 |
+| `source`、`target` | 連線兩端的節點識別碼或名稱。同名時建議使用 `id`。 |
+| `value` | 節點數量、兩個節點的共現次數，或雷達圖上的 0 到 100 分數。 |
+| `series` | 雷達圖中識別同一項目的鍵。 |
+
+[Series](/docs/data-formats/series) · [Graph](/docs/data-formats/graph) · [Encoding](/docs/api/encoding)
+
+## 支援的圖表
+
+- [軌道圖](/playground/s04)、[直列弧線圖](/choose/w01) 和[關聯網絡](/playground/h01) 讀取 Graph。
+- [雷達圖](/playground/c10) 讀取 Series，可與 DotMatrixPlot 的關聯矩陣共用資料。
+
+## 快速開始
+
+先準備有寬高的容器，例如 `<div id="chart" style="height: 420px"></div>`。
+
+```ts
+import { OrbCharts } from '@orbcharts/core'
+import { choose } from '@bpcharts/theme-choose'
+import { RadialRelationPlot } from '@bpcharts/plugin-choose'
+
+const data = [
+  { id: 'a', name: '相機', category: 'keyword', value: 80 },
+  { id: 'b', name: '鏡頭', category: 'keyword', value: 50 },
+  { id: 'c', name: '腳架', category: 'keyword', value: 30 },
+  { id: 'ab', source: 'a', target: 'b', value: 40 },
+  { id: 'ac', source: 'a', target: 'c', value: 20 },
+]
+const plot = new RadialRelationPlot({ center: '攝影器材', total: 120 })
+const chart = new OrbCharts(document.querySelector('#chart')!, {
+  theme: choose, data, plugins: [plot],
+})
+```
+
+## 共現比例
+
+上例有 40 筆紀錄同時包含相機與鏡頭。以相機為分母是 40 ÷ 80 = 50%，以鏡頭為分母是 40 ÷ 50 = 80%。若只有一條連線，兩個方向共用該次數。有雙向連線時，分別使用各自的值。
+
+在 `orbit` 中滑入節點會強調它與相連的節點。關閉 `showRelationPercent` 可隱藏雙向百分比，連線與事件資料仍保留。
+
+## 直列與網絡
+
+```ts
+plot.updateParams({ mode: 'linear', category: 'keyword', total: 120 })
+```
+
+`linear` 依數量顯示最多十筆。右側比例為各節點的 `value / total`。同一筆紀錄可能包含多個節點，請用實際紀錄總數當分母。`total: 0` 顯示「—」。
+
+弧線比例以來源節點的自連線為分母，沒有自連線時用節點的 `value`。比例達 25%、50%、75% 時，線寬依序為 1、5、10 px。
+
+`networkLayout: 'linked'` 依類別排序，清單先排右欄。兩點的共現次數超過在前節點數量的四分之一且該節點數量為正時才畫弧線。可透過 `encoding.color.assign` 自訂顏色。
+
+## 雷達圖
+
+使用與[關聯矩陣](/docs/plugins/dot-matrix-plot#關聯矩陣)相同的長表。以下每個 `series` 形成一支雷達軸，`category` 決定比較的年度。
+
+```ts
+chart.setData([
+  { series: 'speed', name: '速度', category: '2025', value: 70 },
+  { series: 'quality', name: '品質', category: '2025', value: 85 },
+  { series: 'cost', name: '價格', category: '2025', value: 55 },
+  { series: 'speed', name: '速度', category: '2026', value: 82 },
+  { series: 'quality', name: '品質', category: '2026', value: 76 },
+  { series: 'cost', name: '價格', category: '2026', value: 69 },
+])
+plot.updateParams({ mode: 'radar', radarTopicOrder: ['2026', '2025'] })
+```
+
+同分時排序較前的系列優先顯示大圓點。隱藏系列不會重排顏色。長名稱可用 `itemLabels: 'wrap'`，`radarItemRows(width, stacked, titles).height` 回傳清單高度。手機單欄排列時，圖高可先以 421 px 加上每項 40 px 估算。
+
+## Plugin 參數
+
+| 參數 | 型別 | 預設值 | 說明 |
+| --- | --- | --- | --- |
+| `mode` | `'orbit' \| 'linear' \| 'radar' \| 'network'` | `'orbit'` | `orbit` 畫同心軌道、`linear` 畫直列弧線、`network` 畫網絡、`radar` 畫雷達圖。 |
+| `center` | `string \| 'auto'` | `'auto'` | `network` 自動選排序後第一個節點，其餘模式可自行指定標題。 |
+| `category` | `string` | `'all'` | 關鍵字類別，all 為綜合。 |
+| `total` | `number \| 'auto'` | `'auto'` | `auto` 加總所有節點。設為 0 時直列圖隱藏占比，網絡圖以中心詞計算關聯。 |
+| `sizeScaleType` | `'area' \| 'radius'` | `'area'` | 在軌道與直列圖中用面積或半徑表示數量。 |
+| `showRelationPercent` | `boolean` | `true` | 綜合圖滑入時在上下方顯示關聯則數與雙向百分比。 |
+| `networkLayout` | `'auto' \| 'linked'` | `'auto'` | 僅 network 模式。linked 套用指定色、繪出共現超過四分之一的弧線並由右欄開始排列清單。 |
+| `hidden` | `string[]` | `[]` | 隱藏的主題。 |
+| `radarTopicOrder` | `string[]` | `[]` | 僅 radar 模式。指定主題繪製、配色和同分優先順序。預設空陣列，沿用主題（category）的資料順序。重複和不存在的名稱會略過，未指定的主題依資料順序接在後面。 |
+| `radarItemLabel` | `'auto' \| 'rank'` | `'auto'` | 僅 radar 模式。外圈與清單的無障礙標籤。auto 沿用名稱與數值，rank 讀出編號和完整項目名稱。 |
+| `radarColors` | `string[]` | `[]` | 僅 radar 模式。雷達圖區塊和圓點，依所有主題的原始順序指定 #RRGGBB 色票，未指定的主題沿用內建配色。 |
+| `itemLayout` | `'auto' \| 'stacked'` | `'auto'` | radar 的項目排版。auto 依圖寬配置，stacked 在雷達圖下依編號單欄排列。 |
+| `itemLabels` | `'auto' \| 'wrap'` | `'auto'` | 僅 radar 的項目清單。auto 維持單行截字，wrap 依欄寬換行並延伸命中區。 |
+| `datasetIndex` | `number` | `0` | 指定資料集，從 0 起算。 |
+| `graphicRenderer` | `'svg' \| 'canvas'` | `'canvas'` | 選擇資料圖形的繪製方式。文字層使用 SVG。 |
+| `styles` | `object` | [共用設定](/docs/plugins/choose#共用參數) | 設定過渡時間等共用樣式。 |
+| `emptyText` | `string` | `'沒有搜尋結果。'` | 沒有可繪製的資料時顯示的文字。 |
+
+## Layer 參數
+
+每層都可設定 `opacity`（`number`，預設 `1`，範圍 0 到 1）。[切換圖層](/docs/plugins/choose#圖層顯示機制)
+
+| Layer | 繪製方式 | 用途 |
+| --- | --- | --- |
+| `Orbit` | SVG、Canvas | 同心圓與色帶 |
+| `Spoke` | SVG、Canvas | 放射軸 |
+| `Center` | SVG、Canvas | 中心標記 |
+| `Edge` | SVG、Canvas | 節點連線 |
+| `ArcLink` | SVG、Canvas | 弧形連線 |
+| `Glow` | SVG、Canvas | 強調光暈 |
+| `Node` | SVG、Canvas | 節點與資料點 |
+| `LinearNode` | SVG、Canvas | 直列節點 |
+| `Index` | SVG | 項目編號 |
+| `RelationLabel` | SVG | 關聯數值與標籤 |
+| `SideList` | SVG | 項目清單 |
+
+## TypeScript 型別
+
+`RadialRelationPlotPluginParams` 定義完整的 Plugin 參數，`RadialRelationPlotAllLayerParams` 依 Layer 名稱列出各層的參數。建立圖表時只需傳入要覆寫的設定。
+
+```ts
+import type { RadialRelationPlotPluginParams, RadialRelationPlotAllLayerParams } from '@bpcharts/plugin-choose'
+```
+
+## 相關連結
+
+[DotMatrixPlot](/docs/plugins/dot-matrix-plot) · [RankBubblePlot](/docs/plugins/rank-bubble-plot) · [Plugin 總覽](/docs/plugins/choose)

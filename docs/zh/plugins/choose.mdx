@@ -1,94 +1,85 @@
 ---
-title: 蛛思排行榜與評價分析
-description: 用四個獨立 Plugin 繪製兩種熱詞排行榜、兩種議題排行榜與三環兩榜。
+title: Plugin 總覽
+description: 依照想回答的問題選擇圖表，再視需要搭配圖例、提示框或時間滑桿。
 nav:
   group: Plugins
-  order: 24
-charts:
-  - keyword-classic
-  - keyword-bubble
-  - topic-classic
-  - topic-weighted
-  - progress
-  - rank-panel
+  order: 0
 related:
-  - /docs/data-formats/series
   - /docs/plugins/standard
+  - /docs/plugins/comparison-plot
 ---
 
-# 蛛思排行榜與評價分析
+# Plugin 總覽
 
-[熱詞固定版](/choose/keyword-classic) · [熱詞資料版](/choose/keyword-bubble) · [議題名次版](/choose/topic-classic) · [議題資料版](/choose/topic-weighted) · [文章占比環](/choose/progress) · [詞彙排行面板](/choose/rank-panel) · [完整評價分析](/choose/evaluation)
+依照想回答的問題選擇圖表，再視需要搭配圖例、提示框或時間滑桿。
 
-工作區套件 `@bpcharts/plugin-choose` 使用同一份 npm core。容器需有可用寬高。資料圖層支援 Canvas 和 SVG，標籤、波紋與「更多」以 SVG 繪製。每個建構子附有 `manifest`、完整參數驗證和預設值。遊樂場的欄位提示取自 TypeScript 宣告。
+從 `@bpcharts/plugin-choose` 匯入需要的 Plugin，放進 `OrbCharts` 的 `plugins` 陣列。每個圖表頁都有可直接執行的範例。第一次使用請先完成[安裝](/docs/getting-started/installation)。
+
+## 圖表 Plugin
+
+| Plugin | 適用情境 |
+| --- | --- |
+| [ComparisonPlot](/docs/plugins/comparison-plot) | 用長條比較各項數量、組成或百分比。 |
+| [TrendPlot](/docs/plugins/trend-plot) | 以時間為橫軸追蹤數值變化。 |
+| [SharePlot](/docs/plugins/share-plot) | 用圓環或矩形面積比較各項占整體的比例。 |
+| [ProgressPlot](/docs/plugins/progress-plot) | 用單一圓環顯示已用額度，或顯示某種情緒占全部回饋的比例。 |
+| [RankBubblePlot](/docs/plugins/rank-bubble-plot) | 用泡泡排列名次或比較數量。 |
+| [RankBadgePlot](/docs/plugins/rank-badge-plot) | 把同一組的多個詞排在一枚徽章裡，以徽章大小表示排名或數值。 |
+| [RankPanelPlot](/docs/plugins/rank-panel-plot) | 把名稱、數量和占比排成可展開的清單。 |
+| [DotMatrixPlot](/docs/plugins/dot-matrix-plot) | 以圓點大小呈現兩個維度交叉後的數值，適合找出某天最忙的來源或各項目的最高分。 |
+| [RadialRelationPlot](/docs/plugins/radial-relation-plot) | 用節點和連線觀察哪些項目經常一起出現。 |
+
+**怎麼選擇相近的圖表？**
+
+- 想看 640 次使用量占 1,000 次額度多少，用 [ProgressPlot](/docs/plugins/progress-plot)。要看哪些來源共同組成這 640 次，用 [SharePlot](/docs/plugins/share-plot)。
+- 想知道某一天哪個門市最忙，用 [DotMatrixPlot](/docs/plugins/dot-matrix-plot)。想比較各門市整月的變化，用 [TrendPlot](/docs/plugins/trend-plot)。
+- 每個項目只有一個名稱，可使用 [RankBubblePlot](/docs/plugins/rank-bubble-plot)。要把同組的多個詞一起展示，用 [RankBadgePlot](/docs/plugins/rank-badge-plot)。
+
+## 控制元件
+
+| Plugin | 適用情境 |
+| --- | --- |
+| [ChooseTooltip](/docs/plugins/choose-tooltip) | 指標移到圖形上時顯示名稱與數值。 |
+| [StackedLegend](/docs/plugins/stacked-legend) | 在圖表右上方垂直列出色塊與文字，適合說明堆疊區段的意義。 |
+| [ChooseLegend](/docs/plugins/choose-legend) | 讓讀者用滑鼠或鍵盤切換可見的系列。 |
+| [TimeWindow](/docs/plugins/time-window) | 用滑桿圈選時間範圍，讓讀者放大一段趨勢時仍能看見全期變化。 |
+
+## 共用參數
+
+下列參數適用於九個繪圖 Plugin。控制元件使用 SVG，各自提供定位或互動參數。
+
+| 參數 | 型別 | 預設值 | 說明 |
+|---|---|---|---|
+| `graphicRenderer` | `'canvas' \| 'svg'` | `'canvas'` | 選擇資料圖形的繪製方式。文字與輔助層仍以 SVG 顯示。 |
+| `datasetIndex` | `number` | `0` | 選擇資料集，從 0 起算。 |
+| `emptyText` | `string` | `'沒有搜尋結果。'` | 沒有有效資料時的提示。 |
+| `styles.transitionDuration` | `number` | `300` | 過渡時間（毫秒）。設為 0 可直接顯示更新結果。 |
+| `styles.unhighlightedOpacity` | `number` | `1` | 目前僅接受 `1`，未強調的項目保持原本的不透明度。 |
+| `styles.highlightTarget` | `'none'` | `'none'` | 由個別圖表處理強調效果。 |
+
+## 圖層顯示機制
+
+Plugin 決定資料怎麼排列，Layer 負責畫出各部分。例如 `TrendPlot` 用 `Line` 畫線、`Area` 畫線下方的面積。若未指定 Layer，會啟用預設圖層。若在建構時列出 Layer，就只啟用列出的圖層。啟用後是否有內容取決於模式和資料。
 
 ```ts
-import { OrbCharts } from '@orbcharts/core'
-import { choose } from '@bpcharts/theme-choose'
-import { RankBubblePlot, keywordClassic, keywordBubble } from '@bpcharts/plugin-choose'
+import { TrendPlot } from '@bpcharts/plugin-choose'
 
-const plot = new RankBubblePlot({ ...keywordClassic, graphicRenderer: 'svg' })
-const chart = new OrbCharts(el, {
-  theme: choose,
-  data: [
-    { id: 'a', name: '旅行', category: 'location', value: 100 },
-    { id: 'b', name: '美食', category: 'keyword', value: 25 }
-  ],
-  plugins: [plot]
-})
-const sub = chart.context.event$.subscribe(e => {
-  if (e.eventName === 'click') console.log(e.target, e.data)
-})
-plot.updateParams(keywordBubble)
-// 卸載時呼叫 sub.unsubscribe() 和 chart.destroy()
+const plot = new TrendPlot({ mode: 'topic' })
+plot.hide('Area')
+plot.show('Area')
+plot.updateParams({ Area: { opacity: 0.4 } })
 ```
+
+`showOnly(['Line', 'TimeAxis', 'ValueAxis'])` 可只保留折線與雙軸，`showAll()` 恢復全部圖層。每個建構子的 `manifest.defaults`、`manifest.hints` 與 `manifest.layers` 可供程式查詢預設值、型別提示與繪製方式。
 
 ## 熱詞排行榜 RankBubblePlot
 
-每列給唯一且穩定的 id。用同一 series 保存輸入順序，category 為熱詞類別。顯示竄升倍數時以 `encoding.value.from` 指向倍數欄位，並將 metric 設為 growth，數字取整數倍。
-
-兩種版面都可用 `unit` 指定數字後的文字，包含需要的空格。例如 `unit: '篇'` 會顯示「120篇」。滑入數字、無障礙標籤及事件 `displayValue` 共用這個格式，`metric` 決定數值的方式與原始 `value` 不變。設定 `unit: ''` 或省略時沿用原有的「 則」、「 倍」、「 次」。
-
-- keywordClassic 使用 fixed 和 classic。radiusBands、mobileRadiusBands 各列設定 radius、count、showLabel。desktop 容量 75，mobile 容量 21。device 預設 auto，依視窗 767px 切換。slots 使用以中心為原點的 x、y、radius。缺位由 startDeg、space 及相鄰圓推算。minFontSize 和 bubbleFontAdjustRate 控制文字。
-- keywordBubble 使用逐幀 D3 力導向。可用滑鼠拖曳，放開後重新排列。sizeScaleType 預設 area，依面積對應數值。改為 radius 時依半徑對應數值，groupBy 選 none 或 series。滑入不重啟模擬、不放大本體。詞名上移後顯示則數或倍數，移出後還原。預設同色波紋在 600 毫秒內擴張到 1.8 倍並淡出一次。haloScale、haloDuration、haloStops 可調整倍率、毫秒數及由內到外的透明度。波紋不接收事件。圖層有 Bubble、Ripple、Word、Count。
+[固定排名](/choose/keyword-classic) · [依數值縮放](/choose/keyword-bubble) · [泡泡圖參數](/docs/plugins/rank-bubble-plot#plugin-參數)
 
 ## 議題排行榜 RankBadgePlot
 
-兩版都沿用蛛思 200 毫秒的懸停動畫。底色立即變為不透明，圖形和詞彙先在 160 毫秒內放大至 1.13 倍，再於 40 毫秒內回到 1.1 倍。兩段各套用 CSS ease，移出立即還原。
-
-同一 `series` 的多列合併為一個徽章：`series` 為議題，每列 `name` 為一個熱詞，依列序排列，`value` 為議題則數。沒有 `series` 的列各自成為徽章，`name` 以空白分隔詞彙。畫面至多顯示五行，事件保留全部詞彙。圖層有 Badge、WordStack、Count。
-
-- topicClassic 的 scaleBy 是 rank，預設五筆大小為 190、150、130、115、95。不同筆數會在五個錨點間插值。
-- topicWeighted 的 scaleBy 是 value。sizeScaleType 選 radius 時線性插值邊長，選 area 時線性插值邊長平方再開根號。兩端以 minSize、maxSize 指定。單筆和正值全相同時使用最大端，多筆全零採最小端。負數和無效數值略過。
-- minFill、maxFill 各有 color、opacity。需要垂直漸層時，兩端各給同樣數量的 stops 色碼。unit 指定則數單位。badgeLayout 可先取得折行後的預估高度。
+[依名次排列](/choose/topic-classic) · [依數值排列](/choose/topic-weighted) · [徽章參數](/docs/plugins/rank-badge-plot#plugin-參數)
 
 ## 評價分析
 
-ProgressPlot 以 `value.fold` 讀取同一列的三種情緒，`emotion` 選擇要顯示的情緒。total 為分母，`auto` 時以三種情緒合計。usage 模式讀第一筆的 value。設定 emotion、diameter、strokeWidth、title。Track、ProgressArc、CenterLabel、Value 可分別切換。分母為 0 時顯示 0%。滑鼠移過時，環寬和中央圓尺寸固定。
-
-首次顯示從 0% 進場。沿用同一個圖表實例，以 `chart.setData` 更新則數或以 `plot.updateParams` 更新 total，進度環會從畫面當下的弧線位置移到新目標。連續改值可中途轉向，中央百分比同步取整。將 `styles.transitionDuration` 設為 0 或開啟系統的減少動態效果，即直接顯示目標值。
-
-RankPanelPlot 和 evaluationRecipe 都接受 `barHoverScale`。預設為 1，設為 1.4 會在滑入時將詞頻長條加粗四成。
-
-當 `variant` 為 `opinion`，可傳入 `opinionColors` 陣列。每列的觀點、長條、則數與百分比底色依序輪用 `#RRGGBB` 色碼。省略或傳入空陣列時沿用主題兩色。其他模式忽略此設定。
-
-`opinionPercentFormat` 預設為 `fixed`，百分比固定顯示一位小數。選用 `legacy` 時先四捨五入至兩位，達 1% 再截至一位。例如 0.05% 顯示為 0.05%，1.35% 顯示為 1.3%。此選項只影響 `opinion` 的文字，事件保留原比例。
-
-`opinionLayout` 預設為 `auto`，名稱維持單行。設為 `wrap` 時依繪圖區寬度換行，名稱與長條共用整列點擊區。使用 `opinionPanelHeight(width, titles, limit, expanded)` 計算圖高。`titles` 按系列分組，單一系列可傳 `[rows.map(row => row.name)]`。預設 `limit` 為 5、`expanded` 為 `false`。調整寬度、資料或展開狀態後需重新計算。
-
-RankPanelPlot 預設 variant 為 words，以 total 顯示文章則數（`auto` 為各列合計），每列 value 是詞頻。正負榜各自取最大詞頻。maxBarWidth 預設 110，limit 預設 5。More 回傳 expand 或 collapse，宿主將 expanded 更新為對應布林值，依 panelHeight 調整容器。extraction 標示抽取方式。另有 Header、Bar、RowLabel 和 Value。variant 設 keyword 時成為熱詞列表，columnSize 預設 20。
-
-```ts
-import { evaluationRecipe } from '@bpcharts/plugin-choose'
-
-const parts = evaluationRecipe({
-  positive: { count: 42, words: [{ id: 'a', name: '旅行', value: 90 }] },
-  neutral: { count: 35, words: [] },
-  negative: { count: 23, words: [{ id: 'b', name: '美食', value: 15 }] }
-}, { graphicRenderer: 'canvas', extraction: '評價用詞' })
-const instances = parts.map(part => new OrbCharts(containers[part.id], {
-  data: part.data, encoding: part.encoding, theme: choose, plugins: [part.create()]
-}))
-```
-
-父層持有 positiveShare、neutralShare、negativeShare、positiveWords、negativeWords 五個容器。可依每個 part 的 width 和 height 配置尺寸。更新時分別呼叫 chart.setData 和 plot.updateParams，卸載時逐一 destroy。資料、抽取條件和查詢動作由宿主管理。組合範例可一次下載五張子圖的 PNG。
+[占比環](/choose/progress)和[詞彙排行](/choose/rank-panel)可以分開使用，也可以[組合成一個面板](/choose/evaluation)。實作方式見[多圖組合](/docs/plugins/standard#多圖組合)。

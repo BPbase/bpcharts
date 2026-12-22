@@ -1,6 +1,6 @@
 ---
 title: Encoding
-description: 蛛思圖表會讀取的 Encoding 欄位：分組、fold、加總與指定顏色。
+description: BPCharts 圖表會讀取的 Encoding 欄位：分組、fold、加總與指定顏色。
 nav:
   group: API 參考
   order: 1
@@ -11,7 +11,7 @@ related:
 
 # Encoding
 
-Encoding 宣告資料列的哪個欄位對應到 core 的資料維度。建立圖表時以 `encoding` 傳入，之後可用 `chart.updateEncoding()` 調整。以下列出蛛思圖表會讀取的部分，完整定義見 [OrbCharts 文件](https://bpbase.github.io/orbcharts/docs)。
+Encoding 宣告資料列的哪個欄位對應到 core 的資料維度。建立圖表時以 `encoding` 傳入，之後可用 `chart.updateEncoding()` 調整。以下列出BPCharts 圖表會讀取的部分，完整定義見 [OrbCharts 的 Encoding API](https://orbcharts.org/zh/docs/api/encoding)。
 
 | 欄位 | 常見用法 |
 |---|---|
@@ -55,4 +55,4 @@ const color = {
 }
 ```
 
-鍵為 series、category 或 dataset 的值，值為 `#RRGGBB` 或色票索引。fold 展開後的資料，若原 series 指定了 `#RRGGBB` 色碼，Plugin 會沿用該色碼；指定色票索引時，鍵仍須使用展開後的名稱。`chooseEncoding()` 可依蛛思的預設組合產生這段設定，見 [主題](/docs/api/theme)。
+鍵為 series、category 或 dataset 的值，值為 `#RRGGBB` 或色票索引。fold 展開後的資料，若原 series 指定了 `#RRGGBB` 色碼，Plugin 會沿用該色碼；指定色票索引時，鍵仍須使用展開後的名稱。`chooseEncoding()` 可依 `choose` 的預設配色產生這段設定，見 [主題](/docs/api/theme)。

@@ -1,0 +1,114 @@
+---
+title: ProgressPlot
+description: 用單一圓環顯示已用額度，或顯示某種情緒占全部回饋的比例。
+nav:
+  group: Plugins
+  order: 4
+charts:
+  - progress
+related:
+  - /docs/plugins/share-plot
+  - /docs/plugins/rank-panel-plot
+---
+
+# ProgressPlot
+
+用單一圓環顯示已用額度，或顯示某種情緒占全部回饋的比例。
+
+## 使用欄位
+
+| 欄位 | 使用方式 |
+| --- | --- |
+| `name` | 用量模式的項目名稱。 |
+| `value` | 用量模式取第一筆有效數值作為分子。上限由 `total` 決定。 |
+| `value.fold` | 情緒模式從第一列讀取正面、中立和負面數量。 |
+
+[Series](/docs/data-formats/series) · [Encoding](/docs/api/encoding)
+
+## 支援的圖表
+
+- [用量環](/choose/m01) 以 `usage` 顯示已用量和上限。
+- [情緒占比環](/playground/progress) 以 `sentiment` 顯示指定情緒的整數百分比。
+
+## 快速開始
+
+先準備有寬高的容器，例如 `<div id="chart" style="height: 420px"></div>`。
+
+```ts
+import { OrbCharts } from '@orbcharts/core'
+import { choose } from '@bpcharts/theme-choose'
+import { ProgressPlot, usagePreset } from '@bpcharts/plugin-choose'
+
+const plot = new ProgressPlot({ ...usagePreset, total: 1000 })
+const chart = new OrbCharts(document.querySelector('#chart')!, {
+  theme: choose,
+  data: [{ id: 'quota', name: '本月請求', value: 640 }],
+  plugins: [plot],
+})
+```
+
+## 更新進度
+
+上例顯示已用 640 次，上限 1,000 次。以相同的 `id` 更新用量，或單獨調整分母。圓弧從目前畫面的位置繼續移動。
+
+```ts
+chart.setData([{ id: 'quota', name: '本月請求', value: 820 }])
+plot.updateParams({ total: 1200 })
+```
+
+`usagePreset` 指定 `variant: 'usage'`、`diameter: 90` 和 `strokeWidth: 14`。用量模式若只有一筆資料，`total: 'auto'` 會以該筆數值作為分母。請明確給定上限。上限為 0 時顯示滿環，數字保留實際用量與上限。
+
+## 顯示正面回饋占比
+
+```ts
+import { emotionEncoding } from '@bpcharts/plugin-choose'
+
+const feedback = [{ id: 'service', positive: 42, neutral: 35, negative: 23 }]
+chart.updateEncoding(emotionEncoding())
+chart.setData(feedback)
+plot.updateParams({
+  variant: 'sentiment', emotion: 'positive', total: 'auto',
+  diameter: 'auto', strokeWidth: 16,
+})
+```
+
+此時顯示 42%。情緒合計為 0 時顯示 0%。要同時比較多個項目的完整分布，可用 [SharePlot](/docs/plugins/share-plot)。
+
+## Plugin 參數
+
+| 參數 | 型別 | 預設值 | 說明 |
+| --- | --- | --- | --- |
+| `variant` | `'sentiment' \| 'usage'` | `'sentiment'` | 文章占比或服務使用量。 |
+| `total` | `number \| 'auto'` | `'auto'` | 分母。auto 時，文章占比為三種情緒合計，使用量為同一資料集的有效值合計。 |
+| `emotion` | `'positive' \| 'neutral' \| 'negative'` | `'positive'` | 情緒決定預設標題、半徑和資料色。 |
+| `emotionNames` | `EmotionNames` | `defaultEmotionNames` | 對應 `value.fold` 項目的名稱。見[情緒欄位](/docs/plugins/standard#情緒欄位)。 |
+| `diameter` | `number \| 'auto'` | `'auto'` | 圓環外徑（px）。自動尺寸以用量 90、中立 140、正負面 168 為基準，空間不足時縮小。 |
+| `strokeWidth` | `number` | `16` | 進度線寬度（px），隨圓環縮放。 |
+| `title` | `string \| 'auto'` | `'auto'` | 自訂環中央的說明文字。 |
+| `datasetIndex` | `number` | `0` | 指定資料集，從 0 起算。 |
+| `graphicRenderer` | `'svg' \| 'canvas'` | `'canvas'` | 選擇資料圖形的繪製方式。文字層使用 SVG。 |
+| `styles` | `object` | [共用設定](/docs/plugins/choose#共用參數) | 設定過渡時間等共用樣式。 |
+| `emptyText` | `string` | `'沒有搜尋結果。'` | 沒有可繪製的資料時顯示的文字。 |
+
+## Layer 參數
+
+每層都可設定 `opacity`（`number`，預設 `1`，範圍 0 到 1）。[切換圖層](/docs/plugins/choose#圖層顯示機制)
+
+| Layer | 繪製方式 | 用途 |
+| --- | --- | --- |
+| `Track` | SVG、Canvas | 背景軌道 |
+| `ProgressArc` | SVG、Canvas | 進度弧線 |
+| `CenterLabel` | SVG | 圓心標題與底色 |
+| `Value` | SVG | 數值文字 |
+
+## TypeScript 型別
+
+`ProgressPlotPluginParams` 定義完整的 Plugin 參數，`ProgressPlotAllLayerParams` 依 Layer 名稱列出各層的參數。建立圖表時只需傳入要覆寫的設定。
+
+```ts
+import type { ProgressPlotPluginParams, ProgressPlotAllLayerParams } from '@bpcharts/plugin-choose'
+```
+
+## 相關連結
+
+[SharePlot](/docs/plugins/share-plot) · [RankPanelPlot](/docs/plugins/rank-panel-plot) · [Plugin 總覽](/docs/plugins/choose)

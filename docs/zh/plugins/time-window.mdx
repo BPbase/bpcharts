@@ -1,0 +1,114 @@
+---
+title: TimeWindow
+description: 用滑桿圈選時間範圍，讓讀者放大一段趨勢時仍能看見全期變化。
+nav:
+  group: Plugins
+  order: 13
+related:
+  - /docs/plugins/trend-plot
+  - /docs/plugins/dot-matrix-plot
+  - /docs/plugins/choose-legend
+---
+
+# TimeWindow
+
+用滑桿圈選時間範圍，讓讀者放大一段趨勢時仍能看見全期變化。
+
+## 使用欄位
+
+| 欄位 | 使用方式 |
+| --- | --- |
+| `dates` | 依時間升序排列的日期字串，每個位置對應一個時段。 |
+| `values` | 各時段的縮圖數值。長度需與 `dates` 相同，缺值以空字串表示。 |
+| `category` | 主圖的日期欄位，格式需與滑桿的日期一致。 |
+
+控制元件使用索引，主圖使用日期。下面將左右把手、整段平移和主圖縮放都轉成同一對起訖索引。
+
+## 快速開始
+
+先準備有寬高的容器，例如 `<div id="chart" style="height: 420px"></div>`。
+
+```ts
+import { OrbCharts } from '@orbcharts/core'
+import { choose } from '@bpcharts/theme-choose'
+import { TimeWindow, TrendPlot, windowBounds, type PickData } from '@bpcharts/plugin-choose'
+
+const dates = ['2026-05-01', '2026-05-02', '2026-05-03', '2026-05-04']
+const values = [12, 30, 17, 25]
+const plot = new TrendPlot({ mode: 'topic', footer: 80 })
+const slider = new TimeWindow({ dates, values })
+const chart = new OrbCharts(document.querySelector('#chart')!, {
+  theme: choose,
+  data: dates.map((category, i) => ({ series: '訂單', category, value: values[i] })),
+  plugins: [plot, slider],
+})
+
+function selectRange(start: number, end: number) {
+  const [a, b] = windowBounds(dates.length, start, end)
+  slider.updateParams({ start: a, end: b })
+  plot.updateParams({ start: dates[a], end: dates[b] })
+}
+
+const sub = chart.context.event$.subscribe(event => {
+  const d = event.data as PickData | undefined
+  if (!d?.range) return
+  const [a, b] = d.range
+  if (event.pluginName === 'TrendPlot' && event.eventName === 'zoom') {
+    selectRange(a, b)
+    return
+  }
+  if (event.pluginName !== 'TimeWindow' || event.eventName !== 'drag') return
+  const last = dates.length - 1
+  const i = Math.round((d.ratio ?? 0) * last)
+  if (d.action === 'start') selectRange(Math.min(i, b), b)
+  if (d.action === 'end') selectRange(a, Math.max(i, a))
+  if (d.action === 'pan') {
+    const offset = Math.max(-a, Math.min(last - b, i))
+    selectRange(a + offset, b + offset)
+  }
+})
+// 卸載時呼叫 sub.unsubscribe() 和 chart.destroy()
+```
+
+## 拖曳與縮放
+
+| 事件 | 如何解讀 |
+|---|---|
+| `drag`，動作為 `start` 或 `end` | `ratio` 是把手在全期的位置，介於 0 和 1。 |
+| `drag`，動作為 `pan` | `ratio` 是相對於拖曳起點的位移比例，向左為負。以起始 `range` 計算，避免每幀重複累加。 |
+| `dragend` | 拖曳結束。可在這時儲存最後一次更新的索引。 |
+| 主圖 `zoom` | `range` 已是目標索引，可直接同步到兩個 Plugin。 |
+
+`windowBounds(size, start, end)` 將索引限制在有效範圍。搭配 [TrendPlot](/docs/plugins/trend-plot) 或 [DotMatrixPlot](/docs/plugins/dot-matrix-plot) 的 `rank` 模式時，保留完整資料並為滑桿預留底部高度。
+
+## Plugin 參數
+
+| 參數 | 型別 | 預設值 | 說明 |
+| --- | --- | --- | --- |
+| `dates` | `string[]` | `[]` | 依時間升冪排列的日期。 |
+| `values` | `(number \| '')[]` | `[]` | 全期縮圖，數值須為非負有限數。長度不同時不畫縮圖折線。 |
+| `start` | `number` | `0` | 起始索引，從 0 起算。 |
+| `end` | `number` | `-1` | 結束索引，-1 表示最後一筆。 |
+| `bottom` | `number` | `0` | 底部留白（px），用來避開圖例。 |
+
+## Layer 參數
+
+每層都可設定 `opacity`（`number`，預設 `1`，範圍 0 到 1）。[切換圖層](/docs/plugins/choose#圖層顯示機制)
+
+| Layer | 繪製方式 | 用途 |
+| --- | --- | --- |
+| `Overview` | SVG | 全期縮圖與日期 |
+| `Selection` | SVG | 已選範圍 |
+| `Handle` | SVG | 左右拖曳把手 |
+
+## TypeScript 型別
+
+`TimeWindowPluginParams` 定義完整的 Plugin 參數，`TimeWindowAllLayerParams` 依 Layer 名稱列出各層的參數。建立圖表時只需傳入要覆寫的設定。
+
+```ts
+import type { TimeWindowPluginParams, TimeWindowAllLayerParams } from '@bpcharts/plugin-choose'
+```
+
+## 相關連結
+
+[TrendPlot](/docs/plugins/trend-plot) · [DotMatrixPlot](/docs/plugins/dot-matrix-plot) · [ChooseLegend](/docs/plugins/choose-legend) · [Plugin 總覽](/docs/plugins/choose)

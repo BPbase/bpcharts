@@ -37,7 +37,7 @@ export function ExampleCard({ spec, title, openLabel, variant = 'default', selec
           selected && 'border-brand bg-brand/5'
         )}
       >
-        <div className="aspect-[4/3] w-full border-b bg-[var(--demo-chart-background,var(--background))] p-1">
+        <div className="aspect-[4/3] w-full border-b bg-white p-1">
           <ExampleChart exampleId={spec.id} />
         </div>
         <div
@@ -66,7 +66,7 @@ export function ExampleCard({ spec, title, openLabel, variant = 'default', selec
         'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50'
       )}
     >
-      <div className="aspect-[4/3] w-full border-b bg-[var(--demo-chart-background,var(--background))] p-2">
+      <div className="aspect-[4/3] w-full border-b bg-white p-2">
         <ExampleChart exampleId={spec.id} />
       </div>
       <div className="flex items-center justify-between gap-2 px-4 py-3">

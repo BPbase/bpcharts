@@ -1,4 +1,4 @@
-import * as themes from '@/lib/examples/themes'
+import { choose } from '@bpcharts/theme-choose'
 import { OrbCharts } from '@orbcharts/core'
 import { pluginConstructors } from '@/lib/examples/create-chart'
 import type { ExampleData } from '@/lib/examples/types'
@@ -98,13 +98,13 @@ export function runExampleCode(
   try {
     const fn = new Function(
       'OrbCharts',
-      ...Object.keys(themes),
+      'choose',
       ...sandboxPluginEntries.map(([name]) => name),
       'el',
       'console',
       `'use strict'\n${code}`
     )
-    fn(SandboxOrbCharts, ...Object.values(themes), ...sandboxPluginEntries.map(([, Ctor]) => Ctor), el, proxyConsole)
+    fn(SandboxOrbCharts, choose, ...sandboxPluginEntries.map(([, Ctor]) => Ctor), el, proxyConsole)
     return { chart: capturedChart, plugins: capturedPlugins, capturedData, error: null }
   } catch (err) {
     onConsole({ level: 'error', text: err instanceof Error ? `${err.name}: ${err.message}` : String(err) })

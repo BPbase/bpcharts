@@ -727,7 +727,7 @@ export function Dashboard({
           <h1>{direct ? title(direct) : t('搜尋與比較', 'Search and comparison')}</h1>
         </div>
         {direct && playground && (
-          <a href={playground + '/' + direct.id + '?theme=choose'}>{t('在遊樂場編輯', 'Edit in playground')} ↗</a>
+          <a href={playground + '/' + direct.id}>{t('在遊樂場編輯', 'Edit in playground')} ↗</a>
         )}
       </header>
       <nav className="bp-catalog">

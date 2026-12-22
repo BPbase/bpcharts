@@ -196,7 +196,7 @@ export function Applications({ id, base, english = false, playground, paletteLin
       <header className="bp-gallery-heading">
         <h1>{direct ? t(direct.zh, direct.en) : Object.entries(links).find(([k]) => k === id)?.[1]}</h1>
         {direct && playground && (
-          <a href={playground + '/' + id + '?theme=choose'}>{t('編輯主圖', 'Edit main plot')}</a>
+          <a href={playground + '/' + id}>{t('編輯主圖', 'Edit main plot')}</a>
         )}
       </header>
       <div className="bp5-tools">

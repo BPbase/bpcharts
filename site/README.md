@@ -4,6 +4,8 @@ BPCharts 官網（Next.js static export），部署於 GitHub Pages：<https://b
 
 內容包含首頁、文件（docs）、展示（demo）、遊樂場（playground）與蛛思原版對照頁（choose），只提供繁體中文，網址不帶語系。
 
+展示頁與遊樂場固定使用 `@bpcharts/theme-choose` 的 `choose`，舊網址的 `theme`、`mode` 參數會被忽略。配色方式與套件的主題相容性見[主題文件](../docs/zh/api/theme.mdx)。
+
 ## 環境需求
 
 - Node.js：版本見根目錄 `.nvmrc`

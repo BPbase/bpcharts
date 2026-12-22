@@ -16,21 +16,18 @@ import { getParamHintLookup, getParamDocsHref, type ParamHintSection } from '@/l
 
 // 參數提示（型別、輸入建議、文件連結）的區段
 const ENCODING_HINTS: ParamHintSection = { kind: 'encoding' }
-const THEME_HINTS: ParamHintSection = { kind: 'theme' }
 const encodingHintLookup = getParamHintLookup(ENCODING_HINTS)
-const themeHintLookup = getParamHintLookup(THEME_HINTS)
 
-export type TabKey = 'data' | 'encoding' | 'theme' | 'params' | 'code' | 'console' | 'info'
+export type TabKey = 'data' | 'encoding' | 'params' | 'code' | 'console' | 'info'
 
-const TABS: TabKey[] = ['data', 'encoding', 'theme', 'params', 'code', 'console', 'info']
+const TABS: TabKey[] = ['data', 'encoding', 'params', 'code', 'console', 'info']
 
 /** 可編輯的結構化區段 */
-export type TreeSection = 'encoding' | 'theme' | 'params'
+export type TreeSection = 'encoding' | 'params'
 
 /** 自圖表實例讀回的狀態（含所有函式庫預設值） */
 export interface PlaygroundReadback {
   encoding: unknown
-  theme: unknown
   /** 與 spec.chart.plugins 順序對應；key = plugin 顯示名稱（重複時加序號） */
   params: { key: string; value: unknown }[]
   /** 範例設定與已編輯欄位的設定樹，用於底色標示；程式碼經手動修改後無法判斷，為 null */
@@ -39,7 +36,6 @@ export interface PlaygroundReadback {
 
 export interface PlaygroundMarks {
   encoding: unknown
-  theme: unknown
   /** 與 params 同索引 */
   params: unknown[]
 }
@@ -62,7 +58,7 @@ export interface PanelTabsProps {
 }
 
 /**
- * 遊樂場功能區塊（7 個 tab）— 桌機左側面板與手機底部抽屜共用。
+ * 遊樂場功能區塊— 桌機左側面板與手機底部抽屜共用。
  */
 export function PanelTabs({
   activeTab,
@@ -120,22 +116,6 @@ export function PanelTabs({
               onEdit={(path, value) => onTreeEdit('encoding', 0, path, value)}
               hintLookup={encodingHintLookup}
               docsHref={getParamDocsHref(ENCODING_HINTS)}
-              hideRoot
-              defaultOpenDepth={1}
-              className="min-h-0 flex-1"
-            />
-          </div>
-        )}
-
-        {activeTab === 'theme' && (
-          <div className="flex h-full min-h-0 flex-col">
-            <EditorHint text={t('Editor.hint')} marked={!!readback?.marks} />
-            <ObjectTreeEditor
-              value={readback?.theme ?? {}}
-              marks={readback?.marks?.theme}
-              onEdit={(path, value) => onTreeEdit('theme', 0, path, value)}
-              hintLookup={themeHintLookup}
-              docsHref={getParamDocsHref(THEME_HINTS)}
               hideRoot
               defaultOpenDepth={1}
               className="min-h-0 flex-1"

@@ -1,0 +1,160 @@
+---
+title: RankPanelPlot
+description: 把名稱、數量和占比排成可展開的清單。可按系列分成多組，也可用分段長條比較各組的組成。
+nav:
+  group: Plugins
+  order: 7
+charts:
+  - rank-panel
+  - s06
+  - c05
+  - c06
+  - s10
+related:
+  - /docs/plugins/rank-bubble-plot
+  - /docs/plugins/stacked-legend
+  - /docs/plugins/progress-plot
+---
+
+# RankPanelPlot
+
+把名稱、數量和占比排成可展開的清單。可按系列分成多組，也可用分段長條比較各組的組成。
+
+## 使用欄位
+
+| 欄位 | 使用方式 |
+| --- | --- |
+| `id` | 每列的識別碼。拆分名稱與長條的點擊區時仍保留此值。 |
+| `name` | 項目或詞彙的完整名稱。 |
+| `series` | 依系列分榜。需要多組時，每列帶入相應的組名。 |
+| `category` | 作者圖的橫軸標籤，省略時使用 `name`。 |
+| `value` | 數量、詞頻或評分。 |
+| `value.fold` | 同時讀取情緒數量，或讀入已計算好的比例。 |
+
+[Series](/docs/data-formats/series) · [Encoding](/docs/api/encoding)
+
+## 支援的圖表
+
+- [詞頻排行](/playground/rank-panel) 與多欄清單使用 `words`、`keyword`。
+- [項目占比](/playground/s06)、[分組觀點](/playground/c05)、[來源排行](/playground/c06) 使用 `opinion`、`views`、`channels`。
+- [作者分布](/playground/s10) 使用 `author`，可搭配 [StackedLegend](/docs/plugins/stacked-legend)。
+- [參與者與評分](/choose/w04) 使用 `participants`、`score`。星等以半星為單位，範圍 0 到 5。
+
+## 快速開始
+
+先準備有寬高的容器，例如 `<div id="chart" style="height: 420px"></div>`。
+
+```ts
+import { OrbCharts } from '@orbcharts/core'
+import { choose } from '@bpcharts/theme-choose'
+import { RankPanelPlot, panelHeight, type PickData } from '@bpcharts/plugin-choose'
+
+const data = [
+  { id: 'a', name: '出貨快', value: 90 },
+  { id: 'b', name: '包裝完整', value: 62 },
+  { id: 'c', name: '操作簡單', value: 35 },
+]
+const el = document.querySelector<HTMLElement>('#chart')!
+const limit = 2
+el.style.height = panelHeight(data.length, false, limit) + 'px'
+const plot = new RankPanelPlot({ title: '常見好評', total: 120, limit })
+const chart = new OrbCharts(el, { theme: choose, data, plugins: [plot] })
+
+const sub = chart.context.event$.subscribe(event => {
+  if (event.pluginName !== 'RankPanelPlot' || event.eventName !== 'click') return
+  const action = (event.data as PickData | undefined)?.action
+  if (action !== 'expand' && action !== 'collapse') return
+  const expanded = action === 'expand'
+  el.style.height = panelHeight(data.length, expanded, limit) + 'px'
+  plot.updateParams({ expanded })
+})
+// 卸載時呼叫 sub.unsubscribe() 和 chart.destroy()
+```
+
+## 展開清單與計算高度
+
+同一則回饋可能出現多個詞。上例用 `total` 傳入 120 則回饋，每個詞的 `value` 則是出現次數。清單依輸入順序顯示，`More` 只發出操作事件，由應用程式更新 `expanded`。
+
+容器寬度、資料或展開狀態改變時，按版面重新計算高度。以下函式均由 `@bpcharts/plugin-choose` 匯出。
+
+| 模式 | 高度函式 |
+|---|---|
+| `words` | `panelHeight(count, expanded, limit)` |
+| `opinion` 搭配 `opinionLayout: 'wrap'` | `opinionPanelHeight(width, titles, limit, expanded)` |
+| `views`、`channels` 的手機版 | `mobilePanelHeight(variant, width, titles, limit, expanded)` |
+| 分組比較版 | `comparisonPanelHeight(variant, width, panelLayout, groups, limit, expanded)` |
+
+`titles` 是依系列分組的完整名稱陣列，例如 `[['出貨快', '包裝完整'], ['服務好']]`。`groups` 同時包含名稱與數值，例如 `[[{ name: '官網', value: 12 }], []]`。空群組保留空陣列。
+
+## 比較不同群組
+
+- `views` 可用 `value.fold` 同時讀入總量與占比，名稱對應 `emotionNames.all` 和 `percentName`。未提供占比時依 `total` 計算。`viewSeriesColors` 搭配 `encoding.color.assign` 可指定系列色。
+- `channels` 的 `channelScale: 'shared'` 讓全部群組共用最大值，包含尚未展開的資料。`channelTopics` 可指定順序，例如 `[{ series: '北區', index: 0, color: '#1357BE' }]`。名稱不可重複，`index` 是空群組的色票索引。
+- 啟用 `channelLabelHit` 或 `viewLabelHit` 時，`target.id` 會以 `channel-label:`、`channel-bar:` 或 `view-label:`、`view-bar:` 區分點擊位置。`data.id` 仍是原始識別碼。
+- `opinionPercentFormat: 'legacy'` 會把 0.05% 顯示為 0.05%，1.35% 顯示為 1.3%。事件保留原始比例。
+- `authorIcons` 和 `authorColors` 依畫面群組順序設定。過濾空群組時也要同步過濾圖示與顏色。
+
+## Plugin 參數
+
+| 參數 | 型別 | 預設值 | 說明 |
+| --- | --- | --- | --- |
+| `variant` | `'words' \| 'keyword' \| 'opinion' \| 'author' \| 'views' \| 'channels' \| 'participants' \| 'score'` | `'words'` | 詞彙、熱詞、觀點、作者、主題觀點、頻道排行、活躍參與者或星等。 |
+| `title` | `string \| 'auto'` | `'auto'` | 自訂面板標題。 |
+| `limit` | `number` | `5` | 初始顯示筆數。 |
+| `expanded` | `boolean` | `false` | 切換展開狀態，點擊 More 會送出 expand 或 collapse。 |
+| `total` | `number \| 'auto'` | `'auto'` | 文章總則數，與詞頻互相獨立。auto 為各列數值合計。 |
+| `maxBarWidth` | `number` | `110` | 最長色條寬度（px）。 |
+| `barHoverScale` | `number` | `1` | 滑入時的粗細倍率，至少為 1。 |
+| `compact` | `boolean` | `false` | 嵌入版雙榜，縮短表頭並將單位移到右下。 |
+| `extraction` | `string` | `'評價用詞'` | 事件傳回的詞彙抽取方式。 |
+| `emotion` | `'positive' \| 'negative'` | `'positive'` | 選擇正面或負面色票。 |
+| `metric` | `'count' \| 'growth'` | `'count'` | 熱詞顯示則數或取整倍數。 |
+| `columnSize` | `number` | `20` | 熱詞列表每欄筆數。 |
+| `filter` | `'all' \| 'positive' \| 'neutral' \| 'negative'` | `'all'` | 作者與觀點的情緒篩選。 |
+| `emotionNames` | `EmotionNames` | `defaultEmotionNames` | 對應 `value.fold` 項目的名稱。見[情緒欄位](/docs/plugins/standard#情緒欄位)。 |
+| `percentName` | `string` | `'占比'` | 僅觀點聲量（views）。`encoding.value.fold` 中占比項目的 name，未提供時以數值除以 total。 |
+| `opinionColors` | `string[]` | `[]` | 僅觀點聚類。依列序循環使用 #RRGGBB 色碼，省略或空陣列沿用主題的兩色。 |
+| `opinionPercentFormat` | `'fixed' \| 'legacy'` | `'fixed'` | 僅觀點聚類。fixed 固定一位小數，legacy 先取兩位小數，達 1% 時截至一位。 |
+| `opinionLayout` | `'auto' \| 'wrap'` | `'auto'` | 僅觀點聚類。auto 維持單行，wrap 依名稱欄寬換行，配合 opinionPanelHeight 設定圖高。 |
+| `panelLayout` | `'auto' \| 'mobile' \| 'compare' \| 'compareTablet' \| 'compareMobile'` | `'auto'` | `views`、`channels` 的排版。`mobile` 讓觀點分行，三種 compare 選項分別用於桌機、平板與手機。 |
+| `viewSeriesColors` | `boolean` | `false` | 僅主題觀點。以指定的系列色繪製主題色點及長條，未指定時沿用原色票。 |
+| `viewLabelHit` | `boolean` | `false` | 僅主題觀點。將名稱和數值長條分成兩個點擊區，事件資料保留原始 id。 |
+| `channelScale` | `'group' \| 'shared'` | `'group'` | 頻道長條比例。group 各主題分開計算，shared 以所有主題的最大則數為準，長度取整數百分比。 |
+| `channelTopics` | `{ series: string; index: number; color?: string }[]` | `[]` | 頻道主題順序。series 對應資料系列，index 為空主題的原始色票位置。color 可指定該主題的 #RRGGBB 色碼。空陣列只顯示有資料的系列。 |
+| `channelLabelHit` | `boolean` | `false` | 僅頻道排行。啟用時，名稱和數值長條使用不同的點擊區，事件資料保留原始 id。 |
+| `authorIcons` | `string[]` | `['reporter', 'celebrity']` | 各組的圖軸圖示，依序指定 reporter、celebrity 或 24 × 24 SVG 路徑。內建圖示以描邊繪製，自訂路徑以填色繪製。 |
+| `authorAlign` | `'auto' \| 'left'` | `'auto'` | `left` 將作者軸放在距左緣最多 46 px 處。 |
+| `authorColors` | `string[]` | `[]` | 僅作者分析。依顯示組序指定圖軸、姓名與總數的 #RRGGBB 色碼，未指定的組沿用原配色。 |
+| `datasetIndex` | `number` | `0` | 指定資料集，從 0 起算。 |
+| `graphicRenderer` | `'svg' \| 'canvas'` | `'canvas'` | 選擇資料圖形的繪製方式。文字層使用 SVG。 |
+| `styles` | `object` | [共用設定](/docs/plugins/choose#共用參數) | 設定過渡時間等共用樣式。 |
+| `emptyText` | `string` | `'沒有搜尋結果。'` | 沒有可繪製的資料時顯示的文字。 |
+
+## Layer 參數
+
+每層都可設定 `opacity`（`number`，預設 `1`，範圍 0 到 1）。[切換圖層](/docs/plugins/choose#圖層顯示機制)
+
+| Layer | 繪製方式 | 用途 |
+| --- | --- | --- |
+| `Header` | SVG、Canvas | 面板標題區 |
+| `Bar` | SVG、Canvas | 數值長條 |
+| `SegmentBar` | SVG、Canvas | 分段長條 |
+| `PercentBar` | SVG、Canvas | 比例長條 |
+| `RowLabel` | SVG | 列名與標記 |
+| `Value` | SVG | 數值文字 |
+| `More` | SVG | 展開與收合按鈕 |
+| `Percent` | SVG | 百分比 |
+| `Crown` | SVG | 排名圖示 |
+| `ScoreStars` | SVG | 星等 |
+
+## TypeScript 型別
+
+`RankPanelPlotPluginParams` 定義完整的 Plugin 參數，`RankPanelPlotAllLayerParams` 依 Layer 名稱列出各層的參數。建立圖表時只需傳入要覆寫的設定。
+
+```ts
+import type { RankPanelPlotPluginParams, RankPanelPlotAllLayerParams } from '@bpcharts/plugin-choose'
+```
+
+## 相關連結
+
+[RankBubblePlot](/docs/plugins/rank-bubble-plot) · [StackedLegend](/docs/plugins/stacked-legend) · [ProgressPlot](/docs/plugins/progress-plot) · [Plugin 總覽](/docs/plugins/choose)

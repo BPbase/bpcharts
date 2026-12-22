@@ -180,7 +180,7 @@ try {
   // 官網遊樂場移除圖型重複的 A01、D01、M01、W01、W03
   for (const id of ids.filter((id) => !['a01', 'd01', 'm01', 'w01', 'w03'].includes(id))) {
     console.log('playground', id)
-    await page.goto(base + '/playground/' + id + '?theme=choose', { timeout: 50000 })
+    await page.goto(base + '/playground/' + id, { timeout: 50000 })
     await el('[data-hit]').waitFor({ state: 'attached' })
   }
   for (const route of routes) {

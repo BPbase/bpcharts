@@ -1,7 +1,6 @@
 import { StackedLegend, ChooseTooltip, ComparisonPlot, DotMatrixPlot, RadialRelationPlot, SharePlot, TrendPlot, RankBubblePlot, RankBadgePlot, ProgressPlot, RankPanelPlot } from '@bpcharts/plugin-choose'
 import { choose } from '@bpcharts/theme-choose'
 import { OrbCharts } from '@orbcharts/core'
-import type { ThemePreset } from '@orbcharts/core'
 import type { ExampleData, ExampleSpec, PluginKey } from './types'
 import { exampleDataMap } from './data'
 
@@ -13,7 +12,6 @@ export const pluginConstructors: Record<PluginKey, new (params?: never) => unkno
 export interface CreateChartOptions {
   /** 卡片縮小版：略過 Tooltip/Legend、racing 等互動工具 */
   preview?: boolean
-  theme?: ThemePreset
   /** 覆寫資料（遊樂場編輯後使用；預設取 spec.dataKey 的共用資料） */
   data?: ExampleData
 }
@@ -46,7 +44,7 @@ export function createExampleChart(
 
   const chart = new OrbCharts(el, {
     data: (options.data ?? exampleDataMap[spec.dataKey]) as never,
-    theme: options.theme ?? spec.chart.theme ?? choose,
+    theme: choose,
     ...(spec.chart.encoding ? { encoding: spec.chart.encoding as never } : {}),
     plugins: plugins as never,
   })

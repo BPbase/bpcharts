@@ -30,6 +30,8 @@ const reset = chooseEncoding('trend')
 - `choosePresets` 提供 keyword、ring、trend、author、reply、beta、reactions、fanpage、usage。語意鍵必須與資料維度的值相符。熱詞相容 area、organization、other，未識別類型由 `keywordRole` 回退到 keyword。
 - `choosePalettes` 提供完整色票、透明度與漸層停駐點，`chooseCardColors` 對應原版卡片 ID。不同情境的中立色、頻道第 5 和第 7 個重複色、主題第 9 和第 10 組的情緒色差都需保留。
 
-## 展示用色票
+## 官網範例與自訂主題
 
-展示頁與遊樂場的色票選單預設使用 `choose`。選單另列出 `@orbcharts/theme-basic` 的主題，僅供比較配色；蛛思圖表的語意色仍由 `choosePalettes` 決定。
+展示頁、遊樂場與可複製的範例程式碼都使用 `choose`。舊連結中的 `theme` 和 `mode` 參數不影響範例配色。
+
+在自己的專案中，仍可將符合 OrbCharts `ThemePreset` 的主題傳給 `OrbCharts`。BPCharts 圖表預設沿用內建的情緒色、熱詞類別色與圖軸配色。支援 [`encoding.color.assign`](/docs/api/encoding) 的圖形可以用數字索引取用目前主題的色票，或用 `#RRGGBB` 固定顏色。更換主題不會自動將整張圖表改成深色模式。

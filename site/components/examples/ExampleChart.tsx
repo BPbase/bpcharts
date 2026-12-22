@@ -1,8 +1,7 @@
 'use client'
 
-import { useContext, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import type { OrbCharts } from '@orbcharts/core'
-import { DemoThemeContext } from './DemoThemeContext'
 import { cn } from '@/lib/utils'
 import { getExampleById } from '@/lib/examples/registry'
 
@@ -38,7 +37,6 @@ function enqueuePreview(create: () => void) {
  */
 export function ExampleChart({ exampleId, className }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null)
-  const theme = useContext(DemoThemeContext)
 
   useEffect(() => {
     const el = containerRef.current
@@ -75,7 +73,7 @@ export function ExampleChart({ exampleId, className }: Props) {
       queued = () => {
         queued = undefined
         if (request === generation && el.clientWidth && el.clientHeight) {
-          chart = createExampleChart(el, spec, { preview: true, theme }).chart
+          chart = createExampleChart(el, spec, { preview: true }).chart
         }
       }
       enqueuePreview(queued)
@@ -171,7 +169,7 @@ export function ExampleChart({ exampleId, className }: Props) {
       destroyChart()
       discardSnapshot()
     }
-  }, [exampleId, theme])
+  }, [exampleId])
 
   return (
     <div

@@ -1,0 +1,135 @@
+---
+title: RankBubblePlot
+description: 用泡泡排列名次或比較數量。固定版面凸顯先後順序，力導向版面保留項目間的數值差距。
+nav:
+  group: Plugins
+  order: 5
+charts:
+  - keyword-classic
+  - keyword-bubble
+related:
+  - /docs/plugins/rank-badge-plot
+  - /docs/plugins/rank-panel-plot
+---
+
+# RankBubblePlot
+
+用泡泡排列名次或比較數量。固定版面凸顯先後順序，力導向版面保留項目間的數值差距。
+
+## 使用欄位
+
+| 欄位 | 使用方式 |
+| --- | --- |
+| `id` | 每個泡泡的穩定識別碼。 |
+| `name` | 泡泡內的文字。 |
+| `value` | 次數、數量或已算好的成長倍數。 |
+| `category` | 決定關鍵字類別色，例如 `location`、`people`、`keyword`。 |
+| `series` | 分群鍵。固定排序時可把項目放在同一系列。 |
+
+[Series](/docs/data-formats/series) · [Encoding](/docs/api/encoding)
+
+## 支援的圖表
+
+- [固定名次泡泡圖](/playground/keyword-classic) 使用 `keywordClassic`，依傳入順序配置半徑。
+- [力導向泡泡圖](/playground/keyword-bubble) 使用 `keywordBubble`，可拖曳泡泡，放開後重新排位。
+
+## 快速開始
+
+先準備有寬高的容器，例如 `<div id="chart" style="height: 420px"></div>`。
+
+```ts
+import { OrbCharts } from '@orbcharts/core'
+import { choose } from '@bpcharts/theme-choose'
+import { RankBubblePlot, keywordBubble } from '@bpcharts/plugin-choose'
+
+const plot = new RankBubblePlot({ ...keywordBubble, unit: ' 次' })
+const chart = new OrbCharts(document.querySelector('#chart')!, {
+  theme: choose,
+  data: [
+    { id: 'a', name: '露營', value: 120 },
+    { id: 'b', name: '健行', value: 80 },
+    { id: 'c', name: '單車', value: 30 },
+  ],
+  plugins: [plot],
+})
+```
+
+## 選擇大小與強調方式
+
+`keywordBubble` 開啟 `force` 與 `halo`，過渡時間為 500 毫秒。面積對應數值時，120 的泡泡半徑是 30 的兩倍。若改用 `sizeScaleType: 'radius'`，半徑會變成四倍。滑入只會播放光暈，泡泡本身保持原尺寸。
+
+要改用固定名次，先將資料依名次排好，再套用 `keywordClassic`。`classic` 在滑入時會放大泡泡、推開鄰近項目。
+
+```ts
+import { keywordClassic } from '@bpcharts/plugin-choose'
+
+plot.updateParams(keywordClassic)
+```
+
+## 半徑分級
+
+每一級用 `{ radius, count, showLabel }` 指定半徑（px）、容量與是否顯示文字。預設分級如下。
+
+| 版面 | 半徑 × 數量 | 標籤 |
+|---|---|---|
+| 桌機 | 55 × 5、45 × 10、35 × 5、30 × 5、20 × 50 | 全部顯示，最多 75 筆 |
+| 手機 | 30 × 10、20 × 8、10 × 3 | 最後 3 筆隱藏文字，最多 21 筆 |
+
+可用 `slots` 指定 `{ x, y, radius }`，以容器中心為原點。未指定的位置由角度、間距與相鄰圓推算。
+
+## 數值單位
+
+`metric: 'growth'` 會將輸入的倍數四捨五入。若原始資料有 `growthRate` 欄位，設定 `encoding.value.from` 為 `'growthRate'`。自訂 `unit` 時請包含需要的空白。顯示文字、無障礙標籤與事件的 `displayValue` 使用相同格式，原始數值保持不變。
+
+## Plugin 參數
+
+| 參數 | 型別 | 預設值 | 說明 |
+| --- | --- | --- | --- |
+| `layout` | `'fixed' \| 'force'` | `'fixed'` | 固定名次半徑或依聲量計算的力導向版面。 |
+| `highlight` | `'classic' \| 'halo'` | `'classic'` | classic 放大本體並推開鄰居。halo 僅疊加光暈。 |
+| `metric` | `'count' \| 'growth' \| 'frequency'` | `'count'` | `count`、`growth`、`frequency` 分別顯示則數、取整的倍數、次數。 |
+| `unit` | `string` | `''` | 數字後的單位，空字串沿用 `metric` 的預設單位。 |
+| `device` | `'auto' \| 'desktop' \| 'mobile'` | `'auto'` | 依視窗 767px 分界或指定裝置。 |
+| `sizeScaleType` | `'area' \| 'radius'` | `'area'` | 資料值對應面積或半徑。 |
+| `groupBy` | `'none' \| 'series'` | `'none'` | 依系列聚集或共用中心。 |
+| `forceStrength` | `number` | `0.08` | 力導向版面向中心聚集的強度。 |
+| `velocityDecay` | `number` | `0.3` | 每次迭代的速度衰減率。 |
+| `collisionSpacing` | `number` | `2` | 每個泡泡額外的碰撞半徑。 |
+| `radiusScale` | `number` | `1` | 力導向泡泡半徑的倍率。 |
+| `radiusBands` | `RadiusBand[]` | [半徑分級](#半徑分級) | 依排名套用的半徑、數量及標籤開關。 |
+| `mobileRadiusBands` | `RadiusBand[]` | [半徑分級](#半徑分級) | 手機版排名規格。 |
+| `slots` | `Slot[]` | `[]` | 以畫面中心為原點的指定位置，缺少的名次自動排位。 |
+| `startDeg` | `number` | `50` | 第二顆泡泡相對正下方的角度（度）。 |
+| `space` | `number` | `8` | 固定版面相鄰泡泡外緣的間距（px）。 |
+| `minFontSize` | `number` | `2` | 自動調整字級的下限（px）。 |
+| `bubbleFontAdjustRate` | `number` | `0.6` | 字寬相對直徑的比例。 |
+| `haloScale` | `number` | `1.8` | 漸層光暈的半徑倍率。 |
+| `haloDuration` | `number` | `600` | 波紋毫秒數，0 停用進場動畫。 |
+| `haloStops` | `number[]` | `[1, 1]` | 由內到外的透明度色標。 |
+| `datasetIndex` | `number` | `0` | 指定資料集，從 0 起算。 |
+| `graphicRenderer` | `'svg' \| 'canvas'` | `'canvas'` | 選擇資料圖形的繪製方式。文字層使用 SVG。 |
+| `styles` | `object` | [共用設定](/docs/plugins/choose#共用參數) | 設定過渡時間等共用樣式。 |
+| `emptyText` | `string` | `'沒有搜尋結果。'` | 沒有可繪製的資料時顯示的文字。 |
+
+## Layer 參數
+
+每層都可設定 `opacity`（`number`，預設 `1`，範圍 0 到 1）。[切換圖層](/docs/plugins/choose#圖層顯示機制)
+
+| Layer | 繪製方式 | 用途 |
+| --- | --- | --- |
+| `Bubble` | SVG、Canvas | 資料泡泡 |
+| `Ripple` | SVG | 滑入時的波紋 |
+| `Word` | SVG | 項目名稱 |
+| `Count` | SVG | 滑入時的數值 |
+
+## TypeScript 型別
+
+`RankBubblePlotPluginParams` 定義完整的 Plugin 參數，`RankBubblePlotAllLayerParams` 依 Layer 名稱列出各層的參數。建立圖表時只需傳入要覆寫的設定。
+
+```ts
+import type { RankBubblePlotPluginParams, RankBubblePlotAllLayerParams } from '@bpcharts/plugin-choose'
+```
+
+## 相關連結
+
+[RankBadgePlot](/docs/plugins/rank-badge-plot) · [RankPanelPlot](/docs/plugins/rank-panel-plot) · [Plugin 總覽](/docs/plugins/choose)

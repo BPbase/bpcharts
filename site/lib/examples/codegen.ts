@@ -6,21 +6,18 @@ import { exampleDataMap } from './data'
  * - 'playground'：遊樂場執行用（無 import，使用注入的 el / Plugin 類別）
  * - 'standalone'：說明 tab 的最小可執行程式碼（含 import，可直接複製到專案）
  */
-/** 遊樂場結構化編輯（Encoding/Theme/Params 樹編輯器）累積的 patch */
+/** 遊樂場結構化編輯（Encoding/Params 樹編輯器）累積的 patch */
 export interface CodegenPatches {
   encoding?: Record<string, unknown>
-  theme?: Record<string, unknown>
   /** key = spec.chart.plugins 的索引 */
   params?: Record<number, Record<string, unknown>>
 }
 
 export interface CodegenOptions {
-  themeName?: string
-  themeExpression?: string
   mode: 'playground' | 'standalone'
   /** 覆寫資料（遊樂場編輯後重新產生程式碼用） */
   data?: ExampleData
-  /** 結構化編輯的 patch（以 updateEncoding/updateTheme/updateParams 形式輸出） */
+  /** 結構化編輯的 patch（以 updateEncoding/updateParams 形式輸出） */
   patches?: CodegenPatches
 }
 
@@ -113,9 +110,7 @@ export function generateExampleCode(spec: ExampleSpec, options: CodegenOptions):
     return `const ${varNames[i]} = new ${p.type}(${args})`
   })
 
-  const chartOptionLines = ['  data,', spec.chart.theme
-    ? `  theme: ${serializeValue(spec.chart.theme, 1)},`
-    : `  theme: ${options.themeExpression ?? 'choose'},`]
+  const chartOptionLines = ['  data,', '  theme: choose,']
   if (spec.chart.encoding && Object.keys(spec.chart.encoding).length > 0) {
     chartOptionLines.push(`  encoding: ${serializeValue(spec.chart.encoding, 1)},`)
   }
@@ -128,20 +123,15 @@ export function generateExampleCode(spec: ExampleSpec, options: CodegenOptions):
 
   if (options.mode === 'standalone') {
     // core 提供 OrbCharts，圖表與工具類 Plugin 都來自 @bpcharts/plugin-choose。
-    // 主題選 choose 時從 theme-choose 匯入，其他色票仍來自 @orbcharts/theme-basic。
     const pluginTypes = [...new Set(spec.chart.plugins.map((p) => p.type))]
-    const themeName = options.themeName ?? 'choose'
-    const isChoose = !spec.chart.theme && themeName === 'choose'
     const importLines = [
       "import { OrbCharts } from '@orbcharts/core'",
-      ...(spec.chart.theme ? [] : isChoose
-        ? ["import { choose } from '@bpcharts/theme-choose'"]
-        : [`import { ${themeName} } from '@orbcharts/theme-basic'`]),
+      "import { choose } from '@bpcharts/theme-choose'",
       `import { ${pluginTypes.join(', ')} } from '@bpcharts/plugin-choose'`,
     ]
     blocks.push(importLines.join('\n'))
   } else {
-    blocks.push('// 可用變數：OrbCharts、choose 等主題、各 Plugin 類別、el（圖表容器）、console')
+    blocks.push('// 可用變數：OrbCharts、choose、各 Plugin 類別、el（圖表容器）、console')
   }
 
   blocks.push(serializeData(data))
@@ -152,9 +142,6 @@ export function generateExampleCode(spec: ExampleSpec, options: CodegenOptions):
   const patches = options.patches
   if (patches?.encoding && Object.keys(patches.encoding).length > 0) {
     blocks.push(`chart.updateEncoding(${serializeValue(patches.encoding, 0)})`)
-  }
-  if (patches?.theme && Object.keys(patches.theme).length > 0) {
-    blocks.push(`chart.updateTheme(${serializeValue(patches.theme, 0)})`)
   }
   if (patches?.params) {
     for (const [index, patch] of Object.entries(patches.params)) {

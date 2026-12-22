@@ -1,6 +1,6 @@
 ---
 title: 文件總覽
-description: BPCharts 是藍星球資訊的共用圖表函式庫，收錄蛛思使用的輿情分析圖表。
+description: 使用 BPCharts 將資料表繪製成比較、趨勢、占比、排行與關聯圖。
 nav:
   group: 開始
   order: 1
@@ -11,7 +11,7 @@ related:
 
 # BPCharts 文件
 
-BPCharts 是藍星球資訊股份有限公司的共用圖表函式庫，收錄蛛思等產品使用的輿情分析圖表：熱詞排行、聲量趨勢、情緒比較、頻道來源與熱詞關聯。
+BPCharts 是藍星球資訊股份有限公司的共用圖表函式庫。用 Encoding 指定資料欄位，再組合圖表、圖例和提示框，就能在網頁上比較數量、追蹤趨勢或探索項目之間的關聯。
 
 > **第一次使用？** 從 [安裝](/docs/getting-started/installation) 與 [第一張圖](/docs/getting-started/first-chart) 開始，再閱讀 [核心概念](/docs/getting-started/core-concepts)。
 
@@ -19,30 +19,34 @@ BPCharts 是藍星球資訊股份有限公司的共用圖表函式庫，收錄�
 
 | 套件 | 用途 |
 |---|---|
-| `@bpcharts/plugin-choose` | 蛛思圖表 Plugin、圖例、提示框與時間軸控制元件 |
-| `@bpcharts/theme-choose` | 蛛思主題 `choose`、色票與配色工具 |
+| `@bpcharts/plugin-choose` | 圖表 Plugin、圖例、提示框與時間軸控制元件 |
+| `@bpcharts/theme-choose` | 主題 `choose`、色票與配色工具 |
 | `@orbcharts/core` | 圖表核心（peer dependency，`^5.2.0`） |
 
 ## 與 OrbCharts 的關係
 
-BPCharts 由 [OrbCharts](https://github.com/BPbase/orbcharts) 分出，兩者分開維護與發布。
+BPCharts 從 [OrbCharts](https://orbcharts.org) 分出，兩個專案各自維護與發布。OrbCharts 的原始碼位於 [upstairs0102/orbcharts](https://github.com/upstairs0102/orbcharts)。
 
-- **共用 core。** BPCharts 只依賴 `@orbcharts/core`。資料列、Encoding、資料模型、Plugin 與 Layer 的基礎設施都由 core 提供，BPCharts 不另外實作。
-- **圖表與主題各自獨立。** BPCharts 的圖表與主題依蛛思的設計製作，不使用 OrbCharts 的 `plugin-basic` 與 `theme-basic`。
-- **core 文件。** 本文件只說明 BPCharts 會用到的部分。core 的完整說明見 [OrbCharts 文件](https://bpbase.github.io/orbcharts/docs)。
+- **共用 core。** 兩個 `@bpcharts` 套件都以 `@orbcharts/core` 為 peer dependency。資料列、Encoding、資料模型、Plugin 與 Layer 的基礎設施都由 core 提供，BPCharts 不另外實作。
+- **圖表與主題各自獨立。** BPCharts 提供圖表 Plugin 與主題套件。展示頁與遊樂場固定使用[主題 `choose`](/docs/api/theme)。
+- **core 文件。** 本文件只說明 BPCharts 會用到的部分。core 的完整說明見 [OrbCharts 文件](https://orbcharts.org/zh/docs)。
 
 ## 圖表索引
 
-| Plugin | 圖表 | 文件 |
-|---|---|---|
-| `RankBubblePlot` | 熱詞排行泡泡 | [蛛思排行榜與評價分析](/docs/plugins/choose) |
-| `RankBadgePlot` | 議題排行徽章 | [蛛思排行榜與評價分析](/docs/plugins/choose) |
-| `ProgressPlot` | 文章占比環、服務用量環 | [蛛思排行榜與評價分析](/docs/plugins/choose) |
-| `RankPanelPlot` | 評價用詞、觀點、頻道、作者排行面板 | [蛛思排行榜與評價分析](/docs/plugins/choose) |
-| `ComparisonPlot` | 單條、情緒堆疊、分組、比例長條 | [蛛思搜尋與比較](/docs/plugins/standard) |
-| `TrendPlot` | 情緒與主題的時間趨勢 | [蛛思搜尋與比較](/docs/plugins/standard) |
-| `DotMatrixPlot` | 頻道日曆、日期排名、項目相關性 | [蛛思搜尋與比較](/docs/plugins/standard) |
-| `SharePlot` | 頻道比例、情緒比例、留言與社群反應 | [蛛思搜尋與比較](/docs/plugins/standard) |
-| `RadialRelationPlot` | 熱詞影響力、熱詞網絡、項目雷達 | [蛛思搜尋與比較](/docs/plugins/standard) |
+[Plugin 總覽](/docs/plugins/choose)說明各圖表的適用情境與[共用參數](/docs/plugins/choose#共用參數)。選定圖表後，從各頁的「使用欄位」與「快速開始」試畫。
 
-`ChooseTooltip`、`ChooseLegend`、`StackedLegend` 與 `TimeWindow` 是搭配上述圖表的控制元件，說明見 [蛛思搜尋與比較](/docs/plugins/standard#控制與事件)。
+| 想看什麼 | 可用的 Plugin |
+| --- | --- |
+| 數量差距與組成 | [ComparisonPlot](/docs/plugins/comparison-plot) |
+| 時間趨勢與單日分布 | [TrendPlot](/docs/plugins/trend-plot) · [DotMatrixPlot](/docs/plugins/dot-matrix-plot) |
+| 各項占比與目標進度 | [SharePlot](/docs/plugins/share-plot) · [ProgressPlot](/docs/plugins/progress-plot) |
+| 排名與分組清單 | [RankBubblePlot](/docs/plugins/rank-bubble-plot) · [RankBadgePlot](/docs/plugins/rank-badge-plot) · [RankPanelPlot](/docs/plugins/rank-panel-plot) |
+| 項目關聯與多項評分 | [RadialRelationPlot](/docs/plugins/radial-relation-plot) · [DotMatrixPlot](/docs/plugins/dot-matrix-plot) |
+
+## 控制元件
+
+- 加入 [ChooseTooltip](/docs/plugins/choose-tooltip)，讓讀者查看指標所在位置的數值。
+- 用 [StackedLegend](/docs/plugins/stacked-legend) 解釋色塊，或用 [ChooseLegend](/docs/plugins/choose-legend) 切換系列。
+- 搭配 [TimeWindow](/docs/plugins/time-window) 圈選日期範圍。
+
+要讓圖表與控制元件共用資料、回應點擊或更新畫面，請參考[組合與事件](/docs/plugins/standard)。

@@ -1,0 +1,138 @@
+---
+title: DotMatrixPlot
+description: 以圓點大小呈現兩個維度交叉後的數值，適合找出某天最忙的來源或各項目的最高分。
+nav:
+  group: Plugins
+  order: 8
+charts:
+  - s08
+  - d02
+  - c09
+related:
+  - /docs/plugins/radial-relation-plot
+  - /docs/plugins/trend-plot
+  - /docs/plugins/time-window
+---
+
+# DotMatrixPlot
+
+以圓點大小呈現兩個維度交叉後的數值，適合找出某天最忙的來源或各項目的最高分。
+
+## 使用欄位
+
+| 欄位 | 使用方式 |
+| --- | --- |
+| `series` | 日曆與日期排名的系列名稱。關聯圖也用它識別項目，並直接顯示為列名。 |
+| `category` | 日期或月份。關聯圖改放比較對象的名稱。 |
+| `value` | 數量或分數。關聯圖輸入 0 到 100，例如 30 表示 30%。 |
+
+[Series](/docs/data-formats/series) · [Encoding](/docs/api/encoding)
+
+## 支援的圖表
+
+- [日曆點陣圖](/playground/s08) 將 `calendar` 的日期排成欄。
+- [日期排名圖](/playground/d02) 用 `rank` 依選取期間的總量排序。
+- [關聯矩陣](/playground/c09) 用 `relation` 比較各項分數，標出最高分的對象。
+
+## 快速開始
+
+先準備有寬高的容器，例如 `<div id="chart" style="height: 420px"></div>`。
+
+```ts
+import { OrbCharts } from '@orbcharts/core'
+import { choose } from '@bpcharts/theme-choose'
+import { DotMatrixPlot } from '@bpcharts/plugin-choose'
+
+const data = [
+  { series: '北區', category: '2026-05-01', value: 32 },
+  { series: '北區', category: '2026-05-02', value: 64 },
+  { series: '南區', category: '2026-05-01', value: 50 },
+  { series: '南區', category: '2026-05-02', value: 20 },
+]
+const plot = new DotMatrixPlot({ period: '2026-05' })
+const chart = new OrbCharts(document.querySelector('#chart')!, {
+  theme: choose, data, plugins: [plot],
+})
+```
+
+## 日曆與排名
+
+`unit: 'day'` 搭配 `period: '2026-05'` 顯示五月的每一天。要看全年各月，改為 `unit: 'month'` 和 `period: '2026'`。日曆內建 `Callout`，滑入時會顯示日期與數量，無須加掛提示框。
+
+```ts
+plot.updateParams({ mode: 'rank', start: '2026-05-01', end: '2026-05-02' })
+```
+
+`calendarLayout: 'mobile'` 將表頭從 137 px 增至 235 px。若要保持原列高，請同步增加 98 px 容器高度。`calendarSeriesColors` 搭配 `encoding.color.by: 'series'` 與 `assign` 可同步調整列名、圓點與提示框的顏色。
+
+## 關聯矩陣
+
+每個項目與比較對象的組合各佔一列。下例中「交通」在北區得分較高。若隱藏北區，`bestScope: 'visible'` 會重新選出南區，`'all'` 則仍標示北區。
+
+```ts
+chart.setData([
+  { series: '交通', category: '北區', value: 72 },
+  { series: '交通', category: '南區', value: 58 },
+])
+plot.updateParams({ mode: 'relation', relationLayout: 'bands' })
+```
+
+分數先截去小數，0 不畫點。`bands` 與 `compare` 將 1–25、26–50、51–75、76–100 分別對應到 8、12、18、22 px 的圓點。空間不足會等比例縮小。`compare` 固定列距，隱藏一欄時其他列不移動。
+
+- 寬版 `bands` 可用 `relationRowHeight(max)` 依該列最大可見值計算列高。全部隱藏時傳 0。
+- `itemLabels: 'wrap'` 可用 `relationItemRows(width, stacked, items).extra` 取得額外高度。每筆傳 `{ item, best }`，可用 `reserve` 記錄已預留的高度。比較版第四個參數傳 `'compare'`，另讀取 `headerExtra`。
+- 手機直排可用 `itemLayout: 'stacked'`。建議高度為 238 px 加上每列 200 px，有展開按鈕時再加 55 px。
+
+## Plugin 參數
+
+| 參數 | 型別 | 預設值 | 說明 |
+| --- | --- | --- | --- |
+| `mode` | `'calendar' \| 'relation' \| 'rank'` | `'calendar'` | `calendar` 按日期排欄，`rank` 按期間總量排名，`relation` 比較各項得分。 |
+| `unit` | `'day' \| 'month'` | `'day'` | 日格或月格。 |
+| `period` | `string` | `''` | 指定 YYYY-MM 或 YYYY，空白從首筆決定。 |
+| `start` | `string` | `''` | 日期排名起日，空字串使用第一天。 |
+| `end` | `string` | `''` | 日期排名迄日，空字串使用最後一天。 |
+| `footer` | `number` | `0` | 日期排名圖底部預留高度（px），正值啟用縮放和平移。 |
+| `limit` | `number` | `10` | 預設列數。 |
+| `expanded` | `boolean` | `false` | 顯示全部列。 |
+| `hidden` | `string[]` | `[]` | 隱藏的主題。 |
+| `sizeScaleType` | `'area' \| 'radius'` | `'area'` | 連續比例下，數值對應面積或半徑。 |
+| `bestScope` | `'all' \| 'visible'` | `'visible'` | 最相關主題的候選範圍。all 只隱藏點，visible 會依可見主題重算。 |
+| `calendarLayout` | `'auto' \| 'mobile'` | `'auto'` | 日曆設為 `mobile` 時會加寬名稱欄、折行圖例，並在圖例和日期之間預留操作按鈕的空間。 |
+| `calendarSeriesColors` | `boolean` | `false` | 僅 calendar 模式。以系列指定色繪製頻道列名、泡泡與提示，未指定時沿用交替色。 |
+| `relationLayout` | `'auto' \| 'bands' \| 'compare'` | `'auto'` | 僅 relation。auto 維持連續比例。bands、compare 採四級點徑，寬版 bands 依可見圓點增高，compare 採固定列距及分寬度圖例。 |
+| `relationColors` | `string[]` | `[]` | 僅 relation 模式。最相關主題色點及各主題圓點，依主題（category）的順序指定 #RRGGBB 色票，未指定的主題沿用內建配色。 |
+| `itemLayout` | `'auto' \| 'stacked'` | `'auto'` | relation 的項目排版。auto 依圖寬配置，stacked 將項目和最相關主題由上到下排列。 |
+| `itemLabels` | `'auto' \| 'wrap'` | `'auto'` | 僅 relation 的項目和最相關主題。auto 維持單行截字，wrap 依欄寬換行並延伸命中區。 |
+| `datasetIndex` | `number` | `0` | 指定資料集，從 0 起算。 |
+| `graphicRenderer` | `'svg' \| 'canvas'` | `'canvas'` | 選擇資料圖形的繪製方式。文字層使用 SVG。 |
+| `styles` | `object` | [共用設定](/docs/plugins/choose#共用參數) | 設定過渡時間等共用樣式。 |
+| `emptyText` | `string` | `'沒有搜尋結果。'` | 沒有可繪製的資料時顯示的文字。 |
+
+## Layer 參數
+
+每層都可設定 `opacity`（`number`，預設 `1`，範圍 0 到 1）。[切換圖層](/docs/plugins/choose#圖層顯示機制)
+
+| Layer | 繪製方式 | 用途 |
+| --- | --- | --- |
+| `Grid` | SVG、Canvas | 繪圖區背景與格線 |
+| `Dot` | SVG、Canvas | 數值圓點 |
+| `RankAxis` | SVG | 排名刻度 |
+| `TimeHeader` | SVG | 日期欄標題 |
+| `ColumnHeader` | SVG | 欄位標題 |
+| `RowLabel` | SVG | 列名與標記 |
+| `BestMatch` | SVG | 最高分項目 |
+| `Callout` | SVG | 內建提示框 |
+| `More` | SVG | 展開與收合按鈕 |
+
+## TypeScript 型別
+
+`DotMatrixPlotPluginParams` 定義完整的 Plugin 參數，`DotMatrixPlotAllLayerParams` 依 Layer 名稱列出各層的參數。建立圖表時只需傳入要覆寫的設定。
+
+```ts
+import type { DotMatrixPlotPluginParams, DotMatrixPlotAllLayerParams } from '@bpcharts/plugin-choose'
+```
+
+## 相關連結
+
+[RadialRelationPlot](/docs/plugins/radial-relation-plot) · [TrendPlot](/docs/plugins/trend-plot) · [TimeWindow](/docs/plugins/time-window) · [Plugin 總覽](/docs/plugins/choose)

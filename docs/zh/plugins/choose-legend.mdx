@@ -1,0 +1,105 @@
+---
+title: ChooseLegend
+description: 讓讀者用滑鼠或鍵盤切換可見的系列。把隱藏清單保存在應用程式裡，就能讓圖表與表格共用選取狀態。
+nav:
+  group: Plugins
+  order: 12
+related:
+  - /docs/plugins/trend-plot
+  - /docs/plugins/stacked-legend
+  - /docs/plugins/time-window
+---
+
+# ChooseLegend
+
+讓讀者用滑鼠或鍵盤切換可見的系列。把隱藏清單保存在應用程式裡，就能讓圖表與表格共用選取狀態。
+
+## 使用欄位
+
+| 欄位 | 使用方式 |
+| --- | --- |
+| `items` | 每筆提供唯一的 `key`、顯示文字 `label` 與六位十六進位色碼 `color`。 |
+| `series` | 圖例回傳的 `data.series` 就是該項的 `key`。請與圖表的系列名稱保持一致。 |
+| `hidden` | 目前隱藏的鍵。更新時需同時傳給圖例與圖表。 |
+
+`trend` 使用圓點，`comparison` 使用雙圈，`filter` 可整組切換。
+
+## 快速開始
+
+先準備有寬高的容器，例如 `<div id="chart" style="height: 420px"></div>`。
+
+```ts
+import { OrbCharts } from '@orbcharts/core'
+import { choose } from '@bpcharts/theme-choose'
+import { ChooseLegend, TrendPlot, legendLayout, type PickData } from '@bpcharts/plugin-choose'
+
+const el = document.querySelector<HTMLElement>('#chart')!
+const items = [
+  { key: 'web', label: '網站', color: '#387E6D' },
+  { key: 'app', label: '應用程式', color: '#587791' },
+]
+const footer = legendLayout(el.clientWidth, items.length, false).height
+const plot = new TrendPlot({ mode: 'topic', footer })
+const legend = new ChooseLegend({ items })
+const chart = new OrbCharts(el, {
+  theme: choose,
+  data: [
+    { series: 'web', category: '2026-04-01', value: 48 },
+    { series: 'web', category: '2026-04-02', value: 60 },
+    { series: 'app', category: '2026-04-01', value: 42 },
+    { series: 'app', category: '2026-04-02', value: 30 },
+  ],
+  encoding: { color: { by: 'series', assign: { web: '#387E6D', app: '#587791' } } },
+  plugins: [plot, legend],
+})
+
+let hidden: string[] = []
+const sub = chart.context.event$.subscribe(event => {
+  if (event.pluginName !== 'ChooseLegend' || event.eventName !== 'click') return
+  const change = event.data as PickData | undefined
+  const key = change?.series
+  if (change?.action !== 'toggle' || !key) return
+  hidden = hidden.includes(key) ? hidden.filter(k => k !== key) : [...hidden, key]
+  legend.updateParams({ hidden })
+  plot.updateParams({ hidden })
+})
+// 卸載時呼叫 sub.unsubscribe() 和 chart.destroy()
+```
+
+## 圖例事件
+
+點擊項目、按 Enter 或空白鍵時，事件的 `data.action` 為 `toggle`。`filter` 的群組標題會送出 `toggleGroup`。可在仍有可見項目時全部隱藏，全部隱藏時再全部顯示。
+
+`grouped` 只用於 `trend`，可將總量與其他系列分開。容器寬度或項目數變動時，重新計算 `legendLayout(width, items.length, grouped, variant).height`，同步調整主圖的 `footer`。若搭配 [TimeWindow](/docs/plugins/time-window)，可把圖例高度傳給滑桿的 `bottom`。
+
+## Plugin 參數
+
+| 參數 | 型別 | 預設值 | 說明 |
+| --- | --- | --- | --- |
+| `variant` | `'trend' \| 'comparison' \| 'filter'` | `'trend'` | 選擇圓點、雙圈或分組篩選圖例。 |
+| `items` | `{ key: string; label: string; color: string }[]` | `[]` | 系列鍵、顯示名稱和色碼。 |
+| `title` | `string` | `''` | 圖例標題。 |
+| `hidden` | `string[]` | `[]` | 停用的鍵。 |
+| `grouped` | `boolean` | `false` | 情緒趨勢的總量和情緒分成兩組。 |
+
+## Layer 參數
+
+每層都可設定 `opacity`（`number`，預設 `1`，範圍 0 到 1）。[切換圖層](/docs/plugins/choose#圖層顯示機制)
+
+| Layer | 繪製方式 | 用途 |
+| --- | --- | --- |
+| `Swatch` | SVG | 色彩標記 |
+| `Toggle` | SVG | 項目與切換區 |
+| `GroupLabel` | SVG | 群組標題 |
+
+## TypeScript 型別
+
+`ChooseLegendPluginParams` 定義完整的 Plugin 參數，`ChooseLegendAllLayerParams` 依 Layer 名稱列出各層的參數。建立圖表時只需傳入要覆寫的設定。
+
+```ts
+import type { ChooseLegendPluginParams, ChooseLegendAllLayerParams } from '@bpcharts/plugin-choose'
+```
+
+## 相關連結
+
+[TrendPlot](/docs/plugins/trend-plot) · [StackedLegend](/docs/plugins/stacked-legend) · [TimeWindow](/docs/plugins/time-window) · [Plugin 總覽](/docs/plugins/choose)

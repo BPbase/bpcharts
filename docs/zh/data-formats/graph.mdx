@@ -6,7 +6,7 @@ nav:
   order: 3
 related:
   - /docs/data-formats/overview
-  - /docs/plugins/standard
+  - /docs/plugins/radial-relation-plot
 ---
 
 # Graph
@@ -15,10 +15,10 @@ graph 模型由節點與連線組成。同時有 `source` 與 `target` 的列是
 
 ```ts
 const rows = [
-  // 節點：D1 熱詞
+  // 節點：熱詞
   { id: 'w0', topic: '旅遊', name: '花蓮', type: 'location', count: 420 },
   { id: 'w1', topic: '旅遊', name: '溫泉', type: 'keyword', count: 383 },
-  // 連線：D3 共現
+  // 連線：共現
   { id: 'l0', topic: '旅遊', source: '花蓮', target: '溫泉', count: 96 },
 ]
 
@@ -34,4 +34,4 @@ const encoding = {
 - 連線不分方向。一對詞只有一條連線時，兩個方向共用同一個數值；兩個方向各有一條時分別讀取。
 - 以 `dataset.from` 依主題拆分時，節點與連線都要帶主題欄位。
 
-比例、弧線與中心詞的規則見 [蛛思搜尋與比較](/docs/plugins/standard#泡泡大小和熱詞分類圖)。
+比例、弧線與中心詞的規則見 [RadialRelationPlot 的共現比例](/docs/plugins/radial-relation-plot#共現比例)。

@@ -1,0 +1,132 @@
+---
+title: SharePlot
+description: 用圓環或矩形面積比較各項占整體的比例。要展示單一數值離目標還有多遠，可改用 ProgressPlot。
+nav:
+  group: Plugins
+  order: 3
+charts:
+  - s09
+  - c03
+  - a02
+  - w02
+related:
+  - /docs/plugins/progress-plot
+  - /docs/plugins/comparison-plot
+  - /docs/plugins/choose-tooltip
+---
+
+# SharePlot
+
+用圓環或矩形面積比較各項占整體的比例。要展示單一數值離目標還有多遠，可改用 ProgressPlot。
+
+## 使用欄位
+
+| 欄位 | 使用方式 |
+| --- | --- |
+| `name` | 各項目的名稱，顯示在排名、圓心提示或分組標題。 |
+| `category` | 識別項目與配色順序。社群反應圖用反應鍵。 |
+| `value` | 每項的數量。一般占比圖會依合計計算比例。 |
+| `value.fold` | 情緒占比與留言環使用同一列中的多個數值欄位。 |
+
+[Series](/docs/data-formats/series) · [Encoding](/docs/api/encoding)
+
+## 支援的圖表
+
+- [占比與排名](/playground/s09) 用 `channel` 顯示整體分布與前幾名。
+- [分組情緒環](/playground/c03) 用 `emotion` 比較多組比例。[留言環](/playground/a02) 用 `reply` 標示來源。
+- [社群反應圖](/playground/w02) 可切換 `donut`、`rose`、`treemap`。
+
+## 快速開始
+
+先準備有寬高的容器，例如 `<div id="chart" style="height: 420px"></div>`。
+
+```ts
+import { OrbCharts } from '@orbcharts/core'
+import { choose } from '@bpcharts/theme-choose'
+import { SharePlot } from '@bpcharts/plugin-choose'
+
+const data = [
+  { name: '直接造訪', category: 'direct', value: 50 },
+  { name: '搜尋', category: 'search', value: 30 },
+  { name: '推薦連結', category: 'referral', value: 20 },
+]
+const plot = new SharePlot({ channelTitle: '流量來源', top: 2 })
+const chart = new OrbCharts(document.querySelector('#chart')!, {
+  theme: choose, data, plugins: [plot],
+})
+```
+
+## 排名與分母
+
+`channel` 採輸入順序，若要顯示最高的兩個來源，請先依數量遞減排列。`top` 只限制排行數量。上例第一項仍為 50%，分母含未列入前兩名的推薦連結。
+
+## 比較情緒比例
+
+每列提供一個項目的正面、中立與負面數量，用 [emotionEncoding()](/docs/plugins/standard#情緒欄位) 對應欄位。下面的設定讓每個圓環固定顯示負面比例。
+
+```ts
+import { emotionEncoding } from '@bpcharts/plugin-choose'
+
+const feedback = [
+  { name: '配送', category: '配送', positive: 72, neutral: 20, negative: 8 },
+  { name: '客服', category: '客服', positive: 65, neutral: 30, negative: 5 },
+]
+chart.updateEncoding(emotionEncoding())
+chart.setData(feedback)
+plot.updateParams({
+  mode: 'emotion', metric: 'negative', emotionEmphasis: 'metric',
+})
+```
+
+`metric: 'all'` 恢復滑入提示。長標題可用 `emotionLayout: 'wrap'`，每欄建議至少 190 px。以 `emotionRingHeight(names)` 計算一排所需高度。`reply` 依 fold 順序繪製扇區。
+
+## 社群反應
+
+以 `category` 傳入 `like`、`wow`、`ha`、`love`、`cry` 或 `angry`，`value` 放反應次數。搭配 [ChooseTooltip](/docs/plugins/choose-tooltip) 查看數量與占比。
+
+## Plugin 參數
+
+| 參數 | 型別 | 預設值 | 說明 |
+| --- | --- | --- | --- |
+| `mode` | `'channel' \| 'emotion' \| 'reply' \| 'donut' \| 'rose' \| 'treemap'` | `'channel'` | 選擇圓環、社群反應或矩形樹圖。 |
+| `top` | `number` | `3` | 排名區顯示的項目數。 |
+| `channelTitle` | `string` | `''` | 僅 channel 模式。未指向頻道時的中央標題，空字串顯示「頻道聲量」。 |
+| `channelLayout` | `'auto' \| 'wrap'` | `'auto'` | `wrap` 讓名稱最多換成四行，排名、名稱與小圓環共用點擊區。 |
+| `metric` | `'all' \| 'neutral' \| 'positive' \| 'negative'` | `'all'` | 情緒選取。 |
+| `emotionNames` | `EmotionNames` | `defaultEmotionNames` | 對應 `value.fold` 項目的名稱。見[情緒欄位](/docs/plugins/standard#情緒欄位)。 |
+| `emotionEmphasis` | `'hover' \| 'metric'` | `'hover'` | 僅 emotion 模式。hover 滑入才顯示比例，metric 在選定單一情緒時固定顯示比例並加粗該弧段。 |
+| `emotionLayout` | `'auto' \| 'wrap'` | `'auto'` | 僅 emotion 模式。auto 維持單行標題，wrap 依欄寬換行並在圓環下方排列三項百分比。 |
+| `topicEmotionColors` | `{ neutral: string; positive: string; negative: string }[]` | `[]` | 僅 emotion 模式。依原主題索引指定中立、正面、負面三種 #RRGGBB 顏色。未指定的主題沿用預設色票。 |
+| `origin` | `'news' \| 'facebook' \| 'instagram' \| 'forum' \| 'blog' \| 'youtube'` | `'news'` | 留言環的中央來源圖示。 |
+| `datasetIndex` | `number` | `0` | 指定資料集，從 0 起算。 |
+| `graphicRenderer` | `'svg' \| 'canvas'` | `'canvas'` | 選擇資料圖形的繪製方式。文字層使用 SVG。 |
+| `styles` | `object` | [共用設定](/docs/plugins/choose#共用參數) | 設定過渡時間等共用樣式。 |
+| `emptyText` | `string` | `'沒有搜尋結果。'` | 沒有可繪製的資料時顯示的文字。 |
+
+## Layer 參數
+
+每層都可設定 `opacity`（`number`，預設 `1`，範圍 0 到 1）。[切換圖層](/docs/plugins/choose#圖層顯示機制)
+
+| Layer | 繪製方式 | 用途 |
+| --- | --- | --- |
+| `Slice` | SVG、Canvas | 圓環扇區 |
+| `Rose` | SVG、Canvas | 玫瑰圖扇區 |
+| `Treemap` | SVG、Canvas | 矩形區塊 |
+| `Ranking` | SVG | 排名與小圓環 |
+| `CenterText` | SVG | 圓心文字 |
+| `PanelTitle` | SVG | 各組標題 |
+| `SliceLabel` | SVG | 扇區標籤 |
+| `CenterIcon` | SVG | 圓心圖示 |
+| `ReactionIcon` | SVG | 反應圖示 |
+
+## TypeScript 型別
+
+`SharePlotPluginParams` 定義完整的 Plugin 參數，`SharePlotAllLayerParams` 依 Layer 名稱列出各層的參數。建立圖表時只需傳入要覆寫的設定。
+
+```ts
+import type { SharePlotPluginParams, SharePlotAllLayerParams } from '@bpcharts/plugin-choose'
+```
+
+## 相關連結
+
+[ProgressPlot](/docs/plugins/progress-plot) · [ComparisonPlot](/docs/plugins/comparison-plot) · [ChooseTooltip](/docs/plugins/choose-tooltip) · [Plugin 總覽](/docs/plugins/choose)

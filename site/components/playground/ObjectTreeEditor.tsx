@@ -27,7 +27,7 @@ interface Props {
 }
 
 /**
- * 通用物件樹編輯器 — Encoding / Theme / Plugin Params 的動態編輯介面。
+ * 通用物件樹編輯器 — Encoding / Plugin Params 的動態編輯介面。
  * 結構由值本身推導（零寫死），依型別決定控件：
  * - boolean → checkbox、number → 數字輸入、string/null → 文字輸入
  * - 物件 / 陣列 → 摺疊子樹（陣列項目可編輯，長度不可增減）

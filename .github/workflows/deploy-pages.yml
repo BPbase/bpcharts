@@ -9,7 +9,6 @@ on:
       - 'docs/**'
       - 'examples/**'
       - 'packages/@bpcharts/**'
-      - 'packages/@orbcharts/theme-basic/**'
       - 'pnpm-workspace.yaml'
       - 'pnpm-lock.yaml'
       - '.nvmrc'

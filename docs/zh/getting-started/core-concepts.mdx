@@ -20,7 +20,7 @@ related:
 - **資料列**：平面物件陣列，例如從資料庫或 API 取得的熱詞表。欄位名稱不限。
 - **Encoding**：宣告哪個欄位對應到 core 的 `dataset`、`series`、`category`、`value`。說明見 [Encoding](/docs/api/encoding)。
 - **Plugin**：`@bpcharts/plugin-choose` 的圖表，例如 `TrendPlot`、`ComparisonPlot`。
-- **主題**：`@bpcharts/theme-choose` 的 `choose`，提供蛛思的色票與字型設定。說明見 [主題](/docs/api/theme)。
+- **主題**：`@bpcharts/theme-choose` 的 `choose`，提供預設色票與字型設定。說明見 [主題](/docs/api/theme)。
 
 ## 資料不動，只換圖
 
@@ -38,7 +38,7 @@ Plugin 只經由 Encoding 讀取欄位，不讀取 `data` 等自訂子欄位。�
 
 core 會依 Plugin 的需要，把資料列整理成不同模型。
 
-- **series**：每列是一個數值，用 `series`、`category` 分組。大多數蛛思圖表使用這個模型。見 [Series](/docs/data-formats/series)。
+- **series**：每列是一個數值，用 `series`、`category` 分組。大多數圖表使用這個模型。見 [Series](/docs/data-formats/series)。
 - **graph**：有 `source`、`target` 的列是連線，其餘是節點。`RadialRelationPlot` 的 orbit、linear、network 模式使用。見 [Graph](/docs/data-formats/graph)。
 
 ## 情緒

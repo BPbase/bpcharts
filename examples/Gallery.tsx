@@ -294,7 +294,7 @@ export function Gallery({ id, base, english, playground, paletteLink }: Options 
           <h1>{compare ? t(title + '・版本比較', 'Compare layouts') : english ? activeCase.en : activeCase.zh}</h1>
         </div>
         {playground && id !== 'evaluation' && (
-          <a href={playground + '/' + current + '?theme=choose'}>{t('在遊樂場編輯', 'Edit in playground')} ↗</a>
+          <a href={playground + '/' + current}>{t('在遊樂場編輯', 'Edit in playground')} ↗</a>
         )}
       </header>
       <div className="bp-tools">

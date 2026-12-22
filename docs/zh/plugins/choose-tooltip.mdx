@@ -1,0 +1,79 @@
+---
+title: ChooseTooltip
+description: 指標移到圖形上時顯示名稱與數值。對照多條趨勢線時，同一日期的讀值會放在同一個提示框。
+nav:
+  group: Plugins
+  order: 10
+related:
+  - /docs/plugins/trend-plot
+  - /docs/plugins/comparison-plot
+---
+
+# ChooseTooltip
+
+指標移到圖形上時顯示名稱與數值。對照多條趨勢線時，同一日期的讀值會放在同一個提示框。
+
+## 使用欄位
+
+| 欄位 | 使用方式 |
+| --- | --- |
+| `name`、`value` | 取自圖表發出的事件，沿用資料點名稱與數值。 |
+| `displayValue`、`percent` | 有格式化文字時優先顯示，否則可顯示百分比。 |
+| `trend.rows` | 趨勢圖在同一時段的各個系列與數值。 |
+
+與繪圖 Plugin 一起放入 `plugins`，不需要另外準備提示框資料。
+
+## 快速開始
+
+先準備有寬高的容器，例如 `<div id="chart" style="height: 420px"></div>`。
+
+```ts
+import { OrbCharts } from '@orbcharts/core'
+import { choose } from '@bpcharts/theme-choose'
+import { ComparisonPlot, ChooseTooltip } from '@bpcharts/plugin-choose'
+
+const tooltip = new ChooseTooltip({ placement: 'side' })
+const chart = new OrbCharts(document.querySelector('#chart')!, {
+  theme: choose,
+  data: [
+    { name: '一般諮詢', category: '一般諮詢', value: 36 },
+    { name: '退換貨', category: '退換貨', value: 12 },
+  ],
+  plugins: [new ComparisonPlot(), tooltip],
+})
+```
+
+## 定位與內容
+
+一般提示框使用 `pointer` 時跟隨游標，靠近右邊界時移到左側。`side` 將提示框靠齊圖表右側，高度仍跟隨指標。
+
+[趨勢圖](/playground/s07) 的提示框依日期定位，缺值顯示「—」。帶有 `comparison` 的事件則使用多行比較提示。這兩種提示有各自的定位規則。
+
+[日曆點陣圖](/playground/s08) 已具備自己的提示層。圖例與時間滑桿的操作不會觸發本元件。
+
+## Plugin 參數
+
+| 參數 | 型別 | 預設值 | 說明 |
+| --- | --- | --- | --- |
+| `placement` | `'pointer' \| 'side'` | `'pointer'` | 一般提示框跟隨指標或靠右顯示。 |
+
+## Layer 參數
+
+每層都可設定 `opacity`（`number`，預設 `1`，範圍 0 到 1）。[切換圖層](/docs/plugins/choose#圖層顯示機制)
+
+| Layer | 繪製方式 | 用途 |
+| --- | --- | --- |
+| `Anchor` | SVG | 提示標記 |
+| `Content` | SVG | 提示框與文字 |
+
+## TypeScript 型別
+
+`ChooseTooltipPluginParams` 定義完整的 Plugin 參數，`ChooseTooltipAllLayerParams` 依 Layer 名稱列出各層的參數。建立圖表時只需傳入要覆寫的設定。
+
+```ts
+import type { ChooseTooltipPluginParams, ChooseTooltipAllLayerParams } from '@bpcharts/plugin-choose'
+```
+
+## 相關連結
+
+[TrendPlot](/docs/plugins/trend-plot) · [ComparisonPlot](/docs/plugins/comparison-plot) · [Plugin 總覽](/docs/plugins/choose)

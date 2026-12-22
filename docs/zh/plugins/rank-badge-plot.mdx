@@ -1,0 +1,112 @@
+---
+title: RankBadgePlot
+description: 把同一組的多個詞排在一枚徽章裡，以徽章大小表示排名或數值。
+nav:
+  group: Plugins
+  order: 6
+charts:
+  - topic-classic
+  - topic-weighted
+related:
+  - /docs/plugins/rank-bubble-plot
+  - /docs/plugins/rank-panel-plot
+---
+
+# RankBadgePlot
+
+把同一組的多個詞排在一枚徽章裡，以徽章大小表示排名或數值。
+
+## 使用欄位
+
+| 欄位 | 使用方式 |
+| --- | --- |
+| `series` | 同一系列的列合併為一枚徽章。省略時每列各畫一枚。 |
+| `name` | 系列內每列提供一個詞。沒有系列時會按空白拆詞。 |
+| `value` | 同組取最大值，適合每一列都帶有相同組別總數的資料。 |
+
+[Series](/docs/data-formats/series) · [Encoding](/docs/api/encoding)
+
+## 支援的圖表
+
+- [依名次排列](/playground/topic-classic) 使用 `topicClassic`。請先依排名整理輸入順序。
+- [依數量縮放](/playground/topic-weighted) 使用 `topicWeighted`。數值相近的組別會得到相近的大小。
+
+## 快速開始
+
+先準備有寬高的容器，例如 `<div id="chart" style="height: 420px"></div>`。
+
+```ts
+import { OrbCharts } from '@orbcharts/core'
+import { choose } from '@bpcharts/theme-choose'
+import { RankBadgePlot, topicWeighted } from '@bpcharts/plugin-choose'
+
+const plot = new RankBadgePlot({ ...topicWeighted, unit: '次' })
+const chart = new OrbCharts(document.querySelector('#chart')!, {
+  theme: choose,
+  data: [
+    { series: '戶外', name: '露營', value: 120 },
+    { series: '戶外', name: '健行', value: 120 },
+    { series: '室內', name: '桌遊', value: 65 },
+    { series: '室內', name: '閱讀', value: 65 },
+  ],
+  plugins: [plot],
+})
+```
+
+## 名次與數值
+
+上例會畫兩枚徽章，戶外組的值為 120。每組依輸入順序顯示最多五行，完整詞彙可從事件的 `data.hotwords` 取得。
+
+`scaleBy: 'rank'` 在預設大小下以 190、150、130、115、95 px 為五個基準，其他筆數在相鄰基準間插值。`scaleBy: 'value'` 依數值範圍縮放。單筆或全部正值相等時採最大尺寸，多筆全零時採最小尺寸。
+
+## 調整顏色
+
+`minFill` 和 `maxFill` 的 `stops` 要有相同數量，至少兩個六位十六進位色碼。以下設定讓每枚徽章都有垂直漸層。
+
+```ts
+plot.updateParams({
+  minFill: { color: '#587791', opacity: 0.6, stops: ['#78A6B8', '#587791'] },
+  maxFill: { color: '#204966', opacity: 1, stops: ['#587791', '#204966'] },
+})
+```
+
+滑入時徽章先放大到 1.13 倍，再於 200 毫秒內完成回彈，停在 1.1 倍。要預估折行高度，可呼叫 `badgeLayout(values, params, width, mobile)`，`params` 可由 `badgeDefaults` 合併自訂設定取得。
+
+## Plugin 參數
+
+| 參數 | 型別 | 預設值 | 說明 |
+| --- | --- | --- | --- |
+| `scaleBy` | `'rank' \| 'value'` | `'rank'` | 依名次或數值決定尺寸。 |
+| `sizeScaleType` | `'radius' \| 'area'` | `'area'` | 數值模式依邊長或面積插值。 |
+| `minSize` | `number` | `95` | 最小邊長（px），必須大於 0。 |
+| `maxSize` | `number` | `190` | 最大邊長（px），不可小於最小邊長。 |
+| `minFill` | `BadgeFill` | `{ color: '#587791', opacity: 0.5 }` | 最小端的色碼、透明度與可選漸層。 |
+| `maxFill` | `BadgeFill` | `{ color: '#587791', opacity: 1 }` | 最大端的色碼、透明度與可選漸層。 |
+| `unit` | `string` | `'則'` | 滑入時數值後的單位。 |
+| `device` | `'auto' \| 'desktop' \| 'mobile'` | `'auto'` | 手機直排或桌機置中折行。 |
+| `datasetIndex` | `number` | `0` | 指定資料集，從 0 起算。 |
+| `graphicRenderer` | `'svg' \| 'canvas'` | `'canvas'` | 選擇資料圖形的繪製方式。文字層使用 SVG。 |
+| `styles` | `object` | [共用設定](/docs/plugins/choose#共用參數) | 設定過渡時間等共用樣式。 |
+| `emptyText` | `string` | `'沒有搜尋結果。'` | 沒有可繪製的資料時顯示的文字。 |
+
+## Layer 參數
+
+每層都可設定 `opacity`（`number`，預設 `1`，範圍 0 到 1）。[切換圖層](/docs/plugins/choose#圖層顯示機制)
+
+| Layer | 繪製方式 | 用途 |
+| --- | --- | --- |
+| `Badge` | SVG、Canvas | 徽章底圖 |
+| `WordStack` | SVG | 分行文字 |
+| `Count` | SVG | 滑入時的數值 |
+
+## TypeScript 型別
+
+`RankBadgePlotPluginParams` 定義完整的 Plugin 參數，`RankBadgePlotAllLayerParams` 依 Layer 名稱列出各層的參數。建立圖表時只需傳入要覆寫的設定。
+
+```ts
+import type { RankBadgePlotPluginParams, RankBadgePlotAllLayerParams } from '@bpcharts/plugin-choose'
+```
+
+## 相關連結
+
+[RankBubblePlot](/docs/plugins/rank-bubble-plot) · [RankPanelPlot](/docs/plugins/rank-panel-plot) · [Plugin 總覽](/docs/plugins/choose)

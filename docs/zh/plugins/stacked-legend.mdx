@@ -1,0 +1,91 @@
+---
+title: StackedLegend
+description: 在圖表右上方垂直列出色塊與文字，適合說明堆疊區段的意義。
+nav:
+  group: Plugins
+  order: 11
+related:
+  - /docs/plugins/choose-legend
+  - /docs/plugins/rank-panel-plot
+---
+
+# StackedLegend
+
+在圖表右上方垂直列出色塊與文字，適合說明堆疊區段的意義。
+
+## 使用欄位
+
+| 欄位 | 使用方式 |
+| --- | --- |
+| `items` | 每項含 `label` 與 `color`，從上到下依序排列。 |
+| `value.fold` | 搭配的圖表可讀取多個欄位，圖例本身只讀取 `items`。 |
+
+這是靜態圖例。需要點擊開關系列時，請使用 [ChooseLegend](/docs/plugins/choose-legend)。
+
+## 快速開始
+
+先準備有寬高的容器，例如 `<div id="chart" style="height: 420px"></div>`。
+
+```ts
+import { OrbCharts } from '@orbcharts/core'
+import { choose } from '@bpcharts/theme-choose'
+import { RankPanelPlot, StackedLegend, emotionEncoding } from '@bpcharts/plugin-choose'
+
+const data = [
+  { series: '編輯', category: '小林', positive: 20, neutral: 8, negative: 2 },
+  { series: '編輯', category: '小陳', positive: 14, neutral: 6, negative: 4 },
+]
+const chart = new OrbCharts(document.querySelector('#chart')!, {
+  theme: choose,
+  data,
+  encoding: emotionEncoding(),
+  plugins: [
+    new RankPanelPlot({ variant: 'author' }),
+    new StackedLegend({ top: 12, right: 16 }),
+  ],
+})
+```
+
+## 預設圖例
+
+預設依序顯示正面篇數、中立篇數、負面篇數，顏色取自 `choosePalettes.authorEmotion`。若改用自訂的堆疊配色，請一併傳入對應的項目。
+
+```ts
+const legend = new StackedLegend({
+  items: [
+    { label: '已完成', color: '#387E6D' },
+    { label: '處理中', color: '#587791' },
+  ],
+})
+```
+
+[開啟作者分布範例](/playground/s10)
+
+## Plugin 參數
+
+| 參數 | 型別 | 預設值 | 說明 |
+| --- | --- | --- | --- |
+| `items` | `{ label: string; color: string }[]` | [三種情緒](#預設圖例) | 依顯示順序提供標籤與色碼。 |
+| `top` | `number` | `4` | 距離圖表上緣的像素數。 |
+| `right` | `number` | `16` | 距離圖表右緣的像素數。 |
+
+## Layer 參數
+
+每層都可設定 `opacity`（`number`，預設 `1`，範圍 0 到 1）。[切換圖層](/docs/plugins/choose#圖層顯示機制)
+
+| Layer | 繪製方式 | 用途 |
+| --- | --- | --- |
+| `Swatch` | SVG | 色彩標記 |
+| `Label` | SVG | 圖例文字 |
+
+## TypeScript 型別
+
+`StackedLegendPluginParams` 定義完整的 Plugin 參數，`StackedLegendAllLayerParams` 依 Layer 名稱列出各層的參數。建立圖表時只需傳入要覆寫的設定。
+
+```ts
+import type { StackedLegendPluginParams, StackedLegendAllLayerParams } from '@bpcharts/plugin-choose'
+```
+
+## 相關連結
+
+[ChooseLegend](/docs/plugins/choose-legend) · [RankPanelPlot](/docs/plugins/rank-panel-plot) · [Plugin 總覽](/docs/plugins/choose)

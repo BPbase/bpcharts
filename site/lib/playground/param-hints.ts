@@ -22,11 +22,10 @@ type HintTable = Record<string, ParamHint>
 const data = hintsData as {
   plugins: Record<string, HintTable>
   encoding: HintTable
-  theme: HintTable
 }
 
-/** 提示的區段：Encoding、Theme，或某個 Plugin 的參數 */
-export type ParamHintSection = { kind: 'encoding' } | { kind: 'theme' } | { kind: 'plugin'; name: string }
+/** 提示的區段：Encoding 或某個 Plugin 的參數 */
+export type ParamHintSection = { kind: 'encoding' } | { kind: 'plugin'; name: string }
 
 /** 依編輯路徑查詢提示的函式；找不到時回傳 null */
 export type ParamHintLookup = (path: TreePath) => ParamHint | null
@@ -38,11 +37,7 @@ function toHintKey(path: TreePath): string {
 
 export function getParamHintLookup(section: ParamHintSection): ParamHintLookup {
   const table: HintTable | undefined =
-    section.kind === 'encoding'
-      ? data.encoding
-      : section.kind === 'theme'
-        ? data.theme
-        : data.plugins[section.name]
+    section.kind === 'encoding' ? data.encoding : data.plugins[section.name]
   if (!table) return () => null
   return (path) => table[toHintKey(path)] ?? null
 }
@@ -50,8 +45,10 @@ export function getParamHintLookup(section: ParamHintSection): ParamHintLookup {
 /** 區段對應的文件頁（站內路徑，不含語系） */
 export function getParamDocsHref(section: ParamHintSection): string | null {
   if (section.kind === 'encoding') return '/docs/api/encoding'
-  if (section.kind === 'theme') return '/docs/api/theme'
-  if (section.name === 'StackedLegend' || section.name === 'ChooseTooltip') return '/docs/plugins/standard'
+  if (section.name === 'StackedLegend') return '/docs/plugins/stacked-legend'
+  if (section.name === 'ChooseTooltip') return '/docs/plugins/choose-tooltip'
+  if (section.name === 'ChooseLegend') return '/docs/plugins/choose-legend'
+  if (section.name === 'TimeWindow') return '/docs/plugins/time-window'
   const meta = pluginMeta[section.name as ChartPluginKey]
   return meta ? `/docs/plugins/${meta.docsSlug}` : null
 }
